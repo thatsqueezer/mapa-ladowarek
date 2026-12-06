@@ -25,6 +25,9 @@ site/
 eipa_raw/
 *.local.json
 
+# Large generated perf dataset (fixtures/eipa/perf/generate.py) — never committed
+fixtures/eipa/perf/out/
+
 # Editors / OS
 .DS_Store
 .idea/

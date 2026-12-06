@@ -1,0 +1,2926 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.0122,
+     52.2297
+    ]
+   },
+   "properties": {
+    "id": 1001,
+    "kind": "pool",
+    "pool_id": 1001,
+    "station_ids": [
+     2001,
+     2002
+    ],
+    "name": "Galeria Syntetyczna Warszawa",
+    "address": "ul. Przykładowa 1, 00-001 Warszawa",
+    "city": "Warszawa",
+    "province": "mazowieckie",
+    "operator_id": 1834,
+    "operator_name": "GreenWay Polska Sp. z o.o.",
+    "network_id": "greenway",
+    "directions": "Parking podziemny, poziom -1, miejsca przy windach.",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3001,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 43,
+       "DC": 150
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": true
+       },
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 43,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3002,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 150
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": true
+       },
+       {
+        "type": "CHAdeMO",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3003,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.66026,
+     51.40487
+    ]
+   },
+   "properties": {
+    "id": 1002,
+    "kind": "pool",
+    "pool_id": 1002,
+    "station_ids": [
+     2003
+    ],
+    "name": "Stacja Paliw Testowa Chinów",
+    "address": "Aleja Sikorskiego 13/17, 97-300 Piotrków Trybunalski",
+    "city": "Piotrków Trybunalski",
+    "province": "łódzkie",
+    "operator_id": 1834,
+    "operator_name": "GreenWay Polska Sp. z o.o.",
+    "network_id": "greenway",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3004,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 100
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 100,
+        "cable_attached": true
+       },
+       {
+        "type": "CHAdeMO",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3005,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 100
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 100,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.9252,
+     52.4064
+    ]
+   },
+   "properties": {
+    "id": 1003,
+    "kind": "pool",
+    "pool_id": 1003,
+    "station_ids": [
+     2004
+    ],
+    "name": "Salon Syntetyczny Poznań (P)",
+    "address": "ul. Sanocka 8, 60-101 Poznań",
+    "city": "Poznań",
+    "province": "wielkopolskie",
+    "operator_id": 1850,
+    "operator_name": "GreenWay Polska Sp. z o.o. (Salon Syntetyczny)",
+    "network_id": "greenway",
+    "directions": "Parking przy salonie, wjazd od ul. Sanockiej.",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3006,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3007,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.5684,
+     51.2465
+    ]
+   },
+   "properties": {
+    "id": 1004,
+    "kind": "pool",
+    "pool_id": 1004,
+    "station_ids": [
+     2005
+    ],
+    "name": "CH Syntetyczne Lublin",
+    "address": "ul. Lipowa 13, 20-020 Lublin",
+    "city": "Lublin",
+    "province": "lubelskie",
+    "operator_id": 5,
+    "operator_name": "GreenWay Polska Sp. z o.o. (GreenWay PL)",
+    "network_id": "greenway",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3008,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.075,
+     52.2205
+    ]
+   },
+   "properties": {
+    "id": 1005,
+    "kind": "pool",
+    "pool_id": 1005,
+    "station_ids": [
+     2006
+    ],
+    "name": "Hub Autostradowy Syntetyczny A2",
+    "address": "MOP Testowy 1, 62-035 Kórnik",
+    "city": "Kórnik",
+    "province": "wielkopolskie",
+    "operator_id": 1834,
+    "operator_name": "GreenWay Polska Sp. z o.o.",
+    "network_id": "greenway",
+    "directions": "Stacja AC po drugiej stronie MOP-u (ok. 450 m).",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3009,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 300
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 300,
+        "cable_attached": true
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 300,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.08,
+     52.223
+    ]
+   },
+   "properties": {
+    "id": 2007,
+    "kind": "station",
+    "pool_id": 1005,
+    "station_ids": [
+     2007
+    ],
+    "name": "Hub Autostradowy Syntetyczny A2",
+    "address": "MOP Testowy 1, 62-035 Kórnik",
+    "city": "Kórnik",
+    "province": "wielkopolskie",
+    "operator_id": 1834,
+    "operator_name": "GreenWay Polska Sp. z o.o.",
+    "network_id": "greenway",
+    "directions": "Stacja AC po drugiej stronie MOP-u (ok. 450 m).",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3010,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.6466,
+     54.352
+    ]
+   },
+   "properties": {
+    "id": 1006,
+    "kind": "pool",
+    "pool_id": 1006,
+    "station_ids": [
+     2008
+    ],
+    "name": "Hotel Syntetyczny Gdańsk",
+    "address": "ul. Długa 4A, 80-827 Gdańsk",
+    "city": "Gdańsk",
+    "province": "pomorskie",
+    "operator_id": 1834,
+    "operator_name": "GreenWay Polska Sp. z o.o.",
+    "network_id": "greenway",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 2,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 3,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 4,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 5,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 6,
+      "from": "07:00",
+      "to": "22:00"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3011,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 11
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 11,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.315,
+     51.6176
+    ]
+   },
+   "properties": {
+    "id": 1011,
+    "kind": "pool",
+    "pool_id": 1011,
+    "station_ids": [
+     2011
+    ],
+    "name": "Biedronka Syntetyczna Żagań",
+    "address": "ul. Emilii Plater 10, 68-100 Żagań",
+    "city": "Żagań",
+    "province": "lubuskie",
+    "operator_id": 233,
+    "operator_name": "Power Dot Poland Sp. z o.o.",
+    "network_id": "powerdot",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3021,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 22,
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       },
+       {
+        "type": "CHAdeMO",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.945,
+     50.0647
+    ]
+   },
+   "properties": {
+    "id": 1012,
+    "kind": "pool",
+    "pool_id": 1012,
+    "station_ids": [
+     2012
+    ],
+    "name": "Lidl Syntetyczny Kraków",
+    "address": "ul. Pawia 5, 31-154 Kraków",
+    "city": "Kraków",
+    "province": "małopolskie",
+    "operator_id": 233,
+    "operator_name": "Power Dot Poland Sp. z o.o.",
+    "network_id": "powerdot",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3022,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 11,
+       "DC": 120
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 11,
+        "cable_attached": false
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 120,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.6,
+     51.2511
+    ]
+   },
+   "properties": {
+    "id": 1013,
+    "kind": "pool",
+    "pool_id": 1013,
+    "station_ids": [
+     2013
+    ],
+    "name": "E.Leclerc Syntetyczny Lublin",
+    "address": "Turystyczna 1, 20-207 Lublin",
+    "city": "Lublin",
+    "province": "lubelskie",
+    "operator_id": 233,
+    "operator_name": "Power Dot Poland Sp. z o.o.",
+    "network_id": "powerdot",
+    "directions": "Parking przed sklepem",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3023,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 11,
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 11,
+        "cable_attached": false
+       },
+       {
+        "type": "CHAdeMO",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3024,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 11,
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 11,
+        "cable_attached": false
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.565,
+     52.3251
+    ]
+   },
+   "properties": {
+    "id": 1014,
+    "kind": "pool",
+    "pool_id": 1014,
+    "station_ids": [
+     2014
+    ],
+    "name": "Dino Syntetyczne Września",
+    "address": "ul. Kościuszki 2, 62-300 Września",
+    "city": "Września",
+    "province": "wielkopolskie",
+    "operator_id": 233,
+    "operator_name": "Power Dot Poland Sp. z o.o.",
+    "network_id": "powerdot",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3025,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.9213,
+     50.6751
+    ]
+   },
+   "properties": {
+    "id": 1015,
+    "kind": "pool",
+    "pool_id": 1015,
+    "station_ids": [
+     2015
+    ],
+    "name": "Stokrotka Syntetyczna Opole",
+    "address": "ul. Ozimska 48, 45-368 Opole",
+    "city": "Opole",
+    "province": "opolskie",
+    "operator_id": 233,
+    "operator_name": "Power Dot Poland Sp. z o.o.",
+    "network_id": "powerdot",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3026,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 22,
+       "DC": 60
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 60,
+        "cable_attached": true
+       },
+       {
+        "type": "CHAdeMO",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.98,
+     52.26
+    ]
+   },
+   "properties": {
+    "id": 1021,
+    "kind": "pool",
+    "pool_id": 1021,
+    "station_ids": [
+     2021
+    ],
+    "name": "ORLEN Stacja nr 9001 Syntetyczna",
+    "address": "ul. Górczewska 200, 01-460 Warszawa",
+    "city": "Warszawa",
+    "province": "mazowieckie",
+    "operator_id": 44,
+    "operator_name": "ORLEN S.A.",
+    "network_id": "orlen",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3031,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 150
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": true
+       },
+       {
+        "type": "CHAdeMO",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3032,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.0238,
+     50.2649
+    ]
+   },
+   "properties": {
+    "id": 1022,
+    "kind": "pool",
+    "pool_id": 1022,
+    "station_ids": [
+     2022
+    ],
+    "name": "ORLEN Stacja nr 9002 Syntetyczna",
+    "address": "ul. Chorzowska 100, 40-101 Katowice",
+    "city": "Katowice",
+    "province": "śląskie",
+    "operator_id": 44,
+    "operator_name": "ORLEN S.A.",
+    "network_id": "orlen",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3033,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 150
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.0084,
+     53.1235
+    ]
+   },
+   "properties": {
+    "id": 1023,
+    "kind": "pool",
+    "pool_id": 1023,
+    "station_ids": [
+     2023
+    ],
+    "name": "ORLEN Stacja nr 9003 Syntetyczna",
+    "address": "ul. Fordońska 50, 85-719 Bydgoszcz",
+    "city": "Bydgoszcz",
+    "province": "kujawsko-pomorskie",
+    "operator_id": 44,
+    "operator_name": "ORLEN S.A.",
+    "network_id": "orlen",
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3034,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 400
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 400,
+        "cable_attached": true
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 400,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.0385,
+     51.1079
+    ]
+   },
+   "properties": {
+    "id": 1031,
+    "kind": "pool",
+    "pool_id": 1031,
+    "station_ids": [
+     2031
+    ],
+    "name": "Lidl Syntetyczny Wrocław",
+    "address": "ul. Legnicka 48, 54-202 Wrocław",
+    "city": "Wrocław",
+    "province": "dolnośląskie",
+    "operator_id": 62,
+    "operator_name": "Lidl Polska sp. z o. o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 2,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 3,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 4,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 5,
+      "from": "07:00",
+      "to": "22:00"
+     },
+     {
+      "weekday": 6,
+      "from": "07:00",
+      "to": "22:00"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3041,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3042,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.81,
+     52.17
+    ]
+   },
+   "properties": {
+    "id": 1032,
+    "kind": "pool",
+    "pool_id": 1032,
+    "station_ids": [
+     2032
+    ],
+    "name": "Tesla Supercharger Syntetyczny",
+    "address": "Al. Krakowska 29, 05-090 Raszyn",
+    "city": "Raszyn",
+    "province": "mazowieckie",
+    "operator_id": 527,
+    "operator_name": "Tesla Poland sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3043,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 250
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 250,
+        "cable_attached": false
+       },
+       {
+        "type": "Type2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": false
+       }
+      ]
+     },
+     {
+      "id": 3044,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 250
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 250,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.999,
+     50.0413
+    ]
+   },
+   "properties": {
+    "id": 1033,
+    "kind": "pool",
+    "pool_id": 1033,
+    "station_ids": [
+     2033
+    ],
+    "name": "Parking Syntetyczny z historią cen",
+    "address": "ul. Cicha 1, 35-001 Rzeszów",
+    "city": "Rzeszów",
+    "province": "podkarpackie",
+    "operator_id": 9101,
+    "operator_name": "Syntetyczny Operator Historia Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3045,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3046,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 60
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 60,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.9973,
+     51.1169
+    ]
+   },
+   "properties": {
+    "id": 1034,
+    "kind": "pool",
+    "pool_id": 1034,
+    "station_ids": [
+     2034
+    ],
+    "name": "Biurowiec Syntetyczny EV+",
+    "address": "ul. Legnicka 48G-H, 54-202 Wrocław",
+    "city": "Wrocław",
+    "province": "dolnośląskie",
+    "operator_id": 4,
+    "operator_name": "EV PLUS Spółka z ograniczoną odpowiedzialnością",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3047,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     17.94,
+     50.66
+    ]
+   },
+   "properties": {
+    "id": 1035,
+    "kind": "pool",
+    "pool_id": 1035,
+    "station_ids": [
+     2035
+    ],
+    "name": "Opole_Syntetyczna 98",
+    "address": "ul. Chabrów 98, 45-221 Opole",
+    "city": "Opole",
+    "province": "opolskie",
+    "operator_id": 408,
+    "operator_name": "Qwello Polska Spółka z Ograniczoną Odpowiedzialnością",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3048,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     15.5062,
+     51.9356
+    ]
+   },
+   "properties": {
+    "id": 1036,
+    "kind": "pool",
+    "pool_id": 1036,
+    "station_ids": [
+     2036
+    ],
+    "name": "EKOEN - Syntetyczny Kisielin - ul. Rozwojowa 7, Zielona Góra,",
+    "address": "ul. Rozwojowa 7, 66-002 Zielona Góra",
+    "city": "Zielona Góra",
+    "province": "lubuskie",
+    "operator_id": 237,
+    "operator_name": "EKOEN Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3049,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 150
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3050,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     18.5305,
+     54.5189
+    ]
+   },
+   "properties": {
+    "id": 1037,
+    "kind": "pool",
+    "pool_id": 1037,
+    "station_ids": [
+     2037
+    ],
+    "name": "Energa Syntetyczna Gdynia",
+    "address": "ul. Świętojańska 1, 81-368 Gdynia",
+    "city": "Gdynia",
+    "province": "pomorskie",
+    "operator_id": 41,
+    "operator_name": "Energa Obrót S. A.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3051,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3052,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.438,
+     49.9958
+    ]
+   },
+   "properties": {
+    "id": 1038,
+    "kind": "pool",
+    "pool_id": 1038,
+    "station_ids": [
+     2038
+    ],
+    "name": "Parkowa 2, 32-640 Zator",
+    "address": "Parkowa 2, 32-640 Zator",
+    "city": "Zator",
+    "province": "małopolskie",
+    "operator_id": 96,
+    "operator_name": "NOXO ENERGY Sp. z o.o.",
+    "network_id": null,
+    "directions": "Stacja położona na parkingu, bezpośrednio przy wejściu do parku.",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3053,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 60
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 60,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.9794,
+     52.2475
+    ]
+   },
+   "properties": {
+    "id": 1039,
+    "kind": "pool",
+    "pool_id": 1039,
+    "station_ids": [
+     2039,
+     2040
+    ],
+    "name": "58/72, Warszawa",
+    "address": "ul. Okopowa 58/72, 01-042 Warszawa",
+    "city": "Warszawa",
+    "province": "mazowieckie",
+    "operator_id": 27,
+    "operator_name": "Elocity Sp. z o.o.",
+    "network_id": null,
+    "directions": "Wjazd na parking wielopoziomowy, poziom „O”",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3054,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3055,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 60
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 60,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.6,
+     51.9
+    ]
+   },
+   "properties": {
+    "id": 1040,
+    "kind": "pool",
+    "pool_id": 1040,
+    "station_ids": [
+     2041
+    ],
+    "name": "IONITY Syntetyczne Stryków",
+    "address": "MOP Stryków 1, 95-010 Stryków",
+    "city": "Stryków",
+    "province": "łódzkie",
+    "operator_id": 420,
+    "operator_name": "IONITY GmbH Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3056,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 350
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 350,
+        "cable_attached": false
+       }
+      ]
+     },
+     {
+      "id": 3057,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 350
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 350,
+        "cable_attached": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     14.5528,
+     53.4285
+    ]
+   },
+   "properties": {
+    "id": 1041,
+    "kind": "pool",
+    "pool_id": 1041,
+    "station_ids": [
+     2042
+    ],
+    "name": "Centrum Syntetyczne Opłaty",
+    "address": "ul. Krzywoustego 9, 70-250 Szczecin",
+    "city": "Szczecin",
+    "province": "zachodniopomorskie",
+    "operator_id": 9201,
+    "operator_name": "Syntetyczny Operator Opłaty Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3058,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 60
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 60,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.6286,
+     50.8661
+    ]
+   },
+   "properties": {
+    "id": 1042,
+    "kind": "pool",
+    "pool_id": 1042,
+    "station_ids": [
+     2043
+    ],
+    "name": "Parking Syntetyczny AC/DC",
+    "address": "ul. Sienkiewicza 1, 25-001 Kielce",
+    "city": "Kielce",
+    "province": "świętokrzyskie",
+    "operator_id": 9301,
+    "operator_name": "Syntetyczny Operator AC DC Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3059,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 22,
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3060,
+      "currents": [
+       "AC",
+       "DC"
+      ],
+      "max_power_kw": {
+       "AC": 22,
+       "DC": 50
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": false
+       },
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 50,
+        "cable_attached": true
+       }
+      ]
+     },
+     {
+      "id": 3061,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 120
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 120,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.979,
+     50.088
+    ]
+   },
+   "properties": {
+    "id": 1051,
+    "kind": "pool",
+    "pool_id": 1051,
+    "station_ids": [
+     2051
+    ],
+    "name": "<img src=x onerror=alert(1)>",
+    "address": "ul. Życzkowskiego 29a, 31-864 Kraków",
+    "city": "Kraków",
+    "province": "małopolskie",
+    "operator_id": 1984,
+    "operator_name": "Comarch <i>Sp. z o.o.</i>",
+    "network_id": null,
+    "directions": "<b onmouseover=alert(2)>za szlabanem</b>",
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3071,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3738,
+     48.2082
+    ]
+   },
+   "properties": {
+    "id": 1052,
+    "kind": "pool",
+    "pool_id": 1052,
+    "station_ids": [
+     2052
+    ],
+    "name": "Parking Syntetyczny Wiedeń (poza Polską)",
+    "address": "Ringstraße 1, 00-000 Wien",
+    "city": "Wien",
+    "province": "mazowieckie",
+    "operator_id": 9301,
+    "operator_name": "Syntetyczny Operator AC DC Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": true,
+    "points": [
+     {
+      "id": 3072,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     50.0647,
+     19.945
+    ]
+   },
+   "properties": {
+    "id": 1053,
+    "kind": "pool",
+    "pool_id": 1053,
+    "station_ids": [
+     2053
+    ],
+    "name": "Parking Syntetyczny zamienione współrzędne",
+    "address": "ul. Pawia 6, 31-154 Kraków",
+    "city": "Kraków",
+    "province": "małopolskie",
+    "operator_id": 9301,
+    "operator_name": "Syntetyczny Operator AC DC Sp. z o.o.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [
+     {
+      "weekday": 1,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 2,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 3,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 4,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 5,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 6,
+      "from": "00:00",
+      "to": "23:59"
+     },
+     {
+      "weekday": 7,
+      "from": "00:00",
+      "to": "23:59"
+     }
+    ],
+    "closed_until": null,
+    "suspect": true,
+    "points": [
+     {
+      "id": 3073,
+      "currents": [
+       "AC"
+      ],
+      "max_power_kw": {
+       "AC": 22
+      },
+      "connectors": [
+       {
+        "type": "Type2",
+        "current": "AC",
+        "power_kw": 22,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     19.456,
+     51.7592
+    ]
+   },
+   "properties": {
+    "id": 1064,
+    "kind": "pool",
+    "pool_id": 1064,
+    "station_ids": [
+     2064
+    ],
+    "name": "Lidl Syntetyczny Mieszany",
+    "address": "ul. Piotrkowska 1, 90-001 Łódź",
+    "city": "Łódź",
+    "province": "łódzkie",
+    "operator_id": 62,
+    "operator_name": "Lidl sp. z o.o. sp. k.",
+    "network_id": null,
+    "directions": null,
+    "opening_hours": [],
+    "closed_until": null,
+    "suspect": false,
+    "points": [
+     {
+      "id": 3084,
+      "currents": [
+       "DC"
+      ],
+      "max_power_kw": {
+       "DC": 150
+      },
+      "connectors": [
+       {
+        "type": "CCS2",
+        "current": "DC",
+        "power_kw": 150,
+        "cable_attached": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

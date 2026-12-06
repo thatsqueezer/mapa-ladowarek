@@ -1,0 +1,799 @@
+{
+ "data": [
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1001,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 21.0122,
+   "latitude": 52.2297,
+   "suspended": false,
+   "id": 2001,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Warszawa",
+    "community": "Warszawa",
+    "city": "Warszawa"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1001,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 21.0122,
+   "latitude": 52.2297,
+   "suspended": false,
+   "id": 2002,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Warszawa",
+    "community": "Warszawa",
+    "city": "Warszawa"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1002,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.66026,
+   "latitude": 51.40487,
+   "suspended": false,
+   "id": 2003,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "łódzkie",
+    "district": "Piotrków Trybunalski",
+    "community": "Piotrków Trybunalski",
+    "city": "Piotrków Trybunalski"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1003,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 16.9252,
+   "latitude": 52.4064,
+   "suspended": false,
+   "id": 2004,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "wielkopolskie",
+    "district": "Poznań",
+    "community": "Poznań",
+    "city": "Poznań"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1004,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 22.5684,
+   "latitude": 51.2465,
+   "suspended": false,
+   "id": 2005,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "lubelskie",
+    "district": "Lublin",
+    "community": "Lublin",
+    "city": "Lublin"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1005,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 17.075,
+   "latitude": 52.2205,
+   "suspended": false,
+   "id": 2006,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "wielkopolskie",
+    "district": "Kórnik",
+    "community": "Kórnik",
+    "city": "Kórnik"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1005,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 17.08,
+   "latitude": 52.223,
+   "suspended": false,
+   "id": 2007,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "wielkopolskie",
+    "district": "Kórnik",
+    "community": "Kórnik",
+    "city": "Kórnik"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1006,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 18.6466,
+   "latitude": 54.352,
+   "suspended": true,
+   "id": 2008,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "Gdańsk",
+    "community": "Gdańsk",
+    "city": "Gdańsk"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1011,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 15.315,
+   "latitude": 51.6176,
+   "suspended": false,
+   "id": 2011,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "lubuskie",
+    "district": "Żagań",
+    "community": "Żagań",
+    "city": "Żagań"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1012,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.945,
+   "latitude": 50.0647,
+   "suspended": false,
+   "id": 2012,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "Kraków",
+    "community": "Kraków",
+    "city": "Kraków"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1013,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 22.6,
+   "latitude": 51.2511,
+   "suspended": false,
+   "id": 2013,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "lubelskie",
+    "district": "Lublin",
+    "community": "Lublin",
+    "city": "Lublin"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1014,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 17.565,
+   "latitude": 52.3251,
+   "suspended": false,
+   "id": 2014,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "wielkopolskie",
+    "district": "Września",
+    "community": "Września",
+    "city": "Września"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1015,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 17.9213,
+   "latitude": 50.6751,
+   "suspended": false,
+   "id": 2015,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "opolskie",
+    "district": "Opole",
+    "community": "Opole",
+    "city": "Opole"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1021,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 20.98,
+   "latitude": 52.26,
+   "suspended": false,
+   "id": 2021,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Warszawa",
+    "community": "Warszawa",
+    "city": "Warszawa"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1022,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.0238,
+   "latitude": 50.2649,
+   "suspended": false,
+   "id": 2022,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "śląskie",
+    "district": "Katowice",
+    "community": "Katowice",
+    "city": "Katowice"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1023,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 18.0084,
+   "latitude": 53.1235,
+   "suspended": false,
+   "id": 2023,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "kujawsko-pomorskie",
+    "district": "Bydgoszcz",
+    "community": "Bydgoszcz",
+    "city": "Bydgoszcz"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1031,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 17.0385,
+   "latitude": 51.1079,
+   "suspended": false,
+   "id": 2031,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "Wrocław",
+    "community": "Wrocław",
+    "city": "Wrocław"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1032,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 20.81,
+   "latitude": 52.17,
+   "suspended": false,
+   "id": 2032,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Raszyn",
+    "community": "Raszyn",
+    "city": "Raszyn"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1033,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 21.999,
+   "latitude": 50.0413,
+   "suspended": false,
+   "id": 2033,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "podkarpackie",
+    "district": "Rzeszów",
+    "community": "Rzeszów",
+    "city": "Rzeszów"
+   }
+  },
+  {
+   "authentication_methods": [
+    0,
+    32
+   ],
+   "pool_id": 1034,
+   "payment_methods": [
+    1,
+    2
+   ],
+   "longitude": 16.9973,
+   "latitude": 51.1169,
+   "suspended": false,
+   "id": 2034,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "Wrocław",
+    "community": "Wrocław",
+    "city": "Wrocław"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1035,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 17.94,
+   "latitude": 50.66,
+   "suspended": false,
+   "id": 2035,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "opolskie",
+    "district": "Opole",
+    "community": "Opole",
+    "city": "Opole"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1036,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 15.5062,
+   "latitude": 51.9356,
+   "suspended": false,
+   "id": 2036,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "lubuskie",
+    "district": "Zielona Góra",
+    "community": "Zielona Góra",
+    "city": "Zielona Góra"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1037,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 18.5305,
+   "latitude": 54.5189,
+   "suspended": false,
+   "id": 2037,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "Gdynia",
+    "community": "Gdynia",
+    "city": "Gdynia"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1038,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.438,
+   "latitude": 49.9958,
+   "suspended": false,
+   "id": 2038,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "Zator",
+    "community": "Zator",
+    "city": "Zator"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1039,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 20.9794,
+   "latitude": 52.2475,
+   "suspended": false,
+   "id": 2039,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Warszawa",
+    "community": "Warszawa",
+    "city": "Warszawa"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1039,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 20.9794,
+   "latitude": 52.2475,
+   "suspended": false,
+   "id": 2040,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Warszawa",
+    "community": "Warszawa",
+    "city": "Warszawa"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1040,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.6,
+   "latitude": 51.9,
+   "suspended": false,
+   "id": 2041,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "łódzkie",
+    "district": "Stryków",
+    "community": "Stryków",
+    "city": "Stryków"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1041,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 14.5528,
+   "latitude": 53.4285,
+   "suspended": false,
+   "id": 2042,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "zachodniopomorskie",
+    "district": "Szczecin",
+    "community": "Szczecin",
+    "city": "Szczecin"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1042,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 20.6286,
+   "latitude": 50.8661,
+   "suspended": false,
+   "id": 2043,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "świętokrzyskie",
+    "district": "Kielce",
+    "community": "Kielce",
+    "city": "Kielce"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1051,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.979,
+   "latitude": 50.088,
+   "suspended": false,
+   "id": 2051,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "Kraków",
+    "community": "Kraków",
+    "city": "Kraków"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1052,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 16.3738,
+   "latitude": 48.2082,
+   "suspended": false,
+   "id": 2052,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Wien",
+    "community": "Wien",
+    "city": "Wien"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1053,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 50.0647,
+   "latitude": 19.945,
+   "suspended": false,
+   "id": 2053,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "Kraków",
+    "community": "Kraków",
+    "city": "Kraków"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1061,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.4725,
+   "latitude": 50.1712,
+   "suspended": false,
+   "id": 2061,
+   "type": "G",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "Trzebinia",
+    "community": "Trzebinia",
+    "city": "Trzebinia"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1062,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 16.9,
+   "latitude": 52.4,
+   "suspended": false,
+   "id": 2062,
+   "type": "H",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "wielkopolskie",
+    "district": "Poznań",
+    "community": "Poznań",
+    "city": "Poznań"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1063,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.0,
+   "latitude": 52.0,
+   "suspended": false,
+   "id": 2063,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "łódzkie",
+    "district": "Łęczyca",
+    "community": "Łęczyca",
+    "city": "Łęczyca"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 1064,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 19.456,
+   "latitude": 51.7592,
+   "suspended": false,
+   "id": 2064,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-07T02:00:00+02:00",
+   "location": {
+    "province": "łódzkie",
+    "district": "Łódź",
+    "community": "Łódź",
+    "city": "Łódź"
+   }
+  }
+ ],
+ "generated": "2026-12-06T10:40:07+01:00"
+}
