@@ -179,7 +179,7 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 
 **Powód:** spójność fixtures z kontraktem bez ręcznego utrzymywania kilku kopii.
 
-## D-023 · 2026-12-06 · Operatorzy GreenWay i Orlen w EIPA — ciąg dalszy D-015 (WP8)
+## D-025 · 2026-12-06 · Operatorzy GreenWay i Orlen w EIPA — ciąg dalszy D-015 (WP8)
 
 **Decyzja (do potwierdzenia przez właściciela w WP3):** mapowanie z D-015 zostaje bez zmian. GreenWay: **1834** (kod EIPA `PL-GWN`, 1958 punktów) = stacje własne; **1850** (kod `PL-GWP`, 523 punkty) = stacje partnerskie — nazwy baz kończą się „(P)”, a `operator_name` bazy wskazuje partnera („GreenWay Polska Sp. z o.o. (Volvo Euroservice)”, „… (VW Rzepecki)”), co odpowiada oznaczeniu „stacje partnerskie (P)” w cenniku GreenWay od 01.05.2026 (plany abonamentowe działają tylko na stacjach własnych — art. 3.2; na stacjach (P) cena wg stawek partnera). Ceny ad hoc w EIPA też się różnią: 1834 — AC 2,06 / DC 3,25 (jak „Jednorazowe” w cenniku: 2,05 / 3,25), 1850 — AC 1,90 / DC 2,99. **5** (kod `PL-7R5`, short_name GWPL) = stary identyfikator, bazy z 2019 r. z `operator_name` „… (GreenWay PL)”, w real-sample bez punktów i poza top 40 operatorów — zostaje w `own_operator_ids` (niepewne). Reguły postojowe GreenWay w `adhoc_interpretation.json` ograniczone do operatorów 5 i 1834. Orlen Charge = tylko **44** „ORLEN S.A.” (`PL-PKN`); „myORLEN sp. z o.o.” (12, `PL-79P`) w real-sample ma tylko stacje CNG (ceny w m3, e-mail `cng@myorlen.pl`) — poza siecią. `networks.json`: Power Dot oznaczony jako sprawdzony; GreenWay i Orlen zostają z `verified_by = "PRZYKŁAD"` do WP3.
 
@@ -187,7 +187,7 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 
 **Powód:** dowód „(P)” jest spójny z oficjalnym cennikiem, ale wycinek ma tylko 56 baz.
 
-## D-024 · 2026-12-06 · Model taryf MVP (WP8)
+## D-026 · 2026-12-06 · Model taryf MVP (WP8)
 
 **Decyzja:**
 - **Promocje jako osobne taryfy z `valid_to`.** GreenWay „15 lat” (DC −15% od 20.11.2026 do 10.01.2027) = trzy taryfy `greenway-*-promo-15` z samą regułą DC; plany podstawowe zostają z `valid_to: null`. Przez czas promocji ranking pokazuje obie pozycje (podstawową i promocyjną), po 10.01.2027 promocyjna znika sama. Schemat nie ma dat na poziomie reguły ani pola „zastępuje taryfę X” — propozycja zmiany w raporcie WP8.

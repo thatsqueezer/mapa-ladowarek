@@ -4,7 +4,7 @@ Materiał wejściowy dla WP8. Wartości do weryfikacji przy wpisywaniu do `data/
 
 ## Wyniki weryfikacji WP8 (2026-12-06)
 
-Weryfikacja agenta WP8 w źródłach publicznych (WebSearch/WebFetch). Strony operatorów `powerdot.pl`, `powerdot.eu` i `15greenwaynetwork.com` były dla agenta niedostępne (brak zgody na pobranie) — dla Power Dot użyto komunikatów prasowych i mediów branżowych. Wynik wpisany do `data/tariffs.json`; decyzje modelowe: `docs/DECISIONS.md` D-023, D-024.
+Weryfikacja agenta WP8 w źródłach publicznych (WebSearch/WebFetch). Strony operatorów `powerdot.pl`, `powerdot.eu` i `15greenwaynetwork.com` były dla agenta niedostępne (brak zgody na pobranie) — dla Power Dot użyto komunikatów prasowych i mediów branżowych. Wynik wpisany do `data/tariffs.json`; decyzje modelowe: `docs/DECISIONS.md` D-025, D-026.
 
 | Taryfa (`id`) | Ceny (zł/kWh brutto) i opłaty | Źródło (data) | Status |
 |---|---|---|---|

@@ -1,5 +1,5 @@
 {
-  "notes": "Mapowanie operatorów EIPA na sieci MVP sprawdzone w WP8 (2026-12-06) na fixtures/eipa/real-sample (operator.json, pool.json), docs/eipa-snapshot/report.json (top_operators_by_points) i cenniku GreenWay; wnioski: docs/DECISIONS.md D-023 (WP8). Power Dot — potwierdzone (jeden operator). GreenWay i Orlen Charge mają verified_by = „PRZYKŁAD” do czasu WP3 (właściciel): otwarte sprawy to operator GreenWay 5 i ewentualne stacje roamingowe „(R)” oraz myORLEN / inne warianty nazw Orlen na pełnej liście operatorów (importer/list_operators.py). Po WP3 zmienić verified_by i testy test_example_data_is_marked / test_cli_strict_rejects_examples.",
+  "notes": "Mapowanie operatorów EIPA na sieci MVP sprawdzone w WP8 (2026-12-06) na fixtures/eipa/real-sample (operator.json, pool.json), docs/eipa-snapshot/report.json (top_operators_by_points) i cenniku GreenWay; wnioski: docs/DECISIONS.md D-025 (WP8). Power Dot — potwierdzone (jeden operator). GreenWay i Orlen Charge mają verified_by = „PRZYKŁAD” do czasu WP3 (właściciel): otwarte sprawy to operator GreenWay 5 i ewentualne stacje roamingowe „(R)” oraz myORLEN / inne warianty nazw Orlen na pełnej liście operatorów (importer/list_operators.py). Po WP3 zmienić verified_by i testy test_example_data_is_marked / test_cli_strict_rejects_examples.",
   "networks": [
     {
       "id": "greenway",

@@ -111,7 +111,7 @@ make test                                     # wszystkie testy (to samo sprawdz
 - `validate … OK — błędy: 0` — można robić pull request.
 - Komunikaty `BŁĄD` mówią, który plik, która taryfa i reguła są złe (np. dwie reguły o tej samej specyficzności, odwołanie do nieistniejącej taryfy, `valid_to` przed `valid_from`).
 - Po zmianie `data/networks.json` albo `data/adhoc_interpretation.json` uruchom jeszcze `make fixtures` i dołącz zmienione pliki z `fixtures/` do commita.
-- Obecnie `--strict` zgłasza błąd dla sieci GreenWay i Orlen w `networks.json` (oznaczenie „PRZYKŁAD” do czasu WP3 — zob. `docs/DECISIONS.md` D-023).
+- Obecnie `--strict` zgłasza błąd dla sieci GreenWay i Orlen w `networks.json` (oznaczenie „PRZYKŁAD” do czasu WP3 — zob. `docs/DECISIONS.md` D-025).
 
 ## 7. Gdzie szukać cen
 
