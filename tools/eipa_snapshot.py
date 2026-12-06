@@ -23,9 +23,9 @@ import zlib
 
 BASE = "https://eipa.udt.gov.pl/reader/export-data/{resource}/{key}"
 RESOURCES = ["dictionary", "operator", "pool", "station", "point", "dynamic"]
-NETWORK_PATTERNS = ["greenway", "powerdot", "orlen", "ionity", "tesla", "elocity", "ekoen", "gls"]
-PER_NETWORK = 6
-OTHERS = 12
+NETWORK_PATTERNS = ["greenway", "power dot", "orlen", "ionity", "tesla", "elocity", "ekoen", "lidl", "kaufland", "energa", "noxo"]
+PER_NETWORK = 4
+OTHERS = 10
 
 
 def log(msg):
@@ -109,6 +109,33 @@ def describe(obj):
     return d
 
 
+def to_float(v):
+    try:
+        return float(str(v).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
+
+
+def many_prices_examples(dyn, point_op, limit=4):
+    """Punkty z wieloma cenami: czy to historia (różne ts), czy warianty (AC/DC, pory dnia)?"""
+    out = []
+    for r in sorted(records(dyn), key=lambda r: -len(r.get("prices") or [])):
+        prices = r.get("prices") or []
+        if len(prices) < 4:
+            break
+        ts = [p.get("ts") for p in prices]
+        out.append({"point_id": r.get("point_id"), "operator": point_op.get(r.get("point_id")),
+                    "n_prices": len(prices), "distinct_ts": len(set(ts)),
+                    "units": dict(collections.Counter(str(p.get("unit")) for p in prices)),
+                    "first_8": prices[:8], "last_4": prices[-4:]})
+        if len(out) >= limit:
+            break
+    mid = [r for r in records(dyn) if 2 <= len(r.get("prices") or []) <= 3]
+    return {"most_prices": out, "two_or_three_prices_examples": [
+        {"point_id": r.get("point_id"), "operator": point_op.get(r.get("point_id")), "prices": r.get("prices")}
+        for r in mid[:: max(1, len(mid) // 12)][:12]]}
+
+
 def dynamic_stats(dyn, point_op):
     recs = records(dyn)
     units = collections.Counter()
@@ -126,8 +153,10 @@ def dynamic_stats(dyn, point_op):
             units[str(p.get("unit"))] += 1
             if p.get("literal"):
                 literals[str(p.get("literal"))[:120]] += 1
-            if str(p.get("unit")).lower() == "kwh" and isinstance(p.get("price"), (int, float)):
-                kwh_by_op[op or "?"].append(p["price"])
+            if str(p.get("unit")).lower() == "kwh":
+                v = to_float(p.get("price"))
+                if v is not None:
+                    kwh_by_op[op or "?"].append(v)
     med = {}
     for op, vals in kwh_by_op.items():
         vals.sort()
@@ -236,6 +265,9 @@ def main():
     if "dynamic" in data:
         dump("dynamic", with_records(data["dynamic"], [r for r in records(data["dynamic"]) if r.get("point_id") in pt_ids]))
         report["dynamic_stats"] = dynamic_stats(data["dynamic"], point_op)
+        report["dynamic_price_examples"] = many_prices_examples(data["dynamic"], point_op)
+        report["price_value_types"] = dict(collections.Counter(
+            type(p.get("price")).__name__ for r in records(data["dynamic"]) for p in (r.get("prices") or [])))
 
     op_point_counts = collections.Counter()
     for p in points:
