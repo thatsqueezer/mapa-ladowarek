@@ -1,5 +1,6 @@
 /**
- * User preferences in localStorage ("Moje pakiety", car power, filters).
+ * User preferences in localStorage ("Moje pakiety", car power, filters,
+ * current last chosen in the station panel).
  *
  * Every access is wrapped in try/catch: localStorage can be missing, blocked
  * (SecurityError in some privacy modes), full (QuotaExceededError) or hold
@@ -19,6 +20,8 @@ export function defaultPrefs(config) {
     kwh: config.kwh.default,
     radiusKm: config.defaultRadiusKm,
     filters: { ac: true, dc: true, minPowerKw: 0, network: 'all' },
+    /** Current last chosen in the station panel ("AC" | "DC"), null = not chosen yet (DC is shown). */
+    current: null,
   };
 }
 
@@ -73,6 +76,7 @@ export function sanitizePrefs(raw, config, knownTariffIds = null) {
       minPowerKw: config.powerFilterOptions.includes(minPower) ? minPower : 0,
       network,
     },
+    current: raw.current === 'AC' || raw.current === 'DC' ? raw.current : null,
   };
 }
 
