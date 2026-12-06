@@ -74,16 +74,16 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-GWN-P23560685",
-   "id": 100413,
-   "name": "Aldi Dzierżoniów Bielawska",
-   "latitude": 50.7306001,
-   "longitude": 16.6558001,
-   "street": "Bielawska",
-   "house_number": "13",
-   "postal_code": "58-200",
-   "city": "Dzierżoniów",
-   "accessibility": "Po wjeździe na parking sklepu, miejsce z ładowarką znajduje się po lewej stronie od wejścia, przy elewacji budynku, ostatnie miejsce postojowe",
+   "code": "PL-GWN-P39778074",
+   "id": 100492,
+   "name": "Stacja Paliw Pieprzyk Chinów",
+   "latitude": 51.624209,
+   "longitude": 21.478757,
+   "street": "Chinów",
+   "house_number": "10A",
+   "postal_code": "26-900",
+   "city": "Chinów",
+   "accessibility": "Ładowarka znajduje się na parkingu stacji paliw. Wjazd od DK79.",
    "operator_name": "GreenWay Polska Sp. z o.o.",
    "operator_phone": "+48 583251077",
    "operator_email": "bok@greenwaypolska.pl",
@@ -126,71 +126,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-10-09T14:51:00+02:00"
-  },
-  {
-   "operator_id": 1834,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-GWN-P66186190",
-   "id": 100571,
-   "name": "Hotel Dwór Sójki Kutno",
-   "latitude": 52.278959,
-   "longitude": 19.39442,
-   "street": "Sójki",
-   "house_number": "1",
-   "postal_code": "99-300",
-   "city": "Sójki",
-   "accessibility": "Stacje ładowania znajdują się na parkingu Hotelu Dwór Sójki. Miejsca postojowe zlokalizowane są na placu od strony południowej.",
-   "operator_name": "GreenWay Polska Sp. z o.o.",
-   "operator_phone": "+48 583251077",
-   "operator_email": "bok@greenwaypolska.pl",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-10-12T16:04:28+02:00"
+   "ts": "2026-10-09T16:25:02+02:00"
   },
   {
    "operator_id": 1834,
@@ -266,62 +202,57 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-GWP-P28492989",
-   "id": 100974,
-   "name": "RE-WO Salon Ford Skoda Lubin (P)",
-   "latitude": 51.4111546,
-   "longitude": 16.1861547,
-   "street": "Hutnicza",
-   "house_number": "2",
-   "postal_code": "59-300",
-   "city": "Lubin",
-   "accessibility": "Stacja znajduje się na parkingu salonu RE-WO Ford Skoda.",
-   "operator_name": "GreenWay Polska Sp. z o.o. (Re-Wo Autoserwis sp. z o.o.)",
+   "code": "PL-GWP-P33228934",
+   "id": 101124,
+   "name": "Volvo Charging Warszawa Jerozolimskie AC (P)",
+   "latitude": 52.184551,
+   "longitude": 20.900587,
+   "street": "Aleje Jerozolimskie",
+   "house_number": "239",
+   "postal_code": "02-495",
+   "city": "Warszawa",
+   "accessibility": "Stacja ładowania znajduje się na parkingu przy salonie Volvo EuroService.",
+   "operator_name": "GreenWay Polska Sp. z o.o. (Volvo Euroservice)",
    "operator_phone": "+385 583251077",
    "operator_email": "bok@greenwaypolska.pl",
    "operating_hours": [
     {
      "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "07:00",
+     "to_time": "19:00"
     },
     {
      "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "07:00",
+     "to_time": "19:00"
     },
     {
      "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "07:00",
+     "to_time": "19:00"
     },
     {
      "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "07:00",
+     "to_time": "19:00"
     },
     {
      "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "07:00",
+     "to_time": "19:00"
     },
     {
      "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "09:00",
+     "to_time": "16:00"
     }
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-10-09T14:58:25+02:00"
+   "ts": "2026-10-09T16:14:27+02:00"
   },
   {
-   "operator_id": 1834,
+   "operator_id": 233,
    "charging": true,
    "refilling": false,
    "h2refilling": false,
@@ -330,19 +261,20 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-GWN-P10210724",
-   "id": 102131,
-   "name": "Aldi Płońsk Żołnierzy Wyklętych",
-   "latitude": 52.6283775,
-   "longitude": 20.3802889,
-   "street": "Żołnierzy Wyklętych",
-   "house_number": "17",
-   "postal_code": "09-100",
-   "city": "Płońsk",
-   "accessibility": "Ładowarki znajdują się na terenie parkingu sklepowego.",
-   "operator_name": "GreenWay Polska Sp. z o.o.",
-   "operator_phone": "+48 583251077",
-   "operator_email": "bok@greenwaypolska.pl",
+   "code": "PL-WUA-PDOT00001",
+   "id": 79964,
+   "name": "E.Leclerc Turystyczna",
+   "latitude": 51.251066,
+   "longitude": 22.60002,
+   "elevation": 174,
+   "street": "Turystyczna",
+   "house_number": "1",
+   "postal_code": "20-207",
+   "city": "Lublin",
+   "teryt": "0955354",
+   "accessibility": "Parking przed sklepem E.Leclerc",
+   "operator_website": "http://www.powerdot.pl",
+   "operator_email": "support@powerdot.pl",
    "operating_hours": [
     {
      "weekday": 1,
@@ -382,7 +314,187 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-12-03T12:42:49+01:00"
+   "ts": "2022-03-09T22:27:26+01:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-PDOT00145",
+   "id": 90596,
+   "name": "Biedronka Żagań E. Plater",
+   "latitude": 51.615967,
+   "longitude": 15.305736,
+   "street": "E. Plater",
+   "house_number": "6",
+   "postal_code": "68-100",
+   "city": "Żagań",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-01-24T09:50:26+01:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-PDOT00299",
+   "id": 93921,
+   "name": "Biedronka Wrocław, Eugeniusza Horbaczewskiego",
+   "latitude": 51.1228788,
+   "longitude": 16.9738081,
+   "street": "Eugeniusza Horbbaczewskiego",
+   "house_number": "22",
+   "postal_code": "54-130",
+   "city": "Wrocław",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-08-14T09:53:42+02:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-PDOT00445",
+   "id": 96917,
+   "name": "Biedronka Rzepin, Słubicka",
+   "latitude": 52.34736487,
+   "longitude": 14.83147038,
+   "street": "Słubicka",
+   "house_number": "4",
+   "postal_code": "69-100",
+   "city": "Rzepin",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2025-03-19T11:03:40+01:00"
   },
   {
    "operator_id": 44,
@@ -454,15 +566,15 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-PKN-P81580000",
-   "id": 32037,
-   "name": "HUB ładowania ORLEN Stacja Paliw Barnisław SŁ8158",
-   "latitude": 53.336666,
-   "longitude": 14.421633,
-   "street": "A6",
-   "house_number": "123",
-   "postal_code": "72-001",
-   "city": "Kołbaskowo",
+   "code": "PL-PKN-P81910000",
+   "id": 34905,
+   "name": "ORLEN Stacja Paliw Płock SŁ8191",
+   "latitude": 52.53381,
+   "longitude": 19.760837,
+   "street": "Wyszogrodzka",
+   "house_number": "150",
+   "postal_code": "09-411",
+   "city": "Płock",
    "operating_hours": [
     {
      "weekday": 1,
@@ -502,67 +614,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-03-17T09:44:37+01:00"
-  },
-  {
-   "operator_id": 44,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-PKN-P82270000",
-   "id": 64417,
-   "name": "ORLEN Stacja Paliw Warszawa SŁ8227",
-   "latitude": 52.225554,
-   "longitude": 20.958472,
-   "street": "Aleja Prymasa Tysiąclecia",
-   "house_number": "52",
-   "postal_code": "01-242",
-   "city": "Warszawa",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-10-01T04:24:56+02:00"
+   "ts": "2026-07-24T17:53:34+02:00"
   },
   {
    "operator_id": 44,
@@ -634,15 +686,15 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-PKN-P82380000",
-   "id": 104739,
-   "name": "ORLEN Stacja Paliw Lublin SŁ8238",
-   "latitude": 51.234556,
-   "longitude": 22.490389,
-   "street": "Al. Kraśnicka",
-   "house_number": "116A",
-   "postal_code": "20-718",
-   "city": "Lublin",
+   "code": "PL-PKN-P83350000",
+   "id": 106148,
+   "name": "ORLEN Stacja Paliw Świdnica SŁ8335",
+   "latitude": 50.854039,
+   "longitude": 16.495889,
+   "street": "Esperantystów",
+   "house_number": "14",
+   "postal_code": "58-100",
+   "city": "Świdnica",
    "operating_hours": [
     {
      "weekday": 1,
@@ -682,67 +734,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-06-22T08:36:31+02:00"
-  },
-  {
-   "operator_id": 44,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-PKN-P83640000",
-   "id": 106530,
-   "name": "ORLEN Stacja Paliw Turek SŁ8364",
-   "latitude": 52.01162166,
-   "longitude": 18.48809164,
-   "street": "Łąkowa",
-   "house_number": "2",
-   "postal_code": "62-700",
-   "city": "Turek",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-09-18T07:58:08+02:00"
+   "ts": "2026-08-26T10:38:30+02:00"
   },
   {
    "operator_id": 420,
@@ -814,66 +806,6 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-IOY-P2035XXX0",
-   "id": 88473,
-   "name": "IONITY MOP Olsze (dir. Lodz)",
-   "latitude": 53.88921,
-   "longitude": 18.630799,
-   "street": "A1 Mop, 83-250 Olsze, Poland",
-   "house_number": "A1",
-   "postal_code": "83-250",
-   "city": "Olsze",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2023-08-14T17:37:56+02:00"
-  },
-  {
-   "operator_id": 420,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
    "code": "PL-IOY-P2032XXX0",
    "id": 88475,
    "name": "IONITY MOP Nowostawy (dir. Poznan)",
@@ -923,66 +855,6 @@
    "closing_hours": [],
    "images": [],
    "ts": "2023-08-14T17:41:57+02:00"
-  },
-  {
-   "operator_id": 420,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-IOY-P2169XXX0",
-   "id": 88477,
-   "name": "IONITY Zgorzelec",
-   "latitude": 51.176876,
-   "longitude": 15.033013,
-   "street": "DK94 98b, 59-900 Jędrzychowice, Poland",
-   "house_number": "DK94",
-   "postal_code": "59-900",
-   "city": "Jędrzychowice",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2023-08-14T17:45:20+02:00"
   },
   {
    "operator_id": 420,
@@ -1054,15 +926,15 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-IOY-P2263XXX0",
-   "id": 89472,
-   "name": "IONITY Skawina",
-   "latitude": 49.989076,
-   "longitude": 19.834399,
-   "street": "Stanisława Chmielka",
-   "house_number": "10",
-   "postal_code": "32-050",
-   "city": "Skawina",
+   "code": "PL-IOY-P2233XXX0",
+   "id": 91486,
+   "name": "IONITY Koszalin",
+   "latitude": 54.202506,
+   "longitude": 16.158323,
+   "street": "Przemysłowa",
+   "house_number": "1A",
+   "postal_code": "75-216",
+   "city": "Koszalin",
    "operator_phone": "+48221521242",
    "operating_hours": [
     {
@@ -1103,7 +975,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2024-04-10T12:18:01+02:00"
+   "ts": "2024-04-10T12:26:45+02:00"
   },
   {
    "operator_id": 527,
@@ -1139,19 +1011,19 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-TSL-PTSL0042D",
-   "id": 96966,
-   "name": "Warszawa, Poland - Ząbki",
-   "latitude": 52.3019,
-   "longitude": 21.088114,
-   "street": "Radzymińska",
-   "house_number": "334",
-   "postal_code": "05-091",
-   "city": "Ząbki",
+   "code": "PL-TSL-PTSL007XF",
+   "id": 96968,
+   "name": "Lublin, Poland",
+   "latitude": 51.282172,
+   "longitude": 22.570222,
+   "street": "Aleja Spółdzielczości Pracy",
+   "house_number": "88",
+   "postal_code": "20-147",
+   "city": "Lublin",
    "operating_hours": [],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-11-06T06:20:27+01:00"
+   "ts": "2026-11-06T07:00:44+01:00"
   },
   {
    "operator_id": 527,
@@ -1163,67 +1035,19 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-TSL-PTSL007VR",
-   "id": 96969,
-   "name": "Szczecin, Poland",
-   "latitude": 53.381877,
-   "longitude": 14.67017,
-   "street": "Andrzeja Struga",
-   "house_number": "42",
-   "postal_code": "70-784",
-   "city": "Szczecin",
+   "code": "PL-TSL-PTSL007XN",
+   "id": 98919,
+   "name": "Poznań, Poland - Głogowska",
+   "latitude": 52.353215,
+   "longitude": 16.837784,
+   "street": "Głogowska",
+   "house_number": "434",
+   "postal_code": "60-004",
+   "city": "Poznań",
    "operating_hours": [],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-11-12T14:23:28+01:00"
-  },
-  {
-   "operator_id": 527,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-TSL-PTSL007X6",
-   "id": 98674,
-   "name": "Rumia, Poland",
-   "latitude": 54.585729,
-   "longitude": 18.371378,
-   "street": "108",
-   "house_number": "Grunwaldzka",
-   "postal_code": "84-230",
-   "city": "Rumia",
-   "operating_hours": [],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-11-06T06:40:37+01:00"
-  },
-  {
-   "operator_id": 527,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-TSL-PTSL008LA",
-   "id": 99522,
-   "name": "Wrocław, Poland",
-   "latitude": 51.052305,
-   "longitude": 16.968201,
-   "street": "Francuska",
-   "house_number": "7",
-   "postal_code": "55-040",
-   "city": "Wrocław",
-   "operating_hours": [],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-11-27T13:04:10+01:00"
+   "ts": "2026-11-06T05:10:37+01:00"
   },
   {
    "operator_id": 527,
@@ -1320,15 +1144,89 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-JMG-P60EE5775",
-   "id": 85888,
-   "name": "Wólczańska 180, 90-530 Łódź",
-   "latitude": 51.7531201,
-   "longitude": 19.4561857,
-   "street": "Wólczańska",
-   "house_number": "180",
-   "postal_code": "90-530",
-   "city": "Łódź",
+   "code": "PL-JMG-PC75B67BF",
+   "id": 86546,
+   "name": "Brzeska 181, 08-110 Siedlce",
+   "latitude": 52.1494053,
+   "longitude": 22.3053143,
+   "street": "Brzeska",
+   "house_number": "181",
+   "postal_code": "08-110",
+   "city": "Siedlce",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "07:00",
+     "to_time": "17:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "07:00",
+     "to_time": "17:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "07:00",
+     "to_time": "17:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "07:00",
+     "to_time": "17:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "07:00",
+     "to_time": "17:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2022-12-16T09:14:46+01:00"
+  },
+  {
+   "operator_id": 27,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-JMG-P18E5CB1A",
+   "id": 94905,
+   "name": "plac Zwycięstwa 1, 86-008 Koronowo",
+   "latitude": 53.313929,
+   "longitude": 17.937406,
+   "street": "plac Zwycięstwa",
+   "house_number": "1",
+   "postal_code": "86-008",
+   "city": "Koronowo",
+   "operating_hours": [],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-10-16T11:37:15+02:00"
+  },
+  {
+   "operator_id": 27,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-JMG-P10FC115C",
+   "id": 98864,
+   "name": "Generała Mariusza Zaruskiego 41, 41-219 Sosnowiec",
+   "latitude": 50.2874429,
+   "longitude": 19.170349,
+   "street": "Generała Mariusza Zaruskiego",
+   "house_number": "41",
+   "postal_code": "41-219",
+   "city": "Sosnowiec",
    "operating_hours": [
     {
      "weekday": 1,
@@ -1368,170 +1266,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2022-09-21T14:39:59+02:00"
-  },
-  {
-   "operator_id": 27,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-JMG-P19205602",
-   "id": 89138,
-   "name": "Igołomska 28m, 31-983 Kraków",
-   "latitude": 50.0788045,
-   "longitude": 20.1344576,
-   "street": "Igołomska",
-   "house_number": "28m",
-   "postal_code": "31-983",
-   "city": "Kraków",
-   "operating_hours": [],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2023-10-25T16:08:59+02:00"
-  },
-  {
-   "operator_id": 27,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-JMG-P00000178",
-   "id": 94941,
-   "name": "Porsche Brzezińska 47 Rybnik",
-   "latitude": 50.087036,
-   "longitude": 18.570818,
-   "street": "Brzezińska",
-   "house_number": "47",
-   "postal_code": "44-200",
-   "city": "Rybnik",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "08:00",
-     "to_time": "18:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "08:00",
-     "to_time": "18:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "08:00",
-     "to_time": "18:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "08:00",
-     "to_time": "18:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "08:00",
-     "to_time": "18:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "09:00",
-     "to_time": "14:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2024-10-17T13:23:54+02:00"
-  },
-  {
-   "operator_id": 27,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-JMG-P4F94BF78",
-   "id": 98172,
-   "name": "Bierutowska 57, 51-317 Wrocław",
-   "latitude": 51.150611,
-   "longitude": 17.129834,
-   "street": "Bierutowska",
-   "house_number": "57",
-   "postal_code": "51-317",
-   "city": "Wrocław",
-   "operating_hours": [],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2025-06-09T12:42:16+02:00"
-  },
-  {
-   "operator_id": 27,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-JMG-P0F4D5F7D",
-   "id": 102874,
-   "name": "aleja Parkowa 15, 41-600 Świętochłowice",
-   "latitude": 50.2983081,
-   "longitude": 18.9244194,
-   "street": "aleja Parkowa",
-   "house_number": "15",
-   "postal_code": "41-600",
-   "city": "Świętochłowice",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-03-09T10:33:35+01:00"
+   "ts": "2025-09-08T16:02:34+02:00"
   },
   {
    "operator_id": 237,
@@ -1603,15 +1338,15 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-P2W-P19825000",
-   "id": 88979,
-   "name": "Plac Jana Matejki",
-   "latitude": 51.93982559,
-   "longitude": 15.50948324,
-   "street": "Plac Jana Matejki",
-   "house_number": "-",
-   "postal_code": "65-056",
-   "city": "Zielona Góra",
+   "code": "PL-P2W-P10333000",
+   "id": 89267,
+   "name": "Stara Wieś, al. Katowicka 316, 05-830 Nadarzyn",
+   "latitude": 52.07344341,
+   "longitude": 20.76834097,
+   "street": "Stara Wieś, al. Katowicka",
+   "house_number": "316",
+   "postal_code": "05-830",
+   "city": "Nadarzyn",
    "operating_hours": [
     {
      "weekday": 1,
@@ -1651,68 +1386,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2025-10-01T16:30:34+02:00"
-  },
-  {
-   "operator_id": 237,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-P2W-P19827000",
-   "id": 90769,
-   "name": "MOP Kałęczynek Zachód",
-   "latitude": 52.76114734,
-   "longitude": 18.85342181,
-   "street": "Autostrada Bursztynowa",
-   "house_number": "-",
-   "postal_code": "87-732",
-   "city": "Lubanie",
-   "accessibility": "A1, kierunek TORUŃ - ŁÓDŹ\r\nhttps://www.google.com/maps/search/52.761078,+18.853501?entry=tts",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2025-11-26T15:54:42+01:00"
+   "ts": "2023-11-07T12:28:10+01:00"
   },
   {
    "operator_id": 237,
@@ -1784,16 +1458,15 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-P2W-P15968000",
-   "id": 96599,
-   "name": "MOP Mogiły",
-   "latitude": 52.074329,
-   "longitude": 20.236796,
-   "street": "Bolimów",
+   "code": "PL-P2W-P19209001",
+   "id": 98664,
+   "name": "MOP Skoszewy Zachód",
+   "latitude": 51.842043,
+   "longitude": 19.657721,
+   "street": "MOP Skoszewy Zachód",
    "house_number": "-",
-   "postal_code": "99-417",
-   "city": "Bolimów",
-   "accessibility": "Miejsce Obsługi Podróżnych Mogiły",
+   "postal_code": "92-701",
+   "city": "Nowe Skoszewy",
    "operating_hours": [
     {
      "weekday": 1,
@@ -1833,10 +1506,10 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2025-05-08T15:07:43+02:00"
+   "ts": "2025-07-25T15:24:26+02:00"
   },
   {
-   "operator_id": 237,
+   "operator_id": 62,
    "charging": true,
    "refilling": false,
    "h2refilling": false,
@@ -1845,17 +1518,17 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-P2W-P19826000",
-   "id": 99089,
-   "name": "Urząd Marszałkowski Zielona Góra",
-   "latitude": 51.939684,
-   "longitude": 15.513678,
-   "elevation": 71,
-   "street": "Podgórna",
-   "house_number": "7",
-   "postal_code": "65-057",
-   "city": "Zielona Góra",
-   "accessibility": "Urząd Marszałkowski Zielona Góra",
+   "code": "PL-Q55-P01212201",
+   "id": 90900,
+   "name": "Lidl Żory",
+   "latitude": 50.033972,
+   "longitude": 18.685555,
+   "elevation": 0,
+   "street": "aleja Zjednoczonej Europy 33",
+   "house_number": "N/A",
+   "postal_code": "44-244",
+   "city": "Żory",
+   "operator_name": "Lidl Polska sp. z o. o.",
    "operating_hours": [
     {
      "weekday": 1,
@@ -1895,7 +1568,922 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2025-10-08T14:17:23+02:00"
+   "ts": "2026-12-06T10:25:39+01:00"
+  },
+  {
+   "operator_id": 62,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-Q55-P01118001",
+   "id": 96943,
+   "name": "Lidl Częstochowa",
+   "latitude": 50.779795,
+   "longitude": 19.146803,
+   "elevation": 0,
+   "street": "Stefana Okrzei 2/6",
+   "house_number": "N/A",
+   "postal_code": "42-200",
+   "city": "Częstochowa",
+   "operator_name": "Lidl Polska sp. z o. o.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:27:40+01:00"
+  },
+  {
+   "operator_id": 62,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-Q55-P01178801",
+   "id": 97706,
+   "name": "Lidl Starogard Gdański",
+   "latitude": 53.97076,
+   "longitude": 18.538978,
+   "elevation": 0,
+   "street": "Cypriana Kamila Norwida 4A",
+   "house_number": "N/A",
+   "postal_code": "83-200",
+   "city": "Starogard Gdański",
+   "operator_name": "Lidl Polska sp. z o. o.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:29:36+01:00"
+  },
+  {
+   "operator_id": 62,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-Q55-P01165001",
+   "id": 97925,
+   "name": "Lidl Wrocław",
+   "latitude": 51.146833,
+   "longitude": 16.941059,
+   "elevation": 0,
+   "street": "Królewiecka 27",
+   "house_number": "N/A",
+   "postal_code": "54-117",
+   "city": "Wrocław",
+   "operator_name": "Lidl Polska sp. z o. o.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:27:16+01:00"
+  },
+  {
+   "operator_id": 63,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-3T1-P00000109",
+   "id": 91977,
+   "name": "Kaufland Oława",
+   "latitude": 50.945336,
+   "longitude": 17.283363,
+   "elevation": 0,
+   "street": "Jarosława Iwaszkiewicza 4",
+   "house_number": "N/A",
+   "postal_code": "55-200",
+   "city": "Oława",
+   "operator_name": "Kaufland Polska Markety Sp. z o.o. Sp. k.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:31:12+01:00"
+  },
+  {
+   "operator_id": 63,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-3T1-P00000004",
+   "id": 94415,
+   "name": "Kaufland Zielona Góra",
+   "latitude": 51.936922,
+   "longitude": 15.516623,
+   "elevation": 0,
+   "street": "Lwowska 2",
+   "house_number": "N/A",
+   "postal_code": "65-225",
+   "city": "Zielona Góra",
+   "operator_name": "Kaufland Polska Markety Sp. z o.o. Sp. k.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:30:28+01:00"
+  },
+  {
+   "operator_id": 63,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-3T1-P00000193",
+   "id": 95657,
+   "name": "KAufland Świecie",
+   "latitude": 53.407223,
+   "longitude": 18.439802,
+   "elevation": 0,
+   "street": "Parkowa 6",
+   "house_number": "N/A",
+   "postal_code": "86-105",
+   "city": "Świecie",
+   "operator_name": "Kaufland Polska Markety Sp. z o.o. Sp. k.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:30:52+01:00"
+  },
+  {
+   "operator_id": 63,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-3T1-P00000466",
+   "id": 96113,
+   "name": "Kaufland Jarocin",
+   "latitude": 51.966656,
+   "longitude": 17.499885,
+   "elevation": 0,
+   "street": "Kościuszki 16 A",
+   "house_number": "N/A",
+   "postal_code": "63-200",
+   "city": "Jarocin",
+   "operator_name": "Kaufland Polska Markety Sp. z o.o. Sp. k.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:30:32+01:00"
+  },
+  {
+   "operator_id": 79,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-E99-P85010000",
+   "id": 82880,
+   "name": "Energa Oświetlenie SŁ8501 Gdynia",
+   "latitude": 54.52656555,
+   "longitude": 18.52386284,
+   "street": "Polska",
+   "house_number": "39A",
+   "postal_code": "81-334",
+   "city": "Gdynia",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2021-11-02T08:22:04+01:00"
+  },
+  {
+   "operator_id": 41,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-KM8-P86890000",
+   "id": 83020,
+   "name": "Energa Toruń SŁ8689",
+   "latitude": 53.01389426,
+   "longitude": 18.58360827,
+   "street": "Józefa Bema",
+   "house_number": "124A",
+   "postal_code": "87-100",
+   "city": "Toruń",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2025-05-22T13:07:32+02:00"
+  },
+  {
+   "operator_id": 41,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-KM8-P87850000",
+   "id": 83119,
+   "name": "Energa Olsztyn SŁ8785",
+   "latitude": 53.768047,
+   "longitude": 20.475399,
+   "street": "Borkowskiego",
+   "house_number": "3",
+   "postal_code": "10-087",
+   "city": "Olsztyn",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2025-09-26T09:02:36+02:00"
+  },
+  {
+   "operator_id": 41,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-KM8-P88240000",
+   "id": 86401,
+   "name": "Energa Gdańsk SŁ8824",
+   "latitude": 54.388021,
+   "longitude": 18.623815,
+   "street": "Baczyńskiego",
+   "house_number": "2",
+   "postal_code": "80-410",
+   "city": "Gdańsk",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2025-05-13T10:51:44+02:00"
+  },
+  {
+   "operator_id": 96,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-NOX-P238EC503",
+   "id": 35250,
+   "name": "Parkowa 2, 32-640 Zator",
+   "latitude": 49.98808698,
+   "longitude": 19.44100767,
+   "street": "Parkowa",
+   "house_number": "2",
+   "postal_code": "32-640",
+   "city": "Zator",
+   "accessibility": "Park Rozrywki Zatorland - największy w Europie park ruchomych dinozaurów. Stacja położona na parkingu, bezpośrednio przy wejściu do Parku.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2021-04-13T15:09:21+02:00"
+  },
+  {
+   "operator_id": 96,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-NOX-P3C4DDECE",
+   "id": 87090,
+   "name": "Nowy Świat 1, 96-320 Wręcza",
+   "latitude": 51.988222,
+   "longitude": 20.461,
+   "street": "Nowy Świat",
+   "house_number": "1",
+   "postal_code": "96-320",
+   "city": "Wręcza",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-12-06T13:35:53+01:00"
+  },
+  {
+   "operator_id": 96,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-NOX-PC3E4D5BD",
+   "id": 87414,
+   "name": "Strzelinko 14, 76-200 Strzelinko",
+   "latitude": 54.524895,
+   "longitude": 16.951912,
+   "street": "Strzelinko",
+   "house_number": "14",
+   "postal_code": "76-200",
+   "city": "Strzelinko",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2023-04-07T20:39:17+02:00"
+  },
+  {
+   "operator_id": 96,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-NOX-PC56002D0",
+   "id": 89749,
+   "name": "Haukego-Bosaka 22, 50-447 Wrocław",
+   "latitude": 51.1049996,
+   "longitude": 17.0466645,
+   "street": "Haukego-Bosaka",
+   "house_number": "22",
+   "postal_code": "50-447",
+   "city": "Wrocław",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2023-12-20T08:58:49+01:00"
   },
   {
    "operator_id": 5,
@@ -1962,7 +2550,7 @@
    "ts": "2019-01-15T16:46:46+01:00"
   },
   {
-   "operator_id": 41,
+   "operator_id": 296,
    "charging": true,
    "refilling": false,
    "h2refilling": false,
@@ -1971,15 +2559,42 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-KM8-P87370000",
-   "id": 83076,
-   "name": "Energa Włocławek SŁ8737",
-   "latitude": 52.64265,
-   "longitude": 19.07664,
-   "street": "Al. Fryderyka Chopina",
-   "house_number": "10",
-   "postal_code": "87-800",
-   "city": "Włocławek",
+   "code": "PL-C41-P22181014",
+   "id": 83479,
+   "name": "Nadleśnictwo Podanin",
+   "latitude": 52.950378,
+   "longitude": 16.93763,
+   "street": "Podanin",
+   "house_number": "65",
+   "postal_code": "64-800",
+   "city": "Chodzież",
+   "operating_hours": [],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2022-05-06T14:50:05+02:00"
+  },
+  {
+   "operator_id": 408,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-QWC-PEV7X8W10",
+   "id": 88399,
+   "name": "Opole_Chabrów 98",
+   "latitude": 50.6806847,
+   "longitude": 17.9317236,
+   "street": "Chabrów",
+   "house_number": "98",
+   "postal_code": "45-222",
+   "city": "Opole",
+   "operator_phone": "225123448",
+   "operator_website": "https://qwello.pl/pl",
+   "operator_email": "support@qwello.pl",
    "operating_hours": [
     {
      "weekday": 1,
@@ -2019,10 +2634,10 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2025-12-23T08:05:36+01:00"
+   "ts": "2023-09-13T14:48:21+02:00"
   },
   {
-   "operator_id": 401,
+   "operator_id": 373,
    "charging": true,
    "refilling": false,
    "h2refilling": false,
@@ -2031,435 +2646,14 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-SSS-P2DE614D8",
-   "id": 87302,
-   "name": "Aleja Wczasów 4, 12-220 Ruciane-Nida",
-   "latitude": 53.647351,
-   "longitude": 21.564538,
-   "street": "Aleja Wczasów",
-   "house_number": "4",
-   "postal_code": "12-220",
-   "city": "Ruciane-Nida",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "06:59"
-    },
-    {
-     "weekday": 1,
-     "from_time": "07:00",
-     "to_time": "21:59"
-    },
-    {
-     "weekday": 1,
-     "from_time": "22:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "06:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "07:00",
-     "to_time": "21:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "22:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "06:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "07:00",
-     "to_time": "21:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "22:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "06:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "07:00",
-     "to_time": "21:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "22:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "06:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "07:00",
-     "to_time": "21:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "22:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2023-03-18T15:05:40+01:00"
-  },
-  {
-   "operator_id": 560,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-JMH-P99223344",
-   "id": 89478,
-   "name": "Przedsiębiorstwo Energetyki Cieplnej Sp. z o.o",
-   "latitude": 50.687292,
-   "longitude": 21.725305,
-   "street": "Polskiej Organizacji Wojskowej",
-   "house_number": "8",
-   "postal_code": "27-600",
-   "city": "Sandomierz",
-   "accessibility": "Przy wjeździe na teren przedsiębiorstwa ładowarki znajdują się po lewej stronie , tuż za zieloną bramą wjazdową.",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [
-    {
-     "uri": "https://eipa.udt.gov.pl/images/objects/789ed1c7c2606144aa6df6673b6a6b95.jpg",
-     "ts": "2024-01-19T08:22:08+01:00",
-     "thumbnail_uri": "https://eipa.udt.gov.pl/images/objects/thumbs/789ed1c7c2606144aa6df6673b6a6b95_thumb.jpg"
-    }
-   ],
-   "ts": "2023-11-28T10:32:40+01:00"
-  },
-  {
-   "operator_id": 233,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-WUA-PDOT00256",
-   "id": 92112,
-   "name": "Biedronka Zielona Góra, Poznańska",
-   "latitude": 51.97097839,
-   "longitude": 15.54142108,
-   "street": "Poznańska",
-   "house_number": "11b",
-   "postal_code": "65-137",
-   "city": "Zielona Góra",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2024-05-27T13:39:55+02:00"
-  },
-  {
-   "operator_id": 1642,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-UAC-PEFF01DE5",
-   "id": 95453,
-   "name": "1 Maja 51, 58-580 Szklarska Poręba",
-   "latitude": 50.8263305,
-   "longitude": 15.5386161,
-   "street": "1 Maja",
-   "house_number": "51",
-   "postal_code": "58-580",
-   "city": "Szklarska Poręba",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2024-11-15T11:26:15+01:00"
-  },
-  {
-   "operator_id": 62,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-Q55-P01206301",
-   "id": 96879,
-   "name": "Lidl Kielce",
-   "latitude": 50.882023,
-   "longitude": 20.576824,
-   "elevation": 0,
-   "street": "aleja Jerzego Szajnowicza-Iwanowa 23",
-   "house_number": "N/A",
-   "postal_code": "25-636",
-   "city": "Kielce",
-   "operator_name": "Lidl Polska sp. z o. o.",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-12-06T10:27:21+01:00"
-  },
-  {
-   "operator_id": 1615,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-FEH-PIM000011",
-   "id": 97859,
-   "name": "ChargeIn Bricomarche Szamotuły AC",
-   "latitude": 52.61805297,
-   "longitude": 16.57929843,
-   "elevation": 66,
-   "street": "Zamkowa",
-   "house_number": "7",
-   "postal_code": "64-500",
-   "city": "Szamotuły",
-   "operator_phone": "+48664155455",
-   "operating_hours": [
-    {
-     "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    },
-    {
-     "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
-    }
-   ],
-   "closing_hours": [],
-   "images": [],
-   "ts": "2026-05-29T11:04:42+02:00"
-  },
-  {
-   "operator_id": 467,
-   "charging": true,
-   "refilling": false,
-   "h2refilling": false,
-   "features": [
-    "energy"
-   ],
-   "legalized": true,
-   "filling": false,
-   "code": "PL-8BA-P43C84D7B",
-   "id": 99030,
-   "name": "Aleja Powstań Śląskich 43, 41-700 Ruda Śląska",
-   "latitude": 50.2985582,
-   "longitude": 18.8489192,
-   "street": "Aleja Powstań Śląskich",
-   "house_number": "43",
-   "postal_code": "41-700",
+   "code": "PL-A1Y-P8BF22ADC",
+   "id": 91166,
+   "name": "Czarnoleśna 12, 41-709 Ruda Śląska",
+   "latitude": 50.2822099,
+   "longitude": 18.8660271,
+   "street": "Czarnoleśna",
+   "house_number": "12",
+   "postal_code": "41-709",
    "city": "Ruda Śląska",
    "operating_hours": [
     {
@@ -2500,7 +2694,153 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2025-10-01T09:44:15+02:00"
+   "ts": "2024-03-14T13:50:54+01:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-PDOT00335",
+   "id": 94996,
+   "name": "Biedronka Radymno, Lwowska",
+   "latitude": 49.94883027,
+   "longitude": 22.82263563,
+   "street": "Lwowska",
+   "house_number": "9",
+   "postal_code": "37-550",
+   "city": "Radymno",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-10-22T13:25:54+02:00"
+  },
+  {
+   "operator_id": 1753,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-BYN-PF7427A19",
+   "id": 96899,
+   "name": "Nowowiczlińska 35, 81-589 Gdynia",
+   "latitude": 54.4739052,
+   "longitude": 18.4747345,
+   "street": "Nowowiczlińska",
+   "house_number": "35",
+   "postal_code": "81-589",
+   "city": "Gdynia",
+   "operating_hours": [],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2025-03-18T14:05:04+01:00"
+  },
+  {
+   "operator_id": 62,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-Q55-P01154201",
+   "id": 97983,
+   "name": "Lidl Olesno",
+   "latitude": 50.875431,
+   "longitude": 18.417902,
+   "elevation": 0,
+   "street": "Wielkie Przedmieście 2",
+   "house_number": "N/A",
+   "postal_code": "46-300",
+   "city": "Olesno",
+   "operator_name": "Lidl Polska sp. z o. o.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2026-12-06T10:28:40+01:00"
   },
   {
    "operator_id": 1834,
@@ -2512,16 +2852,16 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-GWN-P32878855",
-   "id": 100627,
-   "name": "Aldi Żyrardów Kilińskiego",
-   "latitude": 52.063743,
-   "longitude": 20.4440088,
-   "street": "Kilińskiego",
-   "house_number": "14",
-   "postal_code": "96-300",
-   "city": "Żyrardów",
-   "accessibility": "Miejsce z ładowarką znajduje się na prawo od wejścia do sklepu, ostatnie miejsce po lewej stronie przy ul. Kilińskiego, przy elewacji budynku.",
+   "code": "PL-GWN-P33193722",
+   "id": 100330,
+   "name": "BP Olszowa",
+   "latitude": 50.463719,
+   "longitude": 18.276689,
+   "street": "Irlandzka",
+   "house_number": "13",
+   "postal_code": "47-143",
+   "city": "Olszowa",
+   "accessibility": "Stacje ładowania znajdują się na parkingu stacji BP Strzelce Opolskie, po lewej stronie od wjazdu, vis a vis dystrybutorów paliwowych.",
    "operator_name": "GreenWay Polska Sp. z o.o.",
    "operator_phone": "+48 583251077",
    "operator_email": "bok@greenwaypolska.pl",
@@ -2564,7 +2904,7 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-10-22T07:33:07+02:00"
+   "ts": "2026-10-09T16:14:22+02:00"
   },
   {
    "operator_id": 1850,
@@ -2576,16 +2916,17 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "PL-GWP-P67607736",
-   "id": 101700,
-   "name": "Volvo Charging Poznań Kaliska AC (P)",
-   "latitude": 52.403176,
-   "longitude": 16.957079,
-   "street": "Kaliska",
-   "house_number": "26",
+   "code": "PL-GWP-P41516922",
+   "id": 101017,
+   "name": "Rzepecki Mroczkowski Poznań Sanocka (P)",
+   "latitude": 52.3561075,
+   "longitude": 16.9942355,
+   "street": "Sanocka",
+   "house_number": "92",
    "postal_code": "61-315",
    "city": "Poznań",
-   "operator_name": "GreenWay Polska Sp. z o.o. (Volvo Karlik)",
+   "accessibility": "Stacja ładowania znajduje się na parkingu zewnętrznym przy salonie Rzepecki - Mroczkowski. Dostęp do stacji jest możliwy od ul. Sanockiej.",
+   "operator_name": "GreenWay Polska Sp. z o.o. (VW Rzepecki)",
    "operator_phone": "+385 583251077",
    "operator_email": "bok@greenwaypolska.pl",
    "operating_hours": [
@@ -2627,10 +2968,10 @@
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-10-12T16:06:03+02:00"
+   "ts": "2026-10-09T16:28:01+02:00"
   },
   {
-   "operator_id": 439,
+   "operator_id": 1984,
    "charging": true,
    "refilling": false,
    "h2refilling": false,
@@ -2639,55 +2980,56 @@
    ],
    "legalized": true,
    "filling": false,
-   "code": "NL*TNM-PD0815AA1",
-   "id": 104640,
-   "name": "Shell Recharge 4003 Poznań Bułgarska",
-   "latitude": 52.410595,
-   "longitude": 16.868305,
-   "street": "Bułgarska 119",
-   "house_number": "N/A",
-   "postal_code": "60-378",
-   "city": "Poznań",
+   "code": "PL-U8S-P6C1D7E28",
+   "id": 103993,
+   "name": "prof. Michała Życzkowskiego 29a, 31-864 Kraków",
+   "latitude": 50.079944,
+   "longitude": 19.992861,
+   "street": "prof. Michała Życzkowskiego",
+   "house_number": "29a",
+   "postal_code": "31-864",
+   "city": "Kraków",
+   "accessibility": "za szlabanem",
    "operating_hours": [
     {
      "weekday": 1,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     },
     {
      "weekday": 2,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     },
     {
      "weekday": 3,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     },
     {
      "weekday": 4,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     },
     {
      "weekday": 5,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     },
     {
      "weekday": 6,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     },
     {
      "weekday": 7,
-     "from_time": "00:00",
-     "to_time": "23:59"
+     "from_time": "05:00",
+     "to_time": "22:59"
     }
    ],
    "closing_hours": [],
    "images": [],
-   "ts": "2026-12-06T10:34:08+01:00"
+   "ts": "2026-05-14T07:21:47+02:00"
   },
   {
    "operator_id": 12,

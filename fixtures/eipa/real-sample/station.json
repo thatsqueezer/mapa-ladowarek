@@ -198,247 +198,142 @@
    "authentication_methods": [
     32
    ],
-   "pool_id": 85888,
+   "pool_id": 86546,
    "payment_methods": [
     2,
     4,
     16,
     32
    ],
-   "longitude": 19.4561857,
-   "latitude": 51.7531201,
+   "longitude": 22.3053143,
+   "latitude": 52.1494053,
    "suspended": false,
-   "id": 104172,
+   "id": 105138,
    "type": "E",
    "images": [],
-   "ts": "2023-11-10T05:52:47+01:00",
+   "ts": "2023-11-10T05:52:52+01:00",
    "location": {
-    "province": "łódzkie",
-    "district": "Łódź",
-    "community": "Łódź",
-    "city": "Łódź"
+    "province": "mazowieckie",
+    "district": "Siedlce",
+    "community": "Siedlce",
+    "city": "Siedlce"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 89138,
+   "pool_id": 94905,
    "payment_methods": [
     2,
     4,
     16,
     32
    ],
-   "longitude": 20.1344576,
-   "latitude": 50.0788045,
-   "suspended": false,
-   "id": 108599,
+   "longitude": 17.937406,
+   "latitude": 53.313929,
+   "suspended": true,
+   "id": 118158,
    "type": "E",
    "images": [],
-   "ts": "2023-11-27T14:57:58+01:00",
+   "ts": "2024-10-17T05:19:13+02:00",
    "location": {
-    "province": "małopolskie",
-    "district": "Kraków",
-    "community": "Kraków",
-    "city": "Kraków"
+    "province": "kujawsko-pomorskie",
+    "district": "bydgoski",
+    "community": "Koronowo",
+    "city": "Koronowo"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 94941,
+   "pool_id": 98864,
    "payment_methods": [
     2,
     4,
     16,
     32
    ],
-   "longitude": 18.570818,
-   "latitude": 50.087036,
+   "longitude": 19.170349,
+   "latitude": 50.2874429,
    "suspended": false,
-   "id": 118204,
+   "id": 125799,
    "type": "E",
    "images": [],
-   "ts": "2024-10-17T14:03:01+02:00",
-   "location": {
-    "province": "śląskie",
-    "district": "Rybnik",
-    "community": "Rybnik",
-    "city": "Rybnik"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 94941,
-   "payment_methods": [
-    2,
-    4,
-    16,
-    32
-   ],
-   "longitude": 18.570818,
-   "latitude": 50.087036,
-   "suspended": false,
-   "id": 118243,
-   "type": "E",
-   "images": [],
-   "ts": "2024-10-18T13:47:17+02:00",
+   "ts": "2025-09-09T05:20:53+02:00",
    "location": {
     "province": "śląskie",
-    "district": "Rybnik",
-    "community": "Rybnik",
-    "city": "Rybnik"
+    "district": "Sosnowiec",
+    "community": "Sosnowiec",
+    "city": "Sosnowiec"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 98172,
+   "pool_id": 83020,
    "payment_methods": [
-    2,
-    4,
-    16,
-    32
+    1,
+    4
    ],
-   "longitude": 17.129834,
-   "latitude": 51.150611,
+   "longitude": 18.591079,
+   "latitude": 53.018465,
    "suspended": false,
-   "id": 122946,
+   "id": 98357,
    "type": "E",
    "images": [],
-   "ts": "2025-07-14T05:20:31+02:00",
+   "ts": "2021-09-22T10:38:14+02:00",
    "location": {
-    "province": "dolnośląskie",
-    "district": "Wrocław",
-    "community": "Wrocław",
-    "city": "Wrocław"
+    "province": "kujawsko-pomorskie",
+    "district": "Toruń",
+    "community": "Toruń",
+    "city": "Toruń"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 102874,
-   "payment_methods": [
-    2,
-    4,
-    16,
-    32
-   ],
-   "longitude": 18.9244194,
-   "latitude": 50.2983081,
-   "suspended": false,
-   "id": 134154,
-   "type": "E",
-   "images": [],
-   "ts": "2026-03-09T10:35:22+01:00",
-   "location": {
-    "province": "śląskie",
-    "district": "Świętochłowice",
-    "community": "Świętochłowice",
-    "city": "Świętochłowice"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 102874,
-   "payment_methods": [
-    2,
-    4,
-    16,
-    32
-   ],
-   "longitude": 18.9244194,
-   "latitude": 50.2983081,
-   "suspended": false,
-   "id": 134155,
-   "type": "E",
-   "images": [],
-   "ts": "2026-03-09T10:35:43+01:00",
-   "location": {
-    "province": "śląskie",
-    "district": "Świętochłowice",
-    "community": "Świętochłowice",
-    "city": "Świętochłowice"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 102874,
-   "payment_methods": [
-    2,
-    4,
-    16,
-    32
-   ],
-   "longitude": 18.9244194,
-   "latitude": 50.2983081,
-   "suspended": false,
-   "id": 134156,
-   "type": "E",
-   "images": [],
-   "ts": "2026-03-09T10:36:04+01:00",
-   "location": {
-    "province": "śląskie",
-    "district": "Świętochłowice",
-    "community": "Świętochłowice",
-    "city": "Świętochłowice"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 102874,
-   "payment_methods": [
-    2,
-    4,
-    16,
-    32
-   ],
-   "longitude": 18.9244194,
-   "latitude": 50.2983081,
-   "suspended": false,
-   "id": 134157,
-   "type": "E",
-   "images": [],
-   "ts": "2026-03-09T10:36:22+01:00",
-   "location": {
-    "province": "śląskie",
-    "district": "Świętochłowice",
-    "community": "Świętochłowice",
-    "city": "Świętochłowice"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 83076,
+   "pool_id": 83119,
    "payment_methods": [
     4
    ],
-   "longitude": 19.07664,
-   "latitude": 52.64265,
+   "longitude": 20.47532939,
+   "latitude": 53.76795932,
    "suspended": false,
-   "id": 98418,
+   "id": 98463,
    "type": "E",
    "images": [],
-   "ts": "2026-08-31T08:03:09+02:00",
+   "ts": "2026-09-03T13:22:33+02:00",
    "location": {
-    "province": "kujawsko-pomorskie",
-    "district": "Włocławek",
-    "community": "Włocławek",
-    "city": "Włocławek"
+    "province": "warmińsko-mazurskie",
+    "district": "Olsztyn",
+    "community": "Olsztyn",
+    "city": "Olsztyn"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 86401,
+   "payment_methods": [
+    4
+   ],
+   "longitude": 18.623815,
+   "latitude": 54.388021,
+   "suspended": false,
+   "id": 104942,
+   "type": "E",
+   "images": [],
+   "ts": "2026-11-09T13:17:46+01:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "Gdańsk",
+    "community": "Gdańsk",
+    "city": "Gdańsk"
    }
   },
   {
@@ -468,138 +363,23 @@
    "authentication_methods": [
     32
    ],
-   "pool_id": 32037,
+   "pool_id": 34905,
    "payment_methods": [
     1,
     4
    ],
-   "longitude": 14.421633,
-   "latitude": 53.336666,
+   "longitude": 19.760837,
+   "latitude": 52.53381,
    "suspended": false,
-   "id": 36901,
+   "id": 41310,
    "type": "E",
    "images": [],
-   "ts": "2024-10-23T12:21:28+02:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "policki",
-    "community": "Kołbaskowo",
-    "city": "Barnisław"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    32
-   ],
-   "pool_id": 32037,
-   "payment_methods": [
-    0
-   ],
-   "longitude": 14.421633,
-   "latitude": 53.336666,
-   "suspended": false,
-   "id": 126604,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-04T08:55:35+01:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "policki",
-    "community": "Kołbaskowo",
-    "city": "Barnisław"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    32
-   ],
-   "pool_id": 32037,
-   "payment_methods": [
-    0
-   ],
-   "longitude": 14.421633,
-   "latitude": 53.336666,
-   "suspended": false,
-   "id": 126605,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-04T08:56:04+01:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "policki",
-    "community": "Kołbaskowo",
-    "city": "Barnisław"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    32
-   ],
-   "pool_id": 32037,
-   "payment_methods": [
-    0
-   ],
-   "longitude": 14.421633,
-   "latitude": 53.336666,
-   "suspended": false,
-   "id": 126606,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-04T08:57:01+01:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "policki",
-    "community": "Kołbaskowo",
-    "city": "Barnisław"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    32
-   ],
-   "pool_id": 32037,
-   "payment_methods": [
-    0
-   ],
-   "longitude": 14.421633,
-   "latitude": 53.336666,
-   "suspended": false,
-   "id": 126607,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-04T08:57:28+01:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "policki",
-    "community": "Kołbaskowo",
-    "city": "Barnisław"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 64417,
-   "payment_methods": [
-    1,
-    4
-   ],
-   "longitude": 20.958472,
-   "latitude": 52.225554,
-   "suspended": false,
-   "id": 78821,
-   "type": "E",
-   "images": [],
-   "ts": "2025-08-27T08:34:55+02:00",
+   "ts": "2024-10-23T09:54:02+02:00",
    "location": {
     "province": "mazowieckie",
-    "district": "Warszawa",
-    "community": "Warszawa",
-    "city": "Warszawa"
+    "district": "Płock",
+    "community": "Płock",
+    "city": "Płock"
    }
   },
   {
@@ -627,20 +407,434 @@
   },
   {
    "authentication_methods": [
+    2,
     32
    ],
-   "pool_id": 104739,
+   "pool_id": 106148,
+   "payment_methods": [
+    0
+   ],
+   "longitude": 16.49579503,
+   "latitude": 50.85525583,
+   "suspended": false,
+   "id": 215266,
+   "type": "E",
+   "images": [],
+   "ts": "2026-09-15T07:23:31+02:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "świdnicki",
+    "community": "Świdnica",
+    "city": "Świdnica"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 90900,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 18.685555,
+   "latitude": 50.033972,
+   "suspended": false,
+   "id": 235489,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:02:32+01:00",
+   "location": {
+    "province": "śląskie",
+    "district": "Żory",
+    "community": "Żory",
+    "city": "Żory"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 96943,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 19.146803,
+   "latitude": 50.779795,
+   "suspended": false,
+   "id": 236218,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:08:45+01:00",
+   "location": {
+    "province": "śląskie",
+    "district": "Częstochowa",
+    "community": "Częstochowa",
+    "city": "Częstochowa"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 97706,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 18.538978,
+   "latitude": 53.97076,
+   "suspended": false,
+   "id": 236454,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:14:49+01:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "starogardzki",
+    "community": "Starogard Gdański",
+    "city": "Starogard Gdański"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 97925,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 16.941059,
+   "latitude": 51.146833,
+   "suspended": false,
+   "id": 236155,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:07:31+01:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "Wrocław",
+    "community": "Wrocław",
+    "city": "Wrocław"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 97983,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 18.417902,
+   "latitude": 50.875431,
+   "suspended": false,
+   "id": 236340,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:11:50+01:00",
+   "location": {
+    "province": "opolskie",
+    "district": "oleski",
+    "community": "Olesno",
+    "city": "Olesno"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 91977,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 17.283363,
+   "latitude": 50.945336,
+   "suspended": false,
+   "id": 114871,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:04:28+01:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "oławski",
+    "community": "Oława",
+    "city": "Oława"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 94415,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 15.516623,
+   "latitude": 51.936922,
+   "suspended": false,
+   "id": 116290,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:02:03+01:00",
+   "location": {
+    "province": "lubuskie",
+    "district": "Zielona Góra",
+    "community": "Zielona Góra",
+    "city": "Zielona Góra"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 95657,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 18.439802,
+   "latitude": 53.407223,
+   "suspended": false,
+   "id": 233958,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:03:22+01:00",
+   "location": {
+    "province": "kujawsko-pomorskie",
+    "district": "świecki",
+    "community": "Świecie",
+    "city": "Świecie"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32
+   ],
+   "pool_id": 96113,
+   "payment_methods": [
+    2,
+    4
+   ],
+   "longitude": 17.499885,
+   "latitude": 51.966656,
+   "suspended": false,
+   "id": 233894,
+   "type": "E",
+   "images": [],
+   "ts": "2026-12-05T20:02:13+01:00",
+   "location": {
+    "province": "wielkopolskie",
+    "district": "jarociński",
+    "community": "Jarocin",
+    "city": "Jarocin"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 82880,
    "payment_methods": [
     1,
     4
    ],
-   "longitude": 22.4904,
-   "latitude": 51.234594,
+   "longitude": 18.5238628,
+   "latitude": 54.5265656,
    "suspended": false,
-   "id": 184012,
+   "id": 98197,
    "type": "E",
    "images": [],
-   "ts": "2025-10-14T07:21:21+02:00",
+   "ts": "2021-11-02T08:22:15+01:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "Gdynia",
+    "community": "Gdynia",
+    "city": "Gdynia"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 82880,
+   "payment_methods": [
+    1,
+    4
+   ],
+   "longitude": 18.5238628,
+   "latitude": 54.5265656,
+   "suspended": false,
+   "id": 98198,
+   "type": "E",
+   "images": [],
+   "ts": "2021-11-02T08:22:22+01:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "Gdynia",
+    "community": "Gdynia",
+    "city": "Gdynia"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 35250,
+   "payment_methods": [
+    2,
+    4,
+    16,
+    32
+   ],
+   "longitude": 19.44100767,
+   "latitude": 49.98808698,
+   "suspended": false,
+   "id": 41728,
+   "type": "E",
+   "images": [],
+   "ts": "2023-11-10T05:51:32+01:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "oświęcimski",
+    "community": "Zator",
+    "city": "Zator"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 87090,
+   "payment_methods": [
+    2,
+    4,
+    16,
+    32
+   ],
+   "longitude": 20.46107928,
+   "latitude": 51.987846,
+   "suspended": false,
+   "id": 119379,
+   "type": "E",
+   "images": [],
+   "ts": "2024-12-09T11:58:05+01:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "żyrardowski",
+    "community": "Mszczonów",
+    "city": "Wręcza"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 87414,
+   "payment_methods": [
+    2,
+    4,
+    16,
+    32
+   ],
+   "longitude": 16.951912,
+   "latitude": 54.524895,
+   "suspended": false,
+   "id": 106278,
+   "type": "E",
+   "images": [],
+   "ts": "2023-11-10T05:53:55+01:00",
+   "location": {
+    "province": "pomorskie",
+    "district": "słupski",
+    "community": "Słupsk",
+    "city": "Strzelinko"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 89749,
+   "payment_methods": [
+    2,
+    4,
+    16,
+    32
+   ],
+   "longitude": 17.0466645,
+   "latitude": 51.1049996,
+   "suspended": false,
+   "id": 109503,
+   "type": "E",
+   "images": [],
+   "ts": "2024-02-01T05:22:53+01:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "Wrocław",
+    "community": "Wrocław",
+    "city": "Wrocław"
+   }
+  },
+  {
+   "authentication_methods": [
+    0,
+    2,
+    4,
+    32,
+    64
+   ],
+   "pool_id": 79964,
+   "payment_methods": [
+    2,
+    32,
+    128
+   ],
+   "longitude": 22.60002,
+   "latitude": 51.251066,
+   "suspended": false,
+   "id": 94989,
+   "type": "E",
+   "images": [
+    {
+     "uri": "https://eipa.udt.gov.pl/images/objects/0c27a93606855d6582aedb01af07c013.jpg",
+     "ts": "2022-02-14T16:50:03+01:00",
+     "thumbnail_uri": "https://eipa.udt.gov.pl/images/objects/thumbs/0c27a93606855d6582aedb01af07c013_thumb.jpg"
+    }
+   ],
+   "ts": "2023-11-10T05:52:18+01:00",
    "location": {
     "province": "lubelskie",
     "district": "Lublin",
@@ -651,50 +845,29 @@
   {
    "authentication_methods": [
     2,
-    32
+    4,
+    32,
+    64
    ],
-   "pool_id": 106530,
+   "pool_id": 90596,
    "payment_methods": [
-    0
-   ],
-   "longitude": 18.48809164,
-   "latitude": 52.01162166,
-   "suspended": false,
-   "id": 224764,
-   "type": "E",
-   "images": [],
-   "ts": "2026-08-07T08:27:38+02:00",
-   "location": {
-    "province": "wielkopolskie",
-    "district": "turecki",
-    "community": "Turek",
-    "city": "Turek"
-   }
-  },
-  {
-   "authentication_methods": [
     2,
     4,
-    8,
-    32
+    32,
+    128
    ],
-   "pool_id": 96879,
-   "payment_methods": [
-    2,
-    4
-   ],
-   "longitude": 20.576824,
-   "latitude": 50.882023,
+   "longitude": 15.305736,
+   "latitude": 51.615967,
    "suspended": false,
-   "id": 236178,
+   "id": 110627,
    "type": "E",
    "images": [],
-   "ts": "2026-12-05T20:07:48+01:00",
+   "ts": "2024-03-07T05:22:52+01:00",
    "location": {
-    "province": "świętokrzyskie",
-    "district": "Kielce",
-    "community": "Kielce",
-    "city": "Kielce"
+    "province": "lubuskie",
+    "district": "żagański",
+    "community": "Żagań",
+    "city": "Żagań"
    }
   },
   {
@@ -704,25 +877,81 @@
     32,
     64
    ],
-   "pool_id": 92112,
+   "pool_id": 93921,
    "payment_methods": [
     2,
     4,
     16,
     128
    ],
-   "longitude": 15.54142108,
-   "latitude": 51.97097839,
+   "longitude": 16.9738081,
+   "latitude": 51.1228788,
    "suspended": false,
-   "id": 112870,
+   "id": 114765,
    "type": "E",
    "images": [],
-   "ts": "2024-08-22T05:19:07+02:00",
+   "ts": "2024-08-30T05:19:09+02:00",
+   "location": {
+    "province": "dolnośląskie",
+    "district": "Wrocław",
+    "community": "Wrocław",
+    "city": "Wrocław"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    32,
+    64
+   ],
+   "pool_id": 94996,
+   "payment_methods": [
+    2,
+    4,
+    16,
+    128
+   ],
+   "longitude": 22.82263563,
+   "latitude": 49.94883027,
+   "suspended": false,
+   "id": 118280,
+   "type": "E",
+   "images": [],
+   "ts": "2024-11-06T05:19:18+01:00",
+   "location": {
+    "province": "podkarpackie",
+    "district": "jarosławski",
+    "community": "Radymno",
+    "city": "Radymno"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    32,
+    64
+   ],
+   "pool_id": 96917,
+   "payment_methods": [
+    2,
+    4,
+    32,
+    128
+   ],
+   "longitude": 14.83147038,
+   "latitude": 52.34736487,
+   "suspended": false,
+   "id": 120713,
+   "type": "E",
+   "images": [],
+   "ts": "2025-05-17T05:20:03+02:00",
    "location": {
     "province": "lubuskie",
-    "district": "Zielona Góra",
-    "community": "Zielona Góra",
-    "city": "Zielona Góra"
+    "district": "słubicki",
+    "community": "Rzepin",
+    "city": "Rzepin"
    }
   },
   {
@@ -752,47 +981,22 @@
     0,
     32
    ],
-   "pool_id": 88979,
-   "payment_methods": [
-    2,
-    4,
-    16,
-    128
-   ],
-   "longitude": 15.50948324,
-   "latitude": 51.93982559,
-   "suspended": false,
-   "id": 108411,
-   "type": "E",
-   "images": [],
-   "ts": "2026-11-12T11:28:13+01:00",
-   "location": {
-    "province": "lubuskie",
-    "district": "Zielona Góra",
-    "community": "Zielona Góra",
-    "city": "Zielona Góra"
-   }
-  },
-  {
-   "authentication_methods": [
-    0
-   ],
-   "pool_id": 90769,
+   "pool_id": 89267,
    "payment_methods": [
     4
    ],
-   "longitude": 18.85342181,
-   "latitude": 52.76114734,
+   "longitude": 20.76834097,
+   "latitude": 52.07344341,
    "suspended": false,
-   "id": 110964,
+   "id": 108848,
    "type": "E",
    "images": [],
-   "ts": "2025-09-29T15:19:28+02:00",
+   "ts": "2023-12-23T05:22:38+01:00",
    "location": {
-    "province": "kujawsko-pomorskie",
-    "district": "włocławski",
-    "community": "Lubanie",
-    "city": "Zosin"
+    "province": "mazowieckie",
+    "district": "pruszkowski",
+    "community": "Nadarzyn",
+    "city": "Stara Wieś"
    }
   },
   {
@@ -821,69 +1025,93 @@
    "authentication_methods": [
     0
    ],
-   "pool_id": 96599,
+   "pool_id": 98664,
    "payment_methods": [
     4
    ],
-   "longitude": 20.236796,
-   "latitude": 52.074329,
+   "longitude": 19.657721,
+   "latitude": 51.842043,
    "suspended": false,
-   "id": 120277,
+   "id": 124522,
    "type": "E",
    "images": [],
-   "ts": "2025-06-18T05:20:23+02:00",
+   "ts": "2025-10-10T05:21:01+02:00",
    "location": {
     "province": "łódzkie",
-    "district": "skierniewicki",
-    "community": "Bolimów",
-    "city": "Gajówka Modrzew"
+    "district": "łódzki wschodni",
+    "community": "Nowosolna",
+    "city": "Nowe Skoszewy"
    }
   },
   {
    "authentication_methods": [
+    2
+   ],
+   "pool_id": 83479,
+   "payment_methods": [
     0
    ],
-   "pool_id": 99089,
-   "payment_methods": [
-    4
-   ],
-   "longitude": 15.513678,
-   "latitude": 51.939684,
+   "longitude": 16.93763,
+   "latitude": 52.950378,
    "suspended": false,
-   "id": 126748,
+   "id": 98976,
    "type": "E",
    "images": [],
-   "ts": "2026-07-21T12:51:40+02:00",
+   "ts": "2023-11-10T05:52:32+01:00",
    "location": {
-    "province": "lubuskie",
-    "district": "Zielona Góra",
-    "community": "Zielona Góra",
-    "city": "Zielona Góra"
+    "province": "wielkopolskie",
+    "district": "chodzieski",
+    "community": "Chodzież",
+    "city": "Podanin"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 87302,
+   "pool_id": 91166,
    "payment_methods": [
     2,
     4,
     16,
     32
    ],
-   "longitude": 21.564538,
-   "latitude": 53.647351,
+   "longitude": 18.8660271,
+   "latitude": 50.2822099,
    "suspended": false,
-   "id": 106117,
+   "id": 111466,
    "type": "E",
    "images": [],
-   "ts": "2024-03-12T13:18:49+01:00",
+   "ts": "2024-06-20T10:37:59+02:00",
    "location": {
-    "province": "warmińsko-mazurskie",
-    "district": "piski",
-    "community": "Ruciane-Nida",
-    "city": "Ruciane-Nida"
+    "province": "śląskie",
+    "district": "Ruda Śląska",
+    "community": "Ruda Śląska",
+    "city": "Ruda Śląska"
+   }
+  },
+  {
+   "authentication_methods": [
+    2,
+    32
+   ],
+   "pool_id": 88399,
+   "payment_methods": [
+    16,
+    128
+   ],
+   "longitude": 17.9317236,
+   "latitude": 50.6806847,
+   "suspended": false,
+   "id": 107611,
+   "type": "E",
+   "images": [],
+   "ts": "2025-04-01T12:56:53+02:00",
+   "location": {
+    "province": "opolskie",
+    "district": "Opole",
+    "community": "Opole",
+    "city": "Opole"
    }
   },
   {
@@ -915,32 +1143,6 @@
   {
    "authentication_methods": [
     2,
-    4,
-    32
-   ],
-   "pool_id": 88473,
-   "payment_methods": [
-    2,
-    32,
-    128
-   ],
-   "longitude": 18.630799,
-   "latitude": 53.88921,
-   "suspended": false,
-   "id": 107715,
-   "type": "E",
-   "images": [],
-   "ts": "2025-08-28T12:16:19+02:00",
-   "location": {
-    "province": "pomorskie",
-    "district": "tczewski",
-    "community": "Pelplin",
-    "city": "Rombark"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
     4
    ],
    "pool_id": 88475,
@@ -961,32 +1163,6 @@
     "district": "brzeziński",
     "community": "Dmosin",
     "city": "Nowostawy Dolne"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    32
-   ],
-   "pool_id": 88477,
-   "payment_methods": [
-    2,
-    4,
-    32
-   ],
-   "longitude": 15.033013,
-   "latitude": 51.176876,
-   "suspended": false,
-   "id": 109100,
-   "type": "E",
-   "images": [],
-   "ts": "2025-08-28T12:26:17+02:00",
-   "location": {
-    "province": "dolnośląskie",
-    "district": "zgorzelecki",
-    "community": "Zgorzelec",
-    "city": "Jędrzychowice"
    }
   },
   {
@@ -1022,72 +1198,25 @@
     32,
     64
    ],
-   "pool_id": 89472,
-   "payment_methods": [
-    2,
-    4,
-    32,
-    128
-   ],
-   "longitude": 19.834399,
-   "latitude": 49.989076,
-   "suspended": false,
-   "id": 109103,
-   "type": "E",
-   "images": [],
-   "ts": "2026-09-02T15:48:21+02:00",
-   "location": {
-    "province": "małopolskie",
-    "district": "krakowski",
-    "community": "Skawina",
-    "city": "Skawina"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 104640,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 16.868305,
-   "latitude": 52.410595,
-   "suspended": false,
-   "id": 233832,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-05T20:00:53+01:00",
-   "location": {
-    "province": "wielkopolskie",
-    "district": "Poznań",
-    "community": "Poznań",
-    "city": "Poznań"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 99030,
+   "pool_id": 91486,
    "payment_methods": [
     2,
     4,
     16,
-    32
+    128
    ],
-   "longitude": 18.8489192,
-   "latitude": 50.2985582,
+   "longitude": 16.158323,
+   "latitude": 54.202506,
    "suspended": false,
-   "id": 126514,
+   "id": 111950,
    "type": "E",
    "images": [],
-   "ts": "2026-01-28T16:12:43+01:00",
+   "ts": "2026-09-02T15:49:04+02:00",
    "location": {
-    "province": "śląskie",
-    "district": "Ruda Śląska",
-    "community": "Ruda Śląska",
-    "city": "Ruda Śląska"
+    "province": "zachodniopomorskie",
+    "district": "Koszalin",
+    "community": "Koszalin",
+    "city": "Koszalin"
    }
   },
   {
@@ -1164,22 +1293,66 @@
     32,
     128
    ],
-   "pool_id": 96966,
+   "pool_id": 96968,
    "payment_methods": [
     2
    ],
-   "longitude": 21.088114,
-   "latitude": 52.3019,
+   "longitude": 22.570222,
+   "latitude": 51.282172,
    "suspended": false,
-   "id": 120782,
+   "id": 120784,
    "type": "E",
    "images": [],
-   "ts": "2026-04-08T10:26:33+02:00",
+   "ts": "2026-04-24T05:21:38+02:00",
    "location": {
-    "province": "mazowieckie",
-    "district": "wołomiński",
-    "community": "Ząbki",
-    "city": "Ząbki"
+    "province": "lubelskie",
+    "district": "Lublin",
+    "community": "Lublin",
+    "city": "Lublin"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 96968,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 22.570222,
+   "latitude": 51.282172,
+   "suspended": false,
+   "id": 148167,
+   "type": "E",
+   "images": [],
+   "ts": "2026-04-29T05:21:44+02:00",
+   "location": {
+    "province": "lubelskie",
+    "district": "Lublin",
+    "community": "Lublin",
+    "city": "Lublin"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 96968,
+   "payment_methods": [
+    2
+   ],
+   "longitude": 22.570222,
+   "latitude": 51.282172,
+   "suspended": false,
+   "id": 148168,
+   "type": "E",
+   "images": [],
+   "ts": "2026-04-29T05:21:44+02:00",
+   "location": {
+    "province": "lubelskie",
+    "district": "Lublin",
+    "community": "Lublin",
+    "city": "Lublin"
    }
   },
   {
@@ -1187,314 +1360,88 @@
     32,
     128
    ],
-   "pool_id": 96966,
+   "pool_id": 98919,
    "payment_methods": [
     2
    ],
-   "longitude": 21.088114,
-   "latitude": 52.3019,
+   "longitude": 16.837784,
+   "latitude": 52.353215,
    "suspended": false,
-   "id": 121268,
+   "id": 126072,
    "type": "E",
    "images": [],
-   "ts": "2026-04-08T10:26:33+02:00",
+   "ts": "2025-11-26T05:21:00+01:00",
    "location": {
-    "province": "mazowieckie",
-    "district": "wołomiński",
-    "community": "Ząbki",
-    "city": "Ząbki"
-   }
-  },
-  {
-   "authentication_methods": [
-    32,
-    128
-   ],
-   "pool_id": 96966,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 21.088114,
-   "latitude": 52.3019,
-   "suspended": false,
-   "id": 121269,
-   "type": "E",
-   "images": [],
-   "ts": "2026-04-08T10:26:33+02:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "wołomiński",
-    "community": "Ząbki",
-    "city": "Ząbki"
-   }
-  },
-  {
-   "authentication_methods": [
-    32,
-    128
-   ],
-   "pool_id": 96966,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 21.088114,
-   "latitude": 52.3019,
-   "suspended": false,
-   "id": 121270,
-   "type": "E",
-   "images": [],
-   "ts": "2026-04-08T10:26:33+02:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "wołomiński",
-    "community": "Ząbki",
-    "city": "Ząbki"
-   }
-  },
-  {
-   "authentication_methods": [
-    32,
-    128
-   ],
-   "pool_id": 96969,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 14.67017,
-   "latitude": 53.381877,
-   "suspended": false,
-   "id": 120785,
-   "type": "E",
-   "images": [],
-   "ts": "2026-11-10T11:40:09+01:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "Szczecin",
-    "community": "Szczecin",
-    "city": "Szczecin"
-   }
-  },
-  {
-   "authentication_methods": [
-    32,
-    128
-   ],
-   "pool_id": 96969,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 14.67017,
-   "latitude": 53.381877,
-   "suspended": false,
-   "id": 121263,
-   "type": "E",
-   "images": [],
-   "ts": "2025-05-11T05:19:56+02:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "Szczecin",
-    "community": "Szczecin",
-    "city": "Szczecin"
-   }
-  },
-  {
-   "authentication_methods": [
-    32,
-    128
-   ],
-   "pool_id": 96969,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 14.67017,
-   "latitude": 53.381877,
-   "suspended": false,
-   "id": 121264,
-   "type": "E",
-   "images": [],
-   "ts": "2025-05-11T05:19:56+02:00",
-   "location": {
-    "province": "zachodniopomorskie",
-    "district": "Szczecin",
-    "community": "Szczecin",
-    "city": "Szczecin"
+    "province": "wielkopolskie",
+    "district": "Poznań",
+    "community": "Poznań",
+    "city": "Poznań"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 96969,
+   "pool_id": 98919,
    "payment_methods": [
     2
    ],
-   "longitude": 14.67017,
-   "latitude": 53.381877,
+   "longitude": 16.837784,
+   "latitude": 52.353215,
    "suspended": false,
-   "id": 206852,
+   "id": 128222,
    "type": "E",
    "images": [],
-   "ts": "2026-08-26T05:22:06+02:00",
+   "ts": "2025-11-26T05:21:00+01:00",
    "location": {
-    "province": "zachodniopomorskie",
-    "district": "Szczecin",
-    "community": "Szczecin",
-    "city": "Szczecin"
+    "province": "wielkopolskie",
+    "district": "Poznań",
+    "community": "Poznań",
+    "city": "Poznań"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 98674,
+   "pool_id": 98919,
    "payment_methods": [
     2
    ],
-   "longitude": 18.371378,
-   "latitude": 54.585729,
+   "longitude": 16.837784,
+   "latitude": 52.353215,
    "suspended": false,
-   "id": 124658,
+   "id": 128223,
    "type": "E",
    "images": [],
-   "ts": "2025-11-14T05:20:58+01:00",
+   "ts": "2025-11-26T05:21:00+01:00",
    "location": {
-    "province": "pomorskie",
-    "district": "wejherowski",
-    "community": "Rumia",
-    "city": "Rumia"
+    "province": "wielkopolskie",
+    "district": "Poznań",
+    "community": "Poznań",
+    "city": "Poznań"
    }
   },
   {
    "authentication_methods": [
     32
    ],
-   "pool_id": 98674,
+   "pool_id": 98919,
    "payment_methods": [
     2
    ],
-   "longitude": 18.371378,
-   "latitude": 54.585729,
+   "longitude": 16.837784,
+   "latitude": 52.353215,
    "suspended": false,
-   "id": 124867,
+   "id": 206853,
    "type": "E",
    "images": [],
-   "ts": "2025-11-14T05:20:58+01:00",
+   "ts": "2026-09-02T05:22:05+02:00",
    "location": {
-    "province": "pomorskie",
-    "district": "wejherowski",
-    "community": "Rumia",
-    "city": "Rumia"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 98674,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 18.371378,
-   "latitude": 54.585729,
-   "suspended": false,
-   "id": 124868,
-   "type": "E",
-   "images": [],
-   "ts": "2025-11-14T05:20:58+01:00",
-   "location": {
-    "province": "pomorskie",
-    "district": "wejherowski",
-    "community": "Rumia",
-    "city": "Rumia"
-   }
-  },
-  {
-   "authentication_methods": [
-    32,
-    128
-   ],
-   "pool_id": 99522,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 16.968201,
-   "latitude": 51.052305,
-   "suspended": false,
-   "id": 127482,
-   "type": "E",
-   "images": [],
-   "ts": "2026-08-09T21:22:09+02:00",
-   "location": {
-    "province": "dolnośląskie",
-    "district": "wrocławski",
-    "community": "Kobierzyce",
-    "city": "Bielany Wrocławskie"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 99522,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 16.968201,
-   "latitude": 51.052305,
-   "suspended": false,
-   "id": 206854,
-   "type": "E",
-   "images": [],
-   "ts": "2026-08-09T21:22:09+02:00",
-   "location": {
-    "province": "dolnośląskie",
-    "district": "wrocławski",
-    "community": "Kobierzyce",
-    "city": "Bielany Wrocławskie"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 99522,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 16.968201,
-   "latitude": 51.052305,
-   "suspended": false,
-   "id": 206855,
-   "type": "E",
-   "images": [],
-   "ts": "2026-08-09T21:22:09+02:00",
-   "location": {
-    "province": "dolnośląskie",
-    "district": "wrocławski",
-    "community": "Kobierzyce",
-    "city": "Bielany Wrocławskie"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 99522,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 16.968201,
-   "latitude": 51.052305,
-   "suspended": false,
-   "id": 206856,
-   "type": "E",
-   "images": [],
-   "ts": "2026-08-18T05:22:13+02:00",
-   "location": {
-    "province": "dolnośląskie",
-    "district": "wrocławski",
-    "community": "Kobierzyce",
-    "city": "Bielany Wrocławskie"
+    "province": "wielkopolskie",
+    "district": "Poznań",
+    "community": "Poznań",
+    "city": "Poznań"
    }
   },
   {
@@ -1565,79 +1512,27 @@
   },
   {
    "authentication_methods": [
-    2,
-    4
-   ],
-   "pool_id": 89478,
-   "payment_methods": [
-    2
-   ],
-   "longitude": 21.725305,
-   "latitude": 50.687292,
-   "suspended": false,
-   "id": 109122,
-   "type": "E",
-   "images": [
-    {
-     "uri": "https://eipa.udt.gov.pl/images/objects/3b31fef5c01526ee2e5517d317c3f93a.jpg",
-     "ts": "2024-01-19T08:23:34+01:00",
-     "thumbnail_uri": "https://eipa.udt.gov.pl/images/objects/thumbs/3b31fef5c01526ee2e5517d317c3f93a_thumb.jpg"
-    }
-   ],
-   "ts": "2024-01-20T05:22:31+01:00",
-   "location": {
-    "province": "świętokrzyskie",
-    "district": "sandomierski",
-    "community": "Sandomierz",
-    "city": "Sandomierz"
-   }
-  },
-  {
-   "authentication_methods": [
     32
    ],
-   "pool_id": 97859,
-   "payment_methods": [
-    32,
-    128
-   ],
-   "longitude": 16.57929843,
-   "latitude": 52.61805297,
-   "suspended": false,
-   "id": 122164,
-   "type": "E",
-   "images": [],
-   "ts": "2026-07-08T11:32:32+02:00",
-   "location": {
-    "province": "wielkopolskie",
-    "district": "szamotulski",
-    "community": "Szamotuły",
-    "city": "Szamotuły"
-   }
-  },
-  {
-   "authentication_methods": [
-    32
-   ],
-   "pool_id": 95453,
+   "pool_id": 96899,
    "payment_methods": [
     2,
     4,
     16,
     32
    ],
-   "longitude": 15.5386161,
-   "latitude": 50.8263305,
+   "longitude": 18.4747345,
+   "latitude": 54.4739052,
    "suspended": false,
-   "id": 118837,
+   "id": 120687,
    "type": "E",
    "images": [],
-   "ts": "2024-12-12T05:19:30+01:00",
+   "ts": "2025-04-12T05:19:52+02:00",
    "location": {
-    "province": "dolnośląskie",
-    "district": "karkonoski",
-    "community": "Szklarska Poręba",
-    "city": "Szklarska Poręba"
+    "province": "pomorskie",
+    "district": "Gdynia",
+    "community": "Gdynia",
+    "city": "Gdynia"
    }
   },
   {
@@ -1648,23 +1543,23 @@
     32,
     64
    ],
-   "pool_id": 100413,
+   "pool_id": 100330,
    "payment_methods": [
     2,
     128
    ],
-   "longitude": 16.6558001,
-   "latitude": 50.7306001,
+   "longitude": 18.276689,
+   "latitude": 50.463719,
    "suspended": false,
-   "id": 129055,
+   "id": 128920,
    "type": "E",
    "images": [],
-   "ts": "2026-10-09T13:43:20+02:00",
+   "ts": "2026-10-09T15:58:14+02:00",
    "location": {
-    "province": "dolnośląskie",
-    "district": "dzierżoniowski",
-    "community": "Dzierżoniów",
-    "city": "Dzierżoniów"
+    "province": "opolskie",
+    "district": "strzelecki",
+    "community": "Ujazd",
+    "city": "Olszowa"
    }
   },
   {
@@ -1675,23 +1570,23 @@
     32,
     64
    ],
-   "pool_id": 100571,
+   "pool_id": 100330,
    "payment_methods": [
     2,
     128
    ],
-   "longitude": 19.39442,
-   "latitude": 52.278959,
+   "longitude": 18.276689,
+   "latitude": 50.463719,
    "suspended": false,
-   "id": 129244,
+   "id": 128921,
    "type": "E",
    "images": [],
-   "ts": "2026-10-11T20:36:05+02:00",
+   "ts": "2026-10-08T23:21:38+02:00",
    "location": {
-    "province": "łódzkie",
-    "district": "kutnowski",
-    "community": "Strzelce",
-    "city": "Sójki"
+    "province": "opolskie",
+    "district": "strzelecki",
+    "community": "Ujazd",
+    "city": "Olszowa"
    }
   },
   {
@@ -1702,23 +1597,23 @@
     32,
     64
    ],
-   "pool_id": 100571,
+   "pool_id": 100330,
    "payment_methods": [
     2,
     128
    ],
-   "longitude": 19.39442,
-   "latitude": 52.278959,
+   "longitude": 18.276689,
+   "latitude": 50.463719,
    "suspended": false,
-   "id": 129245,
+   "id": 128922,
    "type": "E",
    "images": [],
-   "ts": "2026-10-12T15:35:01+02:00",
+   "ts": "2026-10-09T15:18:10+02:00",
    "location": {
-    "province": "łódzkie",
-    "district": "kutnowski",
-    "community": "Strzelce",
-    "city": "Sójki"
+    "province": "opolskie",
+    "district": "strzelecki",
+    "community": "Ujazd",
+    "city": "Olszowa"
    }
   },
   {
@@ -1729,50 +1624,23 @@
     32,
     64
    ],
-   "pool_id": 100571,
+   "pool_id": 100492,
    "payment_methods": [
     2,
     128
    ],
-   "longitude": 19.39442,
-   "latitude": 52.278959,
+   "longitude": 21.478757,
+   "latitude": 51.624209,
    "suspended": false,
-   "id": 129246,
+   "id": 129157,
    "type": "E",
    "images": [],
-   "ts": "2026-10-11T15:38:04+02:00",
-   "location": {
-    "province": "łódzkie",
-    "district": "kutnowski",
-    "community": "Strzelce",
-    "city": "Sójki"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 100627,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 20.4440088,
-   "latitude": 52.063743,
-   "suspended": false,
-   "id": 129310,
-   "type": "E",
-   "images": [],
-   "ts": "2026-10-22T07:33:07+02:00",
+   "ts": "2026-10-09T13:28:31+02:00",
    "location": {
     "province": "mazowieckie",
-    "district": "żyrardowski",
-    "community": "Żyrardów",
-    "city": "Żyrardów"
+    "district": "kozienicki",
+    "community": "Kozienice",
+    "city": "Chinów"
    }
   },
   {
@@ -1810,187 +1678,77 @@
     32,
     64
    ],
-   "pool_id": 102131,
+   "pool_id": 101017,
    "payment_methods": [
     2,
     128
    ],
-   "longitude": 20.3802889,
-   "latitude": 52.6283775,
+   "longitude": 16.9942355,
+   "latitude": 52.3561075,
    "suspended": false,
-   "id": 131547,
+   "id": 129821,
    "type": "E",
    "images": [],
-   "ts": "2026-11-28T16:28:39+01:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "płoński",
-    "community": "Płońsk",
-    "city": "Płońsk"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 102131,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 20.3802889,
-   "latitude": 52.6283775,
-   "suspended": false,
-   "id": 131548,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-01T01:23:16+01:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "płoński",
-    "community": "Płońsk",
-    "city": "Płońsk"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 102131,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 20.3802889,
-   "latitude": 52.6283775,
-   "suspended": false,
-   "id": 131549,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-01T01:38:16+01:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "płoński",
-    "community": "Płońsk",
-    "city": "Płońsk"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 102131,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 20.3802889,
-   "latitude": 52.6283775,
-   "suspended": false,
-   "id": 131550,
-   "type": "E",
-   "images": [],
-   "ts": "2026-11-30T13:20:12+01:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "płoński",
-    "community": "Płońsk",
-    "city": "Płońsk"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 102131,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 20.3802889,
-   "latitude": 52.6283775,
-   "suspended": false,
-   "id": 131551,
-   "type": "E",
-   "images": [],
-   "ts": "2026-12-03T12:42:49+01:00",
-   "location": {
-    "province": "mazowieckie",
-    "district": "płoński",
-    "community": "Płońsk",
-    "city": "Płońsk"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 100974,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 16.1861547,
-   "latitude": 51.4111546,
-   "suspended": false,
-   "id": 129761,
-   "type": "E",
-   "images": [],
-   "ts": "2026-10-09T08:11:04+02:00",
-   "location": {
-    "province": "dolnośląskie",
-    "district": "lubiński",
-    "community": "Lubin",
-    "city": "Lubin"
-   }
-  },
-  {
-   "authentication_methods": [
-    2,
-    4,
-    8,
-    32,
-    64
-   ],
-   "pool_id": 101700,
-   "payment_methods": [
-    2,
-    128
-   ],
-   "longitude": 16.957079,
-   "latitude": 52.403176,
-   "suspended": false,
-   "id": 130881,
-   "type": "E",
-   "images": [],
-   "ts": "2026-10-12T14:23:32+02:00",
+   "ts": "2026-10-09T16:18:13+02:00",
    "location": {
     "province": "wielkopolskie",
     "district": "Poznań",
     "community": "Poznań",
     "city": "Poznań"
    }
+  },
+  {
+   "authentication_methods": [
+    2,
+    4,
+    8,
+    32,
+    64
+   ],
+   "pool_id": 101124,
+   "payment_methods": [
+    2,
+    128
+   ],
+   "longitude": 20.900587,
+   "latitude": 52.184551,
+   "suspended": false,
+   "id": 130012,
+   "type": "E",
+   "images": [],
+   "ts": "2026-10-09T15:48:33+02:00",
+   "location": {
+    "province": "mazowieckie",
+    "district": "Warszawa",
+    "community": "Warszawa",
+    "city": "Warszawa"
+   }
+  },
+  {
+   "authentication_methods": [
+    32
+   ],
+   "pool_id": 103993,
+   "payment_methods": [
+    2,
+    4,
+    16,
+    32
+   ],
+   "longitude": 19.992861,
+   "latitude": 50.079944,
+   "suspended": false,
+   "id": 161362,
+   "type": "E",
+   "images": [],
+   "ts": "2026-07-23T05:21:57+02:00",
+   "location": {
+    "province": "małopolskie",
+    "district": "Kraków",
+    "community": "Kraków",
+    "city": "Kraków"
+   }
   }
  ],
- "generated": "2026-12-06T10:35:07+01:00"
+ "generated": "2026-12-06T10:40:07+01:00"
 }

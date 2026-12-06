@@ -5,24 +5,24 @@
       "status": 200,
       "headers": {
         "Cache-Control": "public",
-        "Last-Modified": "Sun, 06 Dec 2026 09:38:01 GMT",
+        "Last-Modified": "Sun, 06 Dec 2026 09:40:01 GMT",
         "Content-Type": "application/json"
       },
       "bytes_on_wire": 5998,
       "bytes_decoded": 5998,
-      "seconds": 1.0
+      "seconds": 1.1
     },
     {
       "resource": "operator",
       "status": 200,
       "headers": {
         "Cache-Control": "public",
-        "Last-Modified": "Sun, 06 Dec 2026 09:35:03 GMT",
+        "Last-Modified": "Sun, 06 Dec 2026 09:40:03 GMT",
         "Content-Type": "application/json"
       },
       "bytes_on_wire": 105035,
       "bytes_decoded": 105035,
-      "seconds": 1.1
+      "seconds": 1.4
     },
     {
       "resource": "pool",
@@ -34,19 +34,19 @@
       },
       "bytes_on_wire": 6620529,
       "bytes_decoded": 6620529,
-      "seconds": 1.6
+      "seconds": 2.2
     },
     {
       "resource": "station",
       "status": 200,
       "headers": {
         "Cache-Control": "public",
-        "Last-Modified": "Sun, 06 Dec 2026 09:35:07 GMT",
+        "Last-Modified": "Sun, 06 Dec 2026 09:40:07 GMT",
         "Content-Type": "application/json"
       },
       "bytes_on_wire": 2439035,
       "bytes_decoded": 2439035,
-      "seconds": 1.3
+      "seconds": 2.1
     },
     {
       "resource": "point",
@@ -58,19 +58,19 @@
       },
       "bytes_on_wire": 4894464,
       "bytes_decoded": 4894464,
-      "seconds": 1.6
+      "seconds": 2.4
     },
     {
       "resource": "dynamic",
       "status": 200,
       "headers": {
         "Cache-Control": "public",
-        "Last-Modified": "Sun, 06 Dec 2026 09:39:06 GMT",
+        "Last-Modified": "Sun, 06 Dec 2026 09:40:07 GMT",
         "Content-Type": "application/json"
       },
-      "bytes_on_wire": 9069905,
-      "bytes_decoded": 9069905,
-      "seconds": 1.7
+      "bytes_on_wire": 9069735,
+      "bytes_decoded": 9069735,
+      "seconds": 2.2
     }
   ],
   "files": {
@@ -99,7 +99,7 @@
         "data",
         "generated"
       ],
-      "generated": "2026-12-06T10:35:03+01:00",
+      "generated": "2026-12-06T10:40:03+01:00",
       "record_count": 513,
       "record_keys_in_first_2000": {
         "id": 513,
@@ -229,7 +229,7 @@
         "data",
         "generated"
       ],
-      "generated": "2026-12-06T10:35:07+01:00",
+      "generated": "2026-12-06T10:40:07+01:00",
       "record_count": 7487,
       "record_keys_in_first_2000": {
         "authentication_methods": 2000,
@@ -323,7 +323,7 @@
         "data",
         "generated"
       ],
-      "generated": "2026-12-06T10:39:06+01:00",
+      "generated": "2026-12-06T10:40:07+01:00",
       "record_count": 15267,
       "record_keys_in_first_2000": {
         "point_id": 2000,
@@ -363,22 +363,25 @@
   },
   "sample_pools_per_network_pattern_available": {
     "greenway": 948,
-    "powerdot": 0,
+    "power dot": 574,
     "orlen": 170,
     "ionity": 17,
     "tesla": 21,
     "elocity": 283,
     "ekoen": 25,
-    "gls": 0
+    "lidl": 592,
+    "kaufland": 202,
+    "energa": 371,
+    "noxo": 229
   },
-  "sample_pool_count": 50,
+  "sample_pool_count": 56,
   "dynamic_stats": {
     "records": 15267,
     "with_status_object": 15088,
     "prices_per_point_histogram": {
-      "0": 1522,
+      "0": 1523,
       "1": 11330,
-      "2": 1842,
+      "2": 1841,
       "3": 205,
       "4": 3,
       "5": 1,
@@ -426,7 +429,7 @@
       "7657": 3
     },
     "price_units": {
-      "kWh": 88211,
+      "kWh": 88209,
       "min": 1773,
       "m3": 857,
       "None": 115,
@@ -531,11 +534,11 @@
       ],
       [
         "CHEAP mode",
-        32
+        31
       ],
       [
         "FAST mode",
-        32
+        31
       ],
       [
         "OD 0.00 - 23.59",
@@ -594,7 +597,760 @@
         16
       ]
     ],
-    "kwh_price_by_operator_top30": {}
+    "kwh_price_by_operator_top30": {
+      "Tesla Poland sp. z o.o.": {
+        "n": 51516,
+        "min": 1.9,
+        "median": 2.35,
+        "max": 2.8
+      },
+      "Auto Tim Janeczko sp. z o.o.": {
+        "n": 22974,
+        "min": 1.5,
+        "median": 2.5,
+        "max": 2.5
+      },
+      "GreenWay Polska Sp. z o.o.": {
+        "n": 2501,
+        "min": 1.75,
+        "median": 3.25,
+        "max": 3.25
+      },
+      "Lidl sp. z o.o. sp. k.": {
+        "n": 1785,
+        "min": 1.85,
+        "median": 2.4,
+        "max": 2.4
+      },
+      "Power Dot Poland Sp. z o.o.": {
+        "n": 1076,
+        "min": 1.08,
+        "median": 2.52,
+        "max": 163.0
+      },
+      "Energa Obrót S. A.": {
+        "n": 725,
+        "min": 1.95,
+        "median": 1.95,
+        "max": 3.19
+      },
+      "Kaufland Polska Markety Sp. z o.o. Sp. j.": {
+        "n": 606,
+        "min": 1.85,
+        "median": 2.4,
+        "max": 2.4
+      },
+      "ORLEN S.A.": {
+        "n": 511,
+        "min": 1.95,
+        "median": 2.69,
+        "max": 2.89
+      },
+      "NOXO ENERGY Sp. z o.o.": {
+        "n": 470,
+        "min": 0.0,
+        "median": 2.19,
+        "max": 3.49
+      },
+      "Elocity Sp. z o.o.": {
+        "n": 451,
+        "min": 0.0,
+        "median": 1.96,
+        "max": 12.3
+      },
+      "TAURON NOWE TECHNOLOGIE S.A.": {
+        "n": 443,
+        "min": 0.0,
+        "median": 3.21,
+        "max": 4.76
+      },
+      "Budimex Mobility Spółka Akcyjna": {
+        "n": 398,
+        "min": 1.78,
+        "median": 1.96,
+        "max": 2.71
+      },
+      "ANWIM S.A.": {
+        "n": 396,
+        "min": 1.49,
+        "median": 2.48,
+        "max": 2.99
+      },
+      "EV PLUS Spółka z ograniczoną odpowiedzialnością": {
+        "n": 254,
+        "min": 0.0,
+        "median": 1.8,
+        "max": 4.0
+      },
+      "EleportPL": {
+        "n": 240,
+        "min": 1.89,
+        "median": 2.29,
+        "max": 2.29
+      },
+      "CHARGE POLSKA SP Z O O": {
+        "n": 231,
+        "min": 1.6,
+        "median": 1.75,
+        "max": 2.3
+      },
+      "Enefit Sp. z o.o.": {
+        "n": 192,
+        "min": 1.46,
+        "median": 1.98,
+        "max": 2.69
+      },
+      "Polenergia eMobility sp. z o.o.": {
+        "n": 163,
+        "min": 1.92,
+        "median": 2.62,
+        "max": 2.82
+      },
+      "KPE Horyzont EV Sp. z o.o.": {
+        "n": 163,
+        "min": 0.0,
+        "median": 1.8,
+        "max": 2.69
+      },
+      "Zakład Usługowo Produkcyjny Lasów Państwowych w Łodzi": {
+        "n": 159,
+        "min": 0.0,
+        "median": 2.05,
+        "max": 3.05
+      },
+      "ChargeIn CPO": {
+        "n": 156,
+        "min": 1.79,
+        "median": 1.99,
+        "max": 2.59
+      },
+      "Interparking Polska sp. z o.o.": {
+        "n": 132,
+        "min": 0.0,
+        "median": 2.0,
+        "max": 2.0
+      },
+      "Eleport Sp. z o.o.": {
+        "n": 117,
+        "min": 2.29,
+        "median": 2.59,
+        "max": 2.69
+      },
+      "GO+ EAuto sp. z o.o.": {
+        "n": 113,
+        "min": 1.95,
+        "median": 1.95,
+        "max": 2.45
+      },
+      "Qwello Polska Spółka z Ograniczoną Odpowiedzialnością": {
+        "n": 110,
+        "min": 1.75,
+        "median": 1.75,
+        "max": 1.75
+      },
+      "EQUAY CHARGING NETWORK Marek Kwiczala Jarosław Zientara Spółka Cywilna": {
+        "n": 107,
+        "min": 0.0,
+        "median": 1.99,
+        "max": 4.31
+      },
+      "Eway S.A.": {
+        "n": 91,
+        "min": 1.7,
+        "median": 2.0,
+        "max": 4.07
+      },
+      "IONITY GmbH Sp. z o.o.": {
+        "n": 82,
+        "min": 3.5,
+        "median": 3.5,
+        "max": 3.5
+      },
+      "Energa Oświetlenie sp. z o.o.": {
+        "n": 76,
+        "min": 1.95,
+        "median": 1.95,
+        "max": 2.0
+      },
+      "PLUGBOX EUROPE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ": {
+        "n": 74,
+        "min": 1.3,
+        "median": 2.5,
+        "max": 3.2
+      }
+    }
+  },
+  "dynamic_price_examples": {
+    "most_prices": [
+      {
+        "point_id": 290881,
+        "operator": "Auto Tim Janeczko sp. z o.o.",
+        "n_prices": 7657,
+        "distinct_ts": 7657,
+        "units": {
+          "kWh": 7657
+        },
+        "first_8": [
+          {
+            "literal": "02.02.2024",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2024-02-02T16:02:09+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T12:52:43+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T13:52:45+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T14:52:46+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T15:52:47+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T16:52:49+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T17:52:50+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T18:52:51+02:00"
+          }
+        ],
+        "last_4": [
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T17:30:55+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T18:30:56+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T19:30:58+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T20:30:59+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 298556,
+        "operator": "Auto Tim Janeczko sp. z o.o.",
+        "n_prices": 7657,
+        "distinct_ts": 7657,
+        "units": {
+          "kWh": 7657
+        },
+        "first_8": [
+          {
+            "literal": "02.02.2024",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2024-02-02T16:01:40+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T12:52:43+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T13:52:45+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T14:52:46+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T15:52:47+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T16:52:49+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T17:52:50+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2025-09-02T18:52:51+02:00"
+          }
+        ],
+        "last_4": [
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T17:30:55+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T18:30:56+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T19:30:57+02:00"
+          },
+          {
+            "literal": "",
+            "price": "2.50",
+            "unit": "kWh",
+            "ts": "2026-07-19T20:30:59+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 298561,
+        "operator": "Auto Tim Janeczko sp. z o.o.",
+        "n_prices": 7657,
+        "distinct_ts": 7657,
+        "units": {
+          "kWh": 7657
+        },
+        "first_8": [
+          {
+            "literal": "02.02.2024",
+            "price": "1.50",
+            "unit": "kWh",
+            "ts": "2024-02-02T16:02:48+01:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T12:52:43+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T13:52:44+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T14:52:45+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T15:52:47+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T16:52:48+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T17:52:49+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2025-09-02T18:52:50+02:00"
+          }
+        ],
+        "last_4": [
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2026-07-19T17:30:54+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2026-07-19T18:30:56+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2026-07-19T19:30:57+02:00"
+          },
+          {
+            "literal": "",
+            "price": "1.90",
+            "unit": "kWh",
+            "ts": "2026-07-19T20:30:58+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 317321,
+        "operator": "Tesla Poland sp. z o.o.",
+        "n_prices": 530,
+        "distinct_ts": 25,
+        "units": {
+          "kWh": 530
+        },
+        "first_8": [
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.20",
+            "unit": "kWh",
+            "ts": "2025-01-10T00:00:00+01:00"
+          }
+        ],
+        "last_4": [
+          {
+            "literal": "",
+            "price": "2.70",
+            "unit": "kWh",
+            "ts": "2026-11-06T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.70",
+            "unit": "kWh",
+            "ts": "2026-11-06T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.70",
+            "unit": "kWh",
+            "ts": "2026-11-06T00:00:00+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.70",
+            "unit": "kWh",
+            "ts": "2026-11-06T00:00:00+01:00"
+          }
+        ]
+      }
+    ],
+    "two_or_three_prices_examples": [
+      {
+        "point_id": 294977,
+        "operator": "EV PLUS Spółka z ograniczoną odpowiedzialnością",
+        "prices": [
+          {
+            "literal": "opłata za kWh DZIEŃ",
+            "price": "3.00",
+            "unit": "kWh",
+            "ts": "2023-11-13T16:04:30+01:00"
+          },
+          {
+            "literal": "opłata za kWh NOC",
+            "price": "3.50",
+            "unit": "kWh",
+            "ts": "2023-11-13T16:04:30+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 262047,
+        "operator": "Energa Obrót S. A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "1.95",
+            "unit": "kWh",
+            "ts": "2026-07-03T23:08:52+02:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-07-03T23:08:52+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 262231,
+        "operator": "Energa Obrót S. A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "1.95",
+            "unit": "kWh",
+            "ts": "2026-07-03T23:11:47+02:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-07-03T23:11:47+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 262417,
+        "operator": "Energa Obrót S. A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "1.95",
+            "unit": "kWh",
+            "ts": "2026-01-30T23:02:01+01:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-01-30T23:02:01+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 288071,
+        "operator": "Energa Obrót S. A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "1.95",
+            "unit": "kWh",
+            "ts": "2026-07-03T23:18:51+02:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-07-03T23:18:52+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 96881,
+        "operator": "ORLEN S.A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "2.69",
+            "unit": "kWh",
+            "ts": "2026-12-04T23:30:08+01:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-12-04T23:30:08+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 322611,
+        "operator": "ORLEN S.A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "2.69",
+            "unit": "kWh",
+            "ts": "2026-12-04T23:34:32+01:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-12-04T23:34:32+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 496115,
+        "operator": "ORLEN S.A.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "2.69",
+            "unit": "kWh",
+            "ts": "2026-12-04T23:37:37+01:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2026-12-04T23:37:37+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 290440,
+        "operator": "Energa Oświetlenie sp. z o.o.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "1.95",
+            "unit": "kWh",
+            "ts": "2024-09-09T13:19:45+02:00"
+          },
+          {
+            "literal": "",
+            "price": "0.40",
+            "unit": "min",
+            "ts": "2024-09-09T13:19:45+02:00"
+          }
+        ]
+      },
+      {
+        "point_id": 298748,
+        "operator": "Power Dot Poland Sp. z o.o.",
+        "prices": [
+          {
+            "literal": "0.50 zł/min (naliczany po 180 min)",
+            "price": "1.91",
+            "unit": "kWh",
+            "ts": "2024-02-07T09:44:04+01:00"
+          },
+          {
+            "literal": "0.50 zł/min (naliczany po 75 min)",
+            "price": "2.52",
+            "unit": "kWh",
+            "ts": "2024-02-07T09:44:04+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 312846,
+        "operator": "Power Dot Poland Sp. z o.o.",
+        "prices": [
+          {
+            "literal": "",
+            "price": "2.15",
+            "unit": "kWh",
+            "ts": "2024-10-30T15:44:37+01:00"
+          },
+          {
+            "literal": "",
+            "price": "2.72",
+            "unit": "kWh",
+            "ts": "2024-10-30T15:44:37+01:00"
+          }
+        ]
+      },
+      {
+        "point_id": 598710,
+        "operator": "ELECTRIP POLAND SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+        "prices": [
+          {
+            "literal": "",
+            "price": "2.89",
+            "unit": "kWh",
+            "ts": "2026-12-05T20:00:38+01:00"
+          },
+          {
+            "literal": "",
+            "price": "0.50",
+            "unit": "min",
+            "ts": "2026-12-05T20:00:38+01:00"
+          },
+          {
+            "literal": "",
+            "price": "0.50",
+            "unit": "min",
+            "ts": "2026-12-05T20:00:38+01:00"
+          }
+        ]
+      }
+    ]
+  },
+  "price_value_types": {
+    "str": 90898,
+    "NoneType": 98
   },
   "top_operators_by_points": [
     {
