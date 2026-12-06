@@ -131,6 +131,8 @@ Pliki po rejestracji: `dictionary.json`, `operator.json`, `pool.json`, `station.
 
 **Dostęp (ustalony 2026-12-06, szczegóły w `docs/EIPA_ACCESS.md`):** adresy `https://eipa.udt.gov.pl/reader/export-data/{resource}/{EIPA_HASH}`, gdzie `resource` ∈ `operator`, `pool`, `station`, `point`, `dictionary`, `dynamic`, a `EIPA_HASH` to klucz w sekrecie repozytorium. Limity: dane statyczne 10 pobrań/h (zakładamy łącznie dla 5 plików), dane dynamiczne 240 pobrań/h; przekroczenie blokuje dostęp do końca godziny.
 
+**Ustalenia z pierwszego pobrania (szczegóły w `docs/EIPA_ACCESS.md`) — wiążące dla WP1/WP2:** ceny są stringami; `prices[]` zawiera historię (cena bieżąca = wpisy z najnowszym `ts`), warianty (dzień/noc, AC/DC bez opisu, okna godzinowe) i warunki w `literal`; `dictionary` nie ma opakowania `data`; brak kompresji; pobieranie działa tylko z runnerów GitHub Actions. Interpretacja wariantów i `literal` należy do `data/adhoc_interpretation.json` (§4.5), który musi obsłużyć także dopasowanie po `literal` i wybór wariantu AC/DC.
+
 W F0 właściciel wykonuje pierwsze ręczne pobranie i:
 1. uzupełnia brakujące pozycje w `docs/EIPA_ACCESS.md` (rozmiary, `Content-Encoding`, czy ceny są brutto, przykładowy rekord każdego pliku);
 2. commituje przycięty prawdziwy wycinek (30–50 lokalizacji z kilku sieci, w tym GreenWay i Powerdot) do `fixtures/eipa/real-sample/`;
