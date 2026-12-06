@@ -16,6 +16,9 @@ npm-debug.log*
 
 # Generated site (built by the publish workflow, never committed)
 site/
+# Previous publication downloaded by the publish workflow (tools/fetch_previous.py)
+previous/
+published/
 
 # Secrets and local environment
 .env

@@ -1,0 +1,187 @@
+# Publikacja: import EIPA raz na dobę + GitHub Pages (docs/PLAN.md §6 WP6, README „Publikacja”).
+#
+#   build  — składa site/, pobiera poprzednią publikację ze strony, uruchamia importer
+#            (sekret EIPA_HASH tylko w tym jednym kroku), sprawdza JSON Schema i reguły,
+#            przygotowuje artefakt Pages. Każdy błąd = brak wdrożenia.
+#   deploy — wdraża artefakt na GitHub Pages (tylko gdy build się powiódł).
+#   issue  — otwiera/aktualizuje issue „Import nieudany” (etykieta `import`) przy błędzie,
+#            zamyka je po udanej publikacji.
+#
+# Akcje przypięte do pełnych SHA (komentarz = wydanie), zob. docs/DECISIONS.md D-001, D-038.
+name: Publish
+
+on:
+  schedule:
+    # Pełny import raz na dobę (UTC; unikamy pełnych godzin). Zmieniając, zaktualizuj też
+    # wyrażenie IMPORT_MODE w kroku „Import EIPA” (porównuje github.event.schedule).
+    - cron: "17 2 * * *"
+    # WP6b (MVP+): statusy co ~15 min (--only dynamic). WYŁĄCZONE — jak włączyć: README → „Publikacja”.
+    # - cron: "7-59/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_publish:
+        description: "Opublikuj mimo blokad jakości (quality.json: force_publish = true)"
+        type: boolean
+        default: false
+      mode:
+        description: "all = pełny import (5 plików statycznych z limitu 10/h); dynamic = tylko ceny i statusy (WP6b)"
+        type: choice
+        options:
+          - all
+          - dynamic
+        default: all
+
+# Ta sama grupa co eipa-snapshot.yml: nigdy dwa pobrania z EIPA naraz (limit 10/h dla
+# plików statycznych). queue: max — do 100 oczekujących przebiegów w kolejce FIFO
+# zamiast domyślnego jednego (nowszy oczekujący nie anuluje starszego). D-039.
+concurrency:
+  group: eipa-download
+  cancel-in-progress: false
+  queue: max
+
+permissions: {}
+
+jobs:
+  build:
+    name: Import i budowa site/
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.report.outputs.ok }}
+      stage: ${{ steps.report.outputs.stage }}
+      report: ${{ steps.report.outputs.report }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Złożenie site/ (web/ + data/)
+        id: site
+        run: tools/build_site.sh site
+
+      # 404 = jeszcze nic nie opublikowano (pierwsza publikacja, bez błędu).
+      # vars.PAGES_URL (opcjonalna zmienna repozytorium) nadpisuje adres, np. dla własnej domeny.
+      - name: Pobranie poprzedniej publikacji ze strony
+        id: previous
+        env:
+          PAGES_URL: ${{ vars.PAGES_URL }}
+        run: python3 tools/fetch_previous.py --repo "$GITHUB_REPOSITORY" --base-url "$PAGES_URL" --out previous
+
+      # Jedyny krok z sekretem EIPA_HASH. Przed nim nie instalujemy żadnych pakietów
+      # (importer = biblioteka standardowa); jsonschema instalujemy dopiero po imporcie.
+      - name: Import EIPA
+        id: import
+        env:
+          EIPA_HASH: ${{ secrets.EIPA_HASH }}
+          FORCE_PUBLISH: ${{ inputs.force_publish && 'true' || 'false' }}
+          IMPORT_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event_name == 'schedule' && github.event.schedule != '17 2 * * *' && 'dynamic' || 'all') }}
+          OUT: site/data
+          PREVIOUS_DIR: previous
+        run: tools/publish_import.sh
+
+      # Narzędzia tylko do walidacji (jak w ci.yml, D-020), po kroku z sekretem.
+      - name: Instalacja narzędzi walidacji (requirements-dev.txt)
+        id: deps
+        run: >-
+          python -m pip install --disable-pip-version-check --no-deps
+          --only-binary=:all: -r requirements-dev.txt
+
+      # D-029: pełna walidacja JSON Schema przed wdrożeniem + reguły ponad schemat.
+      - name: Walidacja site/data (JSON Schema i reguły)
+        id: schemas
+        run: |
+          python3 tools/check_schemas.py --require --site-data site/data
+          python3 -m importer.validate data/ --site-data site/data
+
+      - name: Artefakt GitHub Pages
+        id: upload
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/
+
+      - name: Raport
+        id: report
+        if: ${{ always() }}
+        env:
+          OUTCOME_SITE: ${{ steps.site.outcome }}
+          OUTCOME_PREVIOUS: ${{ steps.previous.outcome }}
+          OUTCOME_IMPORT: ${{ steps.import.outcome }}
+          OUTCOME_DEPS: ${{ steps.deps.outcome }}
+          OUTCOME_SCHEMAS: ${{ steps.schemas.outcome }}
+          OUTCOME_UPLOAD: ${{ steps.upload.outcome }}
+          IMPORT_STATUS: ${{ steps.import.outputs.status }}
+          IMPORT_CODE: ${{ steps.import.outputs.code }}
+          IMPORT_MODE_USED: ${{ steps.import.outputs.mode }}
+        run: >-
+          python3 tools/publish_report.py --quality site/data/quality.json
+          --step "site=$OUTCOME_SITE" --step "previous=$OUTCOME_PREVIOUS"
+          --step "import=$OUTCOME_IMPORT" --step "deps=$OUTCOME_DEPS"
+          --step "schemas=$OUTCOME_SCHEMAS" --step "upload=$OUTCOME_UPLOAD"
+          --import-status "$IMPORT_STATUS" --import-code "$IMPORT_CODE"
+          --import-mode "$IMPORT_MODE_USED"
+          --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  deploy:
+    name: Wdrożenie na GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  issue:
+    name: Issue „Import nieudany”
+    needs: [build, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Otwarcie, aktualizacja albo zamknięcie issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          DEPLOY_RESULT: ${{ needs.deploy.result }}
+          REPORT: ${{ needs.build.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            if [ -n "$REPORT" ]; then
+              printf '%s\n' "$REPORT"
+            else
+              printf 'Brak raportu z jobu build (wynik: %s). Przebieg: %s\n' "$BUILD_RESULT" "$RUN_URL"
+            fi
+            if [ "$BUILD_RESULT" = success ] && [ "$DEPLOY_RESULT" != success ]; then
+              printf '\n**Wdrożenie na GitHub Pages nie powiodło się** (deploy: %s) — strona pokazuje poprzednią wersję. Sprawdź Settings → Pages (źródło: GitHub Actions) i log jobu deploy.\n' "$DEPLOY_RESULT"
+            fi
+          } > issue-body.md
+          if [ "$BUILD_RESULT" = success ] && [ "$DEPLOY_RESULT" = success ]; then
+            printf 'Publikacja udana: %s — zamykam automatycznie.\n' "$RUN_URL" > issue-body.md
+            python3 tools/gh_issue.py close --title "Import nieudany" --label import --body-file issue-body.md
+          else
+            python3 tools/gh_issue.py open --title "Import nieudany" --label import --body-file issue-body.md
+          fi

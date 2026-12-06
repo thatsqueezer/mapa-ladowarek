@@ -18,6 +18,7 @@ permissions:
 concurrency:
   group: eipa-download
   cancel-in-progress: false
+  queue: max  # jak publish.yml — snapshot nie anuluje oczekującej publikacji
 
 jobs:
   snapshot:

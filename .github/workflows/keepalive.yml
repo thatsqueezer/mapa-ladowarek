@@ -1,0 +1,88 @@
+# Keepalive i świeżość danych (docs/PLAN.md §6 WP6, README „Publikacja”, D-043, D-044).
+#
+#   freshness — codziennie: jeśli meta.stations_generated_at opublikowanej strony jest starsze
+#               niż 48 h, otwiera/aktualizuje issue „Nieświeże dane na stronie” (etykieta `import`);
+#               gdy dane są znowu świeże, zamyka je.
+#   keepalive — raz w miesiącu: API „enable workflow” dla publish.yml i keepalive.yml. W publicznym
+#               repozytorium GitHub wyłącza harmonogramy po 60 dniach bez aktywności w repozytorium.
+#
+# Uwaga: keepalive włącza też publish.yml wyłączony ręcznie. Aby wstrzymać publikację na dłużej,
+# wyłącz oba workflowy (Actions → … → Disable workflow).
+name: Keepalive
+
+on:
+  schedule:
+    # Sprawdzenie świeżości: codziennie, z dala od importu (17 2 * * *).
+    - cron: "43 14 * * *"
+    # Keepalive: 1. dnia miesiąca. Zmieniając, zaktualizuj warunek `if` jobu keepalive.
+    - cron: "29 5 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  freshness:
+    name: Świeżość danych na stronie
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '43 14 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pobranie meta.json ze strony
+        env:
+          PAGES_URL: ${{ vars.PAGES_URL }}
+        run: >-
+          python3 tools/fetch_previous.py --repo "$GITHUB_REPOSITORY" --base-url "$PAGES_URL"
+          --out published --files meta.json
+
+      - name: Wiek danych i issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          python3 tools/check_freshness.py published/meta.json --field stations_generated_at --max-age-hours 48
+          code=$?
+          set -e
+          title="Nieświeże dane na stronie"
+          if [ "$code" -eq 1 ]; then
+            # Value already validated by check_freshness.py (RRRR-MM-DDTGG:MM:SSZ).
+            generated="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["stations_generated_at"])' published/meta.json)"
+            {
+              printf 'Dane lokalizacji na stronie (`meta.stations_generated_at` = %s) są starsze niż 48 h.\n\n' "$generated"
+              printf 'Sprawdź ostatnie przebiegi workflowu Publish (Actions → Publish) i otwarte issue „Import nieudany”. '
+              printf 'Możliwe przyczyny: nieudane importy, wyłączony harmonogram, opóźnione albo pominięte uruchomienia cron.\n\n'
+              printf 'Przebieg kontroli: %s\n' "$RUN_URL"
+            } > issue-body.md
+            python3 tools/gh_issue.py open --title "$title" --label import --body-file issue-body.md
+          elif [ "$code" -eq 0 ]; then
+            printf 'Dane na stronie są znowu aktualne (kontrola: %s) — zamykam automatycznie.\n' "$RUN_URL" > issue-body.md
+            python3 tools/gh_issue.py close --title "$title" --label import --body-file issue-body.md
+          else
+            echo "::notice::Brak meta.json na stronie (jeszcze nic nie opublikowano?) — kontrola świeżości pominięta"
+          fi
+
+  keepalive:
+    name: Keepalive harmonogramów
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '29 5 1 * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Enable workflow (publish.yml, keepalive.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in publish.yml keepalive.yml; do
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/enable"
+            echo "enabled: $workflow"
+          done
