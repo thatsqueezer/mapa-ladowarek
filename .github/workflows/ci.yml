@@ -35,7 +35,9 @@ jobs:
 
       # CI-only tools (jsonschema + pinned dependencies). No hashes yet — D-020.
       - name: Install CI tools (requirements-dev.txt)
-        run: python -m pip install --disable-pip-version-check --no-deps --only-binary=:all: -r requirements-dev.txt
+        run: >-
+          python -m pip install --disable-pip-version-check --no-deps
+          --only-binary=:all: -r requirements-dev.txt
 
       - name: Show tool versions
         run: |
