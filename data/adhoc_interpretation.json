@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "notes": "PRZYKŁAD (WP1): reguły przykładowe zbudowane na literałach z prawdziwego wycinka EIPA (docs/eipa-snapshot/report.json, fixtures/eipa/real-sample). Prawdziwe wpisy z linkami do cenników przygotowuje WP8. Dopasowanie regex wykonuje tylko importer (Python); silnik cen używa effect, rules i kwh_variants.",
+  "notes": "Interpretacja cen ad hoc z EIPA (WP8, 2026-12-06). Reguły oparte na prawdziwych literałach z docs/eipa-snapshot/report.json (top_literals, dynamic_price_examples) i fixtures/eipa/real-sample; dla sieci MVP (GreenWay, Power Dot, Orlen Charge) z linkami do cenników w source_url. Reguły ogólne (network_id \"*\") i reguły Qwello/EKOEN opisują literały spoza MVP — zbudowane na danych EIPA, nie sprawdzone w cennikach tych operatorów. Dopasowanie regex wykonuje tylko importer (Python); silnik cen używa effect, rules i kwh_variants. Ceny ad hoc Power Dot zastępuje taryfa powerdot-adhoc-override (tariffs.json).",
   "current_price": {
     "mode": "latest_group",
     "window_s": 60,
@@ -12,7 +12,7 @@
           408
         ],
         "mode": "latest_group_per_unit",
-        "notes": "PRZYKŁAD: Qwello zaktualizował cenę kWh w 2026 r., a opłaty minutowe mają ts z 2024 r. — przy wyborze najnowszej grupy dla całego punktu opłaty minutowe by zniknęły."
+        "notes": "Poza MVP. Qwello (operator 408) zaktualizował cenę kWh w 2026 r., a opłaty minutowe mają ts z 2024 r. — przy wyborze najnowszej grupy dla całego punktu opłaty minutowe by zniknęły (dane EIPA, nie cennik)."
       }
     ]
   },
@@ -39,7 +39,8 @@
       "counter_examples": [
         "Szczegółowe ceny dla stacji dostępne na https://ekoen.pl/ceny/"
       ],
-      "notes": "Najczęstszy literal w EIPA (GreenWay). Nie zawiera warunków."
+      "notes": "Najczęstszy literal w EIPA (2551 wpisów; GreenWay — operatorzy 1834 i 1850 we wszystkich wpisach kWh w real-sample). Nie zawiera warunków. Opłaty postojowe GreenWay nie są w EIPA — są w taryfach planów (tariffs.json).",
+      "source_url": "https://greenwaynetwork.com/wp-content/uploads/2026/04/GWPL_pricelist_PL_01_05_2026.pdf"
     },
     {
       "id": "info-date",
@@ -147,12 +148,26 @@
             "per_min": 0.5,
             "from_min": 180
           }
+        },
+        {
+          "literal": "0.50 zł/min (naliczany po 60 min)",
+          "params": {
+            "per_min": 0.5,
+            "from_min": 60
+          }
+        },
+        {
+          "literal": "0.50 zł/min (naliczany po 70 min)",
+          "params": {
+            "per_min": 0.5,
+            "from_min": 70
+          }
         }
       ],
       "counter_examples": [
         "0.50 zł/min"
       ],
-      "notes": "Power Dot wpisuje opłatę postojową w literal ceny kWh. Liczona od rozpoczęcia sesji (do potwierdzenia w cenniku — WP8)."
+      "notes": "Power Dot wpisuje opłatę postojową w literal ceny kWh (report.json: po 60 min — 165 wpisów, po 180 min — 141, po 75 min — 117, po 70 min — 18). W real-sample: 60 min przy DC CCS, 75 min przy CHAdeMO, 180 min przy AC. Wpisy z literałem mają ts z 2022 r. i I 2024 r.; nowsze ceny Power Dot w EIPA (od VIII 2024) mają pusty literal. Aktualnego cennika opłat postojowych Power Dot nie znaleziono (WP8) — clock = session_start przyjęte jak u GreenWay i Orlen, do potwierdzenia w aplikacji Power Dot. Opłata trafia do cen Power Dot także przy taryfie powerdot-adhoc-override (adhoc_time_fees = inherit)."
     },
     {
       "id": "energy-plus-time-fee",
@@ -417,7 +432,7 @@
       "counter_examples": [
         "20:00-8:00 max. 16.20 zł"
       ],
-      "notes": "PRZYKŁAD: opłata za czas w dzień (poza oknem 20:00–8:00)."
+      "notes": "Poza MVP, interpretacja literału z EIPA (nie z cennika): opłata za czas w dzień (poza oknem 20:00–8:00)."
     },
     {
       "id": "qwello-time-night-capped",
@@ -454,14 +469,17 @@
       "counter_examples": [
         "8:00-20:00"
       ],
-      "notes": "PRZYKŁAD: opłata za czas w nocy z limitem kwoty (cap_pln z literal)."
+      "notes": "Poza MVP, interpretacja literału z EIPA (nie z cennika): opłata za czas w nocy z limitem kwoty (cap_pln z literal)."
     }
   ],
   "rules": [
     {
       "id": "greenway-dc-idle",
       "network_id": "greenway",
-      "operator_ids": null,
+      "operator_ids": [
+        5,
+        1834
+      ],
       "current": "DC",
       "unit": "min",
       "as": "idle",
@@ -470,12 +488,17 @@
       "clock": "session_start",
       "increment_min": 1,
       "cap_pln": null,
-      "free_windows": []
+      "free_windows": [],
+      "source_url": "https://greenwaynetwork.com/wp-content/uploads/2026/04/GWPL_pricelist_PL_01_05_2026.pdf",
+      "notes": "Cennik GreenWay od 01.05.2026: 0,40 zł za każdą rozpoczętą minutę po 60 min (DC) / 600 min (AC) od uruchomienia usługi; AC na stacjach własnych bez opłaty 21:00–7:00. Tylko stacje własne (operatorzy 5, 1834) — na stacjach partnerskich (P, operator 1850) obowiązują stawki partnera, więc wpis min bez reguły zostaje „nieznany”. Uwaga: w real-sample GreenWay nie publikuje w EIPA wpisów unit=min, więc reguła zadziała dopiero, gdy się pojawią; ceny ad hoc GreenWay liczone z EIPA są bez opłaty postojowej."
     },
     {
       "id": "greenway-ac-idle",
       "network_id": "greenway",
-      "operator_ids": null,
+      "operator_ids": [
+        5,
+        1834
+      ],
       "current": "AC",
       "unit": "min",
       "as": "idle",
@@ -489,7 +512,9 @@
           "from": "21:00",
           "to": "07:00"
         }
-      ]
+      ],
+      "source_url": "https://greenwaynetwork.com/wp-content/uploads/2026/04/GWPL_pricelist_PL_01_05_2026.pdf",
+      "notes": "Cennik GreenWay od 01.05.2026: 0,40 zł za każdą rozpoczętą minutę po 60 min (DC) / 600 min (AC) od uruchomienia usługi; AC na stacjach własnych bez opłaty 21:00–7:00. Tylko stacje własne (operatorzy 5, 1834) — na stacjach partnerskich (P, operator 1850) obowiązują stawki partnera, więc wpis min bez reguły zostaje „nieznany”. Uwaga: w real-sample GreenWay nie publikuje w EIPA wpisów unit=min, więc reguła zadziała dopiero, gdy się pojawią; ceny ad hoc GreenWay liczone z EIPA są bez opłaty postojowej."
     },
     {
       "id": "orlen-dc-idle",
@@ -504,7 +529,8 @@
       "increment_min": 1,
       "cap_pln": null,
       "free_windows": [],
-      "source_url": "https://orlencharge.pl/en/pricing/"
+      "source_url": "https://orlencharge.pl/en/pricing/",
+      "notes": "ORLEN Charge podaje w EIPA opłatę 0,40 zł/min bez literału (real-sample: każdy punkt ma wpis kWh + wpis min 0.40, ts 2026-12-04). Wg cennika to opłata postojowa: 0,40 zł/min po 60 min (DC) / 720 min (AC) od rozpoczęcia ładowania. Brak informacji o oknach nocnych i limicie kwoty."
     },
     {
       "id": "orlen-ac-idle",
@@ -519,7 +545,8 @@
       "increment_min": 1,
       "cap_pln": null,
       "free_windows": [],
-      "source_url": "https://orlencharge.pl/en/pricing/"
+      "source_url": "https://orlencharge.pl/en/pricing/",
+      "notes": "ORLEN Charge podaje w EIPA opłatę 0,40 zł/min bez literału (real-sample: każdy punkt ma wpis kWh + wpis min 0.40, ts 2026-12-04). Wg cennika to opłata postojowa: 0,40 zł/min po 60 min (DC) / 720 min (AC) od rozpoczęcia ładowania. Brak informacji o oknach nocnych i limicie kwoty."
     }
   ],
   "kwh_variants": [
@@ -528,7 +555,7 @@
       "network_id": "powerdot",
       "operator_ids": null,
       "strategy": "lower_ac_higher_dc",
-      "notes": "PRZYKŁAD: Power Dot podaje dwie ceny kWh bez opisu na punktach AC+DC (np. 2.15 / 2.72). Przypisanie niższa=AC, wyższa=DC to hipoteza — wynik niesie ostrzeżenie adhoc_variant_strategy_applied."
+      "notes": "Power Dot podaje na punktach AC+DC dwie ceny kWh bez opisu prądu (np. 2.15 / 2.72, 2.15 / 2.61, 1.91 / 2.52). Przypisanie niższa = AC, wyższa = DC potwierdzają dane: wyższa cena równa się cenie sąsiedniego punktu tylko-DC w tej samej bazie (baza 94996: 2.72 = punkt CCS 312620), a literały przypięte do cen mówią „po 180 min” przy niższej (jak na punktach AC) i „po 75 min” przy wyższej (jak przy CHAdeMO). Strategia ma sens mimo taryfy powerdot-adhoc-override: (1) mediana sieci w network_stats.json jest liczona z EIPA bez override, (2) przy adhoc_time_fees = inherit opłata postojowa idzie za ceną przypisaną do prądu, (3) to zabezpieczenie dla złączy, których override nie obejmuje. Wynik nadal niesie ostrzeżenie adhoc_variant_strategy_applied."
     }
   ],
   "default": {

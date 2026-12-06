@@ -1,5 +1,5 @@
 {
-  "notes": "PRZYKŁAD (WP1): dane przykładowe do testów kontraktu. Prawdziwe mapowanie operatorów robi WP3 (właściciel) na podstawie list_operators.py.",
+  "notes": "Mapowanie operatorów EIPA na sieci MVP sprawdzone w WP8 (2026-12-06) na fixtures/eipa/real-sample (operator.json, pool.json), docs/eipa-snapshot/report.json (top_operators_by_points) i cenniku GreenWay; wnioski: docs/DECISIONS.md D-025 (WP8). Power Dot — potwierdzone (jeden operator). GreenWay i Orlen Charge mają verified_by = „PRZYKŁAD” do czasu WP3 (właściciel): otwarte sprawy to operator GreenWay 5 i ewentualne stacje roamingowe „(R)” oraz myORLEN / inne warianty nazw Orlen na pełnej liście operatorów (importer/list_operators.py). Po WP3 zmienić verified_by i testy test_example_data_is_marked / test_cli_strict_rejects_examples.",
   "networks": [
     {
       "id": "greenway",
@@ -10,7 +10,7 @@
       "own_operator_ids": [5, 1834],
       "verified_at": "2026-12-06",
       "verified_by": "PRZYKŁAD",
-      "notes": "W EIPA GreenWay ma trzy identyfikatory: 5 (stary, short_name GWPL), 1834 i 1850. Bazy operatora 1850 mają w nazwie dopisek „(P)” i w operator_name partnera (np. Volvo Euroservice) — przyjęto, że to stacje partnerskie (poza own_operator_ids). Do potwierdzenia w WP3."
+      "notes": "Operatorzy EIPA „GreenWay Polska Sp. z o.o.”: 1834 (kod PL-GWN, 1958 punktów) — stacje własne; 1850 (kod PL-GWP, 523 punkty) — stacje partnerskie: nazwy baz kończą się „(P)”, a operator_name bazy wskazuje partnera (np. „(Volvo Euroservice)”, „(VW Rzepecki)”), co odpowiada oznaczeniu „stacje partnerskie (P)” w cenniku GreenWay od 01.05.2026 (plany abonamentowe tam nie działają); 5 (kod PL-7R5, short_name GWPL) — stary identyfikator, bazy z 2019 r. z operator_name „GreenWay Polska Sp. z o.o. (GreenWay PL)”, w real-sample bez punktów, poza top 40 operatorów (< 45 punktów); traktowany jako własny. Do potwierdzenia przez właściciela (WP3): czy operator 5 ma punkty w pełnych danych oraz czy w EIPA są stacje roamingowe „(R)”."
     },
     {
       "id": "powerdot",
@@ -20,8 +20,8 @@
       "eipa_operator_name_patterns": [{"pattern": "power ?dot", "flags": "i"}],
       "own_operator_ids": [233],
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "Operator EIPA: Power Dot Poland Sp. z o.o. (id 233)."
+      "verified_by": "agent WP8 (real-sample + report.json)",
+      "notes": "Operator EIPA: Power Dot Poland Sp. z o.o. (id 233, kod PL-WUA, 1250 punktów). Bazy bez operator_name (brak partnerów). Wzorzec nazwy łapie też pisownię „Powerdot”."
     },
     {
       "id": "orlen",
@@ -32,7 +32,7 @@
       "own_operator_ids": [44],
       "verified_at": "2026-12-06",
       "verified_by": "PRZYKŁAD",
-      "notes": "Operator EIPA: ORLEN S.A. (id 44). Wzorzec celowo nie obejmuje „myORLEN sp. z o.o.” (id 12, m.in. stacje CNG) — czy jego punkty ładowania należą do Orlen Charge, ustali WP3."
+      "notes": "Operator EIPA: ORLEN S.A. (id 44, kod PL-PKN, 539 punktów; bazy „ORLEN Stacja Paliw …”). Wzorzec nazwy zakotwiczony, by nie łapać „myORLEN sp. z o.o.” (id 12, kod PL-79P, 108 punktów): w real-sample ma tylko stacje CNG (ceny w m3, e-mail cng@myorlen.pl), więc nie jest częścią Orlen Charge. Do sprawdzenia przez właściciela (WP3): czy myORLEN ma w pełnych danych stacje typu E oraz czy istnieją inne warianty nazwy (np. „ORLEN Charge”, „ORLEN Paliwa”)."
     }
   ]
 }
