@@ -10,7 +10,8 @@ REQUIRE_JSONSCHEMA ?=
 export REQUIRE_JSONSCHEMA
 
 # Python packages whose tests/ directory is run with unittest (if it exists).
-PY_TEST_PACKAGES := importer radar
+# tools/tests: publication scripts and workflows (WP6).
+PY_TEST_PACKAGES := importer tools radar
 
 # Node 22 treats `node --test` arguments as files/globs, not directories,
 # so a glob is used (see docs/DECISIONS.md).
@@ -22,10 +23,8 @@ EIPA_OPERATORS := fixtures/eipa/real-sample/operator.json fixtures/eipa/syntheti
 SITE ?= site
 SITE_FIXTURES ?= fixtures/eipa/synthetic
 PORT ?= 8000
-# Development files in web/ that are not published (D-011, D-035).
-SITE_EXCLUDE := tests package.json README.md
 
-.PHONY: test test-python test-js validate-data fixtures fixtures-check perf-fixtures perf import-sample site site-perf serve
+.PHONY: test test-python test-js validate-data fixtures fixtures-check perf-fixtures perf import-sample site site-check site-perf serve
 
 test: test-python test-js validate-data
 	@echo "== make test: OK"
@@ -79,18 +78,20 @@ import-sample:
 	@$(PYTHON) -m importer.main --fixtures fixtures/eipa/real-sample --out /tmp/mapa-ladowarek-real-sample
 	@$(PYTHON) tools/check_schemas.py --site-data /tmp/mapa-ladowarek-real-sample $(if $(filter 1,$(REQUIRE_JSONSCHEMA)),--require)
 
-# WP5: assemble $(SITE)/ = web/ (without dev files) + data/*.json (manual) + importer
-# output for $(SITE_FIXTURES) in $(SITE)/data/. Real data: WP6 runs the importer
-# without --fixtures. Example: make site SITE_FIXTURES=fixtures/eipa/real-sample
+# WP5/WP6: assemble $(SITE)/ = web/ (without dev files) + data/*.json (manual) + importer
+# output for $(SITE_FIXTURES) in $(SITE)/data/. The skeleton comes from tools/build_site.sh,
+# shared with .github/workflows/publish.yml, which runs the importer on real EIPA data
+# instead of --fixtures (D-035, D-038). Example: make site SITE_FIXTURES=fixtures/eipa/real-sample
 site:
-	@case "$(SITE)" in ''|/|.|..) echo "refusing SITE=$(SITE)" >&2; exit 2;; esac
-	@rm -rf "$(SITE)"
-	@mkdir -p "$(SITE)/data"
-	@cp -R web/. "$(SITE)/"
-	@cd "$(SITE)" && rm -rf $(SITE_EXCLUDE)
-	@cp data/tariffs.json data/networks.json data/adhoc_interpretation.json "$(SITE)/data/"
+	@tools/build_site.sh "$(SITE)"
 	@$(PYTHON) -m importer.main --fixtures "$(SITE_FIXTURES)" --out "$(SITE)/data"
 	@echo "== site: $(SITE)/ (dane: $(SITE_FIXTURES)); podgląd: make serve"
+
+# WP6: the site built on fixtures passes the same checks as the publish workflow
+# (full JSON Schema + rules beyond the schema).
+site-check: site
+	@$(PYTHON) tools/check_schemas.py --site-data "$(SITE)/data" $(if $(filter 1,$(REQUIRE_JSONSCHEMA)),--require)
+	@$(PYTHON) -m importer.validate data/ --site-data "$(SITE)/data"
 
 # WP5: site on the large perf dataset (~6 100 locations / ~15 000 points).
 site-perf: perf-fixtures
