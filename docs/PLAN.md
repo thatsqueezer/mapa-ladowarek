@@ -1,7 +1,7 @@
 # Mapa cen ładowarek EV w Polsce — plan projektu
 
-Wersja: 0.2 · Data: 2026-12-05
-Historia: 0.1 (szkic) → 0.2 (uwzględnia niezależną recenzję `docs/REVIEW-plan-v0.1.md`, zmiany Z1–Z16).
+Wersja: 0.3 · Data: 2026-12-06
+Historia: 0.1 (szkic) → 0.2 (recenzja `docs/REVIEW-plan-v0.1.md`, Z1–Z16) → 0.3 (dostęp i dane EIPA, decyzje §9 pkt 1–3, `pool_ids`/`connector_types` w regułach).
 
 Ten dokument jest jedynym źródłem prawdy dla projektu. Każda sesja agenta zaczyna pracę od przeczytania go w całości, potem swojego pakietu pracy (sekcja 6) i kontraktów danych (sekcja 4).
 
@@ -130,6 +130,8 @@ Pliki po rejestracji: `dictionary.json`, `operator.json`, `pool.json`, `station.
 - `dynamic`: `prices[]` (`price` PLN, `unit` np. `kWh`/`min`, opcjonalny `literal`, `ts`) — ceny dla klientów **bez umowy**; `status` (tylko elektryczne, nie zawsze obecny): `availability` 1/0, `status` 1 wolny / 0 zajęty.
 
 **Dostęp (ustalony 2026-12-06, szczegóły w `docs/EIPA_ACCESS.md`):** adresy `https://eipa.udt.gov.pl/reader/export-data/{resource}/{EIPA_HASH}`, gdzie `resource` ∈ `operator`, `pool`, `station`, `point`, `dictionary`, `dynamic`, a `EIPA_HASH` to klucz w sekrecie repozytorium. Limity: dane statyczne 10 pobrań/h (zakładamy łącznie dla 5 plików), dane dynamiczne 240 pobrań/h; przekroczenie blokuje dostęp do końca godziny.
+
+**Ustalenia z pierwszego pobrania (szczegóły w `docs/EIPA_ACCESS.md`) — wiążące dla WP1/WP2:** ceny są stringami; `prices[]` zawiera historię (cena bieżąca = wpisy z najnowszym `ts`), warianty (dzień/noc, AC/DC bez opisu, okna godzinowe) i warunki w `literal`; `dictionary` nie ma opakowania `data`; brak kompresji; pobieranie działa tylko z runnerów GitHub Actions. Interpretacja wariantów i `literal` należy do `data/adhoc_interpretation.json` (§4.5), który musi obsłużyć także dopasowanie po `literal` i wybór wariantu AC/DC.
 
 W F0 właściciel wykonuje pierwsze ręczne pobranie i:
 1. uzupełnia brakujące pozycje w `docs/EIPA_ACCESS.md` (rozmiary, `Content-Encoding`, czy ceny są brutto, przykładowy rekord każdego pliku);
@@ -278,6 +280,8 @@ Taryfa = sposób płacenia dostępny dla kierowcy. Silnik dodatkowo tworzy synte
       "match": {
         "networks": ["greenway"],
         "own_stations_only": true,
+        "pool_ids": null,
+        "connector_types": null,
         "current": "DC",
         "power_kw_min": null,
         "power_kw_max": null,
@@ -306,6 +310,8 @@ Pola taryfy:
 Pola reguły:
 - `id` — wymagane, unikalne w taryfie.
 - `match.networks`: lista id sieci albo `"*"` (wszystkie). `match.current`: `"AC"` | `"DC"` | `"any"`. `match.own_stations_only`: dopasuj tylko stacje własne sieci (`own_operator_ids`).
+- `match.pool_ids`: lista `pool_id` albo `null` — reguła dla konkretnych lokalizacji (ceny różne per stacja, np. Electroverse na Power Dot).
+- `match.connector_types`: lista typów złącza (np. `["CCS2"]`, `["CHAdeMO"]`) albo `null` — ceny zależne od złącza (np. Power Dot CCS vs CHAdeMO).
 - `match.power_kw_min/max`: przedział **półotwarty `[min, max)`**, porównywany z mocą **złącza** danego prądu.
 - `match.schedule`: w MVP zawsze `null` (walidator odrzuca inne wartości); format na przyszłość: `[{"weekdays": [1..7], "from": "HH:MM", "to": "HH:MM"}]`.
 - `energy.type`:
@@ -317,7 +323,7 @@ Pola reguły:
 - `time_fees`: lista progów `{kind: idle|time, per_min, from_min, to_min, clock, increment_min, cap_pln, free_windows}`.
 - `adhoc_time_fees`: **wymagane**, `"inherit"` (doliczaj opłaty minutowe ad hoc z EIPA) | `"ignore"`.
 
-**Wybór reguły:** dla pary (punkt, prąd) bierzemy pasującą regułę o najwyższej specyficzności = 4·(sieć ≠ `*`) + 2·(prąd ≠ `any`) + 1·(ograniczony przedział mocy). Dwie pasujące reguły o równej specyficzności i nakładających się warunkach = **błąd walidacji** (WP1). Brak pasującej reguły ⇒ taryfa niedostępna na tym punkcie.
+**Wybór reguły:** dla trójki (punkt, prąd, złącze) bierzemy pasującą regułę o najwyższej specyficzności = 16·(`pool_ids` ustawione) + 8·(sieć ≠ `*`) + 4·(prąd ≠ `any`) + 2·(`connector_types` ustawione) + 1·(ograniczony przedział mocy). Dwie pasujące reguły o równej specyficzności i nakładających się warunkach = **błąd walidacji** (WP1). Brak pasującej reguły ⇒ taryfa niedostępna na tym punkcie.
 
 **Świeżość:** `verified_at` starsze niż 45 dni ⇒ ostrzeżenie w UI i issue; starsze niż 90 dni ⇒ cena szara, nie bierze udziału w „najtaniej w okolicy”.
 
@@ -431,6 +437,7 @@ Każdy WP realizuje jedna sesja agenta (o ile nie zaznaczono inaczej). Dostarcze
 - **Gotowe gdy:** testy na przykładowych danych; uruchomienie ręczne tworzy poprawne issue.
 
 ### WP8 — Pierwsze dane taryf + interpretacja ad hoc
+- Materiał wejściowy: `docs/research/tariffs-mvp.md`.
 - Agent (z dostępem do sieci, z poszanowaniem `robots.txt` i regulaminów stron): zbiera publiczne cenniki sieci z MVP, przygotowuje PR z taryfami (`source_type` ≠ `in_app`) i `data/adhoc_interpretation.json` z linkami do źródeł.
 - Właściciel: taryfy z aplikacji (Electroverse, Elocity itp.) wpisuje sam wg `docs/TARIFFS_HOWTO.md`, w tym porównanie na 3–5 stacjach (§4.6).
 - **Gotowe gdy:** każda taryfa MVP ma źródło, datę weryfikacji, przechodzi walidację; taryfy aplikacyjne mają zapis porównania.
@@ -477,9 +484,9 @@ Każdy WP realizuje jedna sesja agenta (o ile nie zaznaczono inaczej). Dostarcze
 
 ## 9. Otwarte pytania (do decyzji właściciela)
 
-1. **Odbiorcy:** narzędzie prywatne/dla znajomych czy publiczny serwis? (kafelki, formalności) — *wymagane w F0*
-2. **Sieci w MVP** (propozycja): Powerdot, GreenWay, (opcjonalnie) Orlen Charge. — *wymagane w F0*
-3. **Taryfy w MVP** (propozycja): ad hoc z EIPA (automatycznie), Powerdot abonament 9,99 i 24,99 zł, GreenWay Energia Plus (+ ewentualnie drugi plan), Electroverse PAYG + subskrypcja Powerdot (po weryfikacji, od jakiej ceny liczony jest rabat 28%). — *wymagane w F0*
+1. ~~Odbiorcy~~ — **zdecydowane 2026-12-06:** użytek głównie osobisty, mały ruch. Kafelki OSM z atrybucją, `<meta name="robots" content="noindex">`, bez promocji. Publiczny start — osobna decyzja później.
+2. ~~Sieci w MVP~~ — **zdecydowane:** GreenWay, Power Dot (`powerdot`), Orlen Charge.
+3. ~~Taryfy w MVP~~ — **zdecydowane:** ad hoc (EIPA; dla Power Dot `adhoc_override`, bo EIPA nieaktualne), plany GreenWay, abonamenty Power Dot 9,99/24,99 zł, Orlen, Electroverse PAYG + subskrypcja Power Dot (−28% od ceny stacji w Electroverse), Elocity na Power Dot. Ustalenia i źródła: `docs/research/tariffs-mvp.md`.
 4. ~~Sposób logowania i limit EIPA~~ — ustalone (klucz w URL, 10/h statyczne, 240/h dynamiczne).
 5. Dostawca kafelków na produkcję (MapTiler / Stadia / inny). Darmowe plany są niekomercyjne.
 6. Częstotliwość statusów w MVP+ (15 min) — zależnie od limitu EIPA.
