@@ -33,10 +33,20 @@ jobs:
           node-version: "22"
           package-manager-cache: false
 
+      # CI-only tools (jsonschema + pinned dependencies). No hashes yet — D-020.
+      - name: Install CI tools (requirements-dev.txt)
+        run: >-
+          python -m pip install --disable-pip-version-check --no-deps
+          --only-binary=:all: -r requirements-dev.txt
+
       - name: Show tool versions
         run: |
           python3 --version
           node --version
+          python3 -c "import importlib.metadata as m; print('jsonschema', m.version('jsonschema'))"
 
       - name: make test
+        env:
+          # Schema validation and schema tests must run in CI (no silent skip).
+          REQUIRE_JSONSCHEMA: "1"
         run: make test

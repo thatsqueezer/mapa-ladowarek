@@ -1,0 +1,538 @@
+{
+  "version": 2,
+  "notes": "PRZYKŁAD (WP1): reguły przykładowe zbudowane na literałach z prawdziwego wycinka EIPA (docs/eipa-snapshot/report.json, fixtures/eipa/real-sample). Prawdziwe wpisy z linkami do cenników przygotowuje WP8. Dopasowanie regex wykonuje tylko importer (Python); silnik cen używa effect, rules i kwh_variants.",
+  "current_price": {
+    "mode": "latest_group",
+    "window_s": 60,
+    "overrides": [
+      {
+        "id": "qwello-per-unit",
+        "network_id": "*",
+        "operator_ids": [
+          408
+        ],
+        "mode": "latest_group_per_unit",
+        "notes": "PRZYKŁAD: Qwello zaktualizował cenę kWh w 2026 r., a opłaty minutowe mają ts z 2024 r. — przy wyborze najnowszej grupy dla całego punktu opłaty minutowe by zniknęły."
+      }
+    ]
+  },
+  "literal_rules": [
+    {
+      "id": "info-see-website",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh",
+        "min"
+      ],
+      "pattern": "^See operator's website for more information$",
+      "flags": "i",
+      "effect": {
+        "type": "info"
+      },
+      "examples": [
+        {
+          "literal": "See operator's website for more information",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "Szczegółowe ceny dla stacji dostępne na https://ekoen.pl/ceny/"
+      ],
+      "notes": "Najczęstszy literal w EIPA (GreenWay). Nie zawiera warunków."
+    },
+    {
+      "id": "info-date",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh",
+        "min"
+      ],
+      "pattern": "^\\d{2}[-.]\\d{2}[-.]\\d{4}$",
+      "flags": "",
+      "effect": {
+        "type": "info"
+      },
+      "examples": [
+        {
+          "literal": "01-10-2026",
+          "params": {}
+        },
+        {
+          "literal": "02.02.2024",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "2026-10-01 nowa cena"
+      ],
+      "notes": "Data zmiany ceny wpisana w literal."
+    },
+    {
+      "id": "info-evse-id",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^PL\\*[A-Z0-9]{3}\\*\\S+$",
+      "flags": "",
+      "effect": {
+        "type": "info"
+      },
+      "examples": [
+        {
+          "literal": "PL*EVP*EPL105*105A",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "PL"
+      ]
+    },
+    {
+      "id": "info-energy-price-text",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^Energia (?:zł)?\\d+(?:[.,]\\d+)? ?(?:PLN|zł)?/kWh$",
+      "flags": "i",
+      "effect": {
+        "type": "info"
+      },
+      "examples": [
+        {
+          "literal": "Energia 2,59 PLN/kWh",
+          "params": {}
+        },
+        {
+          "literal": "Energia zł2,96000/kWh",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "Energia 2,00 zł/kWh + Czas 0,08 zł/min"
+      ],
+      "notes": "Literal powtarza cenę energii — bez warunków."
+    },
+    {
+      "id": "idle-fee-after-min",
+      "network_id": "powerdot",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^(?P<per_min>\\d+(?:[.,]\\d+)?) ?zł/min \\(naliczany po (?P<from_min>\\d+(?:[.,]\\d+)?) min\\),?$",
+      "flags": "i",
+      "effect": {
+        "type": "time_fee",
+        "kind": "idle",
+        "clock": "session_start",
+        "increment_min": 1
+      },
+      "examples": [
+        {
+          "literal": "0.50 zł/min (naliczany po 75 min)",
+          "params": {
+            "per_min": 0.5,
+            "from_min": 75
+          }
+        },
+        {
+          "literal": "0.50 zł/min (naliczany po 180 min),",
+          "params": {
+            "per_min": 0.5,
+            "from_min": 180
+          }
+        }
+      ],
+      "counter_examples": [
+        "0.50 zł/min"
+      ],
+      "notes": "Power Dot wpisuje opłatę postojową w literal ceny kWh. Liczona od rozpoczęcia sesji (do potwierdzenia w cenniku — WP8)."
+    },
+    {
+      "id": "energy-plus-time-fee",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^Energia \\d+(?:[.,]\\d+)? ?zł/kWh \\+ Czas (?P<per_min>\\d+(?:[.,]\\d+)?) ?zł/min$",
+      "flags": "i",
+      "effect": {
+        "type": "time_fee",
+        "kind": "time",
+        "clock": "session_start",
+        "increment_min": 1,
+        "from_min": 0
+      },
+      "examples": [
+        {
+          "literal": "Energia 2,00 zł/kWh + Czas 0,08 zł/min",
+          "params": {
+            "per_min": 0.08
+          }
+        }
+      ],
+      "counter_examples": [
+        "Energia 2,59 PLN/kWh"
+      ],
+      "notes": "Opłata za czas od pierwszej minuty (kind: time)."
+    },
+    {
+      "id": "parking-per-hour-after-session",
+      "network_id": "*",
+      "operator_ids": [
+        237
+      ],
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^(?P<per_hour>\\d+(?:[.,]\\d+)?) ?zł/h parkowania \\(naliczane od (?P<from_min>\\d+(?:[.,]\\d+)?) min po zakończeni[ua] sesji\\)( \\|.*)?$",
+      "flags": "i",
+      "effect": {
+        "type": "time_fee",
+        "kind": "idle",
+        "clock": "charging_end",
+        "increment_min": 1
+      },
+      "examples": [
+        {
+          "literal": "60.00 zł/h parkowania (naliczane od 15 min po zakończenia sesji) | Szczegółowe ceny dla stacji dostępne na https://ekoen.pl/ceny/",
+          "params": {
+            "per_min": 1.0,
+            "from_min": 15
+          }
+        }
+      ],
+      "counter_examples": [
+        "30.00 zł/h ładowania (naliczane od 50 min po rozpoczęcia sesji) | 60.00 zł/h parkowania (naliczane od 15 min po zakończe"
+      ],
+      "notes": "EKOEN: stawka godzinowa przeliczana na minutową (per_hour / 60). Literał z dwiema opłatami (ładowanie + parkowanie) celowo nie pasuje — zostaje nieinterpretowany."
+    },
+    {
+      "id": "kwh-day",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "\\bDZIEŃ\\b",
+      "flags": "i",
+      "effect": {
+        "type": "energy",
+        "label": "dzień"
+      },
+      "examples": [
+        {
+          "literal": "opłata za kWh DZIEŃ",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "opłata za kWh NOC"
+      ]
+    },
+    {
+      "id": "kwh-night",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "\\bNOC\\b",
+      "flags": "i",
+      "effect": {
+        "type": "energy",
+        "label": "noc"
+      },
+      "examples": [
+        {
+          "literal": "opłata za kWh NOC",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "opłata za kWh DZIEŃ"
+      ]
+    },
+    {
+      "id": "kwh-ac",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^AC$",
+      "flags": "i",
+      "effect": {
+        "type": "energy",
+        "current": "AC"
+      },
+      "examples": [
+        {
+          "literal": "AC",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "DC"
+      ]
+    },
+    {
+      "id": "kwh-dc",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^DC$",
+      "flags": "i",
+      "effect": {
+        "type": "energy",
+        "current": "DC"
+      },
+      "examples": [
+        {
+          "literal": "DC",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "AC"
+      ]
+    },
+    {
+      "id": "kwh-mode-variant",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh"
+      ],
+      "pattern": "^(CHEAP|FAST) mode$",
+      "flags": "i",
+      "effect": {
+        "type": "energy"
+      },
+      "examples": [
+        {
+          "literal": "CHEAP mode",
+          "params": {}
+        },
+        {
+          "literal": "FAST mode",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "ECO"
+      ],
+      "notes": "Rozpoznany wariant bez przypisania prądu — silnik zwraca zakres."
+    },
+    {
+      "id": "start-fee",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh",
+        "min",
+        null
+      ],
+      "pattern": "^Opłata startowa$",
+      "flags": "i",
+      "effect": {
+        "type": "session_fee"
+      },
+      "examples": [
+        {
+          "literal": "Opłata startowa",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "Opłata parkingowa"
+      ],
+      "notes": "Kwota = price wpisu. Jednostka takich wpisów w EIPA nie jest znana — do potwierdzenia na pełnych danych."
+    },
+    {
+      "id": "min-session-amount",
+      "network_id": "*",
+      "operator_ids": null,
+      "units": [
+        "kWh",
+        "min",
+        null
+      ],
+      "pattern": "^Minimalna kwota sesji: ?(?P<amount>\\d+(?:[.,]\\d+)?) ?zł$",
+      "flags": "i",
+      "effect": {
+        "type": "min_session_cost"
+      },
+      "examples": [
+        {
+          "literal": "Minimalna kwota sesji: 2,00 zł",
+          "params": {
+            "amount": 2.0
+          }
+        }
+      ],
+      "counter_examples": [
+        "Minimalna kwota"
+      ]
+    },
+    {
+      "id": "qwello-time-day",
+      "network_id": "*",
+      "operator_ids": [
+        408
+      ],
+      "units": [
+        "min"
+      ],
+      "pattern": "^8:00-20:00$",
+      "flags": "",
+      "effect": {
+        "type": "time_fee",
+        "kind": "time",
+        "clock": "session_start",
+        "increment_min": 1,
+        "from_min": 0,
+        "free_windows": [
+          {
+            "from": "20:00",
+            "to": "08:00"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "literal": "8:00-20:00",
+          "params": {}
+        }
+      ],
+      "counter_examples": [
+        "20:00-8:00 max. 16.20 zł"
+      ],
+      "notes": "PRZYKŁAD: opłata za czas w dzień (poza oknem 20:00–8:00)."
+    },
+    {
+      "id": "qwello-time-night-capped",
+      "network_id": "*",
+      "operator_ids": [
+        408
+      ],
+      "units": [
+        "min"
+      ],
+      "pattern": "^20:00-8:00 max\\. (?P<cap_pln>\\d+(?:[.,]\\d+)?) ?zł$",
+      "flags": "i",
+      "effect": {
+        "type": "time_fee",
+        "kind": "time",
+        "clock": "session_start",
+        "increment_min": 1,
+        "from_min": 0,
+        "free_windows": [
+          {
+            "from": "08:00",
+            "to": "20:00"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "literal": "20:00-8:00 max. 16.20 zł",
+          "params": {
+            "cap_pln": 16.2
+          }
+        }
+      ],
+      "counter_examples": [
+        "8:00-20:00"
+      ],
+      "notes": "PRZYKŁAD: opłata za czas w nocy z limitem kwoty (cap_pln z literal)."
+    }
+  ],
+  "rules": [
+    {
+      "id": "greenway-dc-idle",
+      "network_id": "greenway",
+      "operator_ids": null,
+      "current": "DC",
+      "unit": "min",
+      "as": "idle",
+      "from_min": 60,
+      "to_min": null,
+      "clock": "session_start",
+      "increment_min": 1,
+      "cap_pln": null,
+      "free_windows": []
+    },
+    {
+      "id": "greenway-ac-idle",
+      "network_id": "greenway",
+      "operator_ids": null,
+      "current": "AC",
+      "unit": "min",
+      "as": "idle",
+      "from_min": 600,
+      "to_min": null,
+      "clock": "session_start",
+      "increment_min": 1,
+      "cap_pln": null,
+      "free_windows": [
+        {
+          "from": "21:00",
+          "to": "07:00"
+        }
+      ]
+    },
+    {
+      "id": "orlen-dc-idle",
+      "network_id": "orlen",
+      "operator_ids": null,
+      "current": "DC",
+      "unit": "min",
+      "as": "idle",
+      "from_min": 60,
+      "to_min": null,
+      "clock": "session_start",
+      "increment_min": 1,
+      "cap_pln": null,
+      "free_windows": [],
+      "source_url": "https://orlencharge.pl/en/pricing/"
+    },
+    {
+      "id": "orlen-ac-idle",
+      "network_id": "orlen",
+      "operator_ids": null,
+      "current": "AC",
+      "unit": "min",
+      "as": "idle",
+      "from_min": 720,
+      "to_min": null,
+      "clock": "session_start",
+      "increment_min": 1,
+      "cap_pln": null,
+      "free_windows": [],
+      "source_url": "https://orlencharge.pl/en/pricing/"
+    }
+  ],
+  "kwh_variants": [
+    {
+      "id": "powerdot-two-prices",
+      "network_id": "powerdot",
+      "operator_ids": null,
+      "strategy": "lower_ac_higher_dc",
+      "notes": "PRZYKŁAD: Power Dot podaje dwie ceny kWh bez opisu na punktach AC+DC (np. 2.15 / 2.72). Przypisanie niższa=AC, wyższa=DC to hipoteza — wynik niesie ostrzeżenie adhoc_variant_strategy_applied."
+    }
+  ],
+  "default": {
+    "unit": "min",
+    "as": "unknown"
+  }
+}

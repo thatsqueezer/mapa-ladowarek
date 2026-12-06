@@ -1,0 +1,1953 @@
+{
+ "data": [
+  {
+   "operator_id": 1834,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GWN-P00001001",
+   "id": 1001,
+   "name": "Galeria Syntetyczna Warszawa",
+   "latitude": 52.2297,
+   "longitude": 21.0122,
+   "elevation": 110,
+   "street": "ul. Przykładowa",
+   "house_number": "1",
+   "postal_code": "00-001",
+   "city": "Warszawa",
+   "accessibility": "Parking podziemny, poziom -1, miejsca przy windach.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 1834,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GWN-P00001002",
+   "id": 1002,
+   "name": "Stacja Paliw Testowa Chinów",
+   "latitude": 51.40487,
+   "longitude": 19.66026,
+   "street": "Aleja Sikorskiego",
+   "house_number": "13/17",
+   "postal_code": "97-300",
+   "city": "Piotrków Trybunalski",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 1850,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GWP-P00001003",
+   "id": 1003,
+   "name": "Salon Syntetyczny Poznań (P)",
+   "latitude": 52.4064,
+   "longitude": 16.9252,
+   "street": "ul. Sanocka",
+   "house_number": "8",
+   "postal_code": "60-101",
+   "city": "Poznań",
+   "operator_name": "GreenWay Polska Sp. z o.o. (Salon Syntetyczny)",
+   "accessibility": "Parking przy salonie, wjazd od ul. Sanockiej.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 5,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-7R5-P00001004",
+   "id": 1004,
+   "name": "CH Syntetyczne Lublin",
+   "latitude": 51.2465,
+   "longitude": 22.5684,
+   "street": "ul. Lipowa",
+   "house_number": "13",
+   "postal_code": "20-020",
+   "city": "Lublin",
+   "operator_name": "GreenWay Polska Sp. z o.o. (GreenWay PL)",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 1834,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GWN-P00001005",
+   "id": 1005,
+   "name": "Hub Autostradowy Syntetyczny A2",
+   "latitude": 52.2205,
+   "longitude": 17.075,
+   "street": "MOP Testowy",
+   "house_number": "1",
+   "postal_code": "62-035",
+   "city": "Kórnik",
+   "accessibility": "Stacja AC po drugiej stronie MOP-u (ok. 450 m).",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 1834,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GWN-P00001006",
+   "id": 1006,
+   "name": "Hotel Syntetyczny Gdańsk",
+   "latitude": 54.352,
+   "longitude": 18.6466,
+   "street": "ul. Długa",
+   "house_number": "4A",
+   "postal_code": "80-827",
+   "city": "Gdańsk",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 2,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 3,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 4,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 5,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 6,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-P00001011",
+   "id": 1011,
+   "name": "Biedronka Syntetyczna Żagań",
+   "latitude": 51.6176,
+   "longitude": 15.315,
+   "street": "ul. Emilii Plater",
+   "house_number": "10",
+   "postal_code": "68-100",
+   "city": "Żagań",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-P00001012",
+   "id": 1012,
+   "name": "Lidl Syntetyczny Kraków",
+   "latitude": 50.0647,
+   "longitude": 19.945,
+   "street": "ul. Pawia",
+   "house_number": "5",
+   "postal_code": "31-154",
+   "city": "Kraków",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-P00001013",
+   "id": 1013,
+   "name": "E.Leclerc Syntetyczny Lublin",
+   "latitude": 51.2511,
+   "longitude": 22.6,
+   "street": "Turystyczna",
+   "house_number": "1",
+   "postal_code": "20-207",
+   "city": "Lublin",
+   "accessibility": "Parking przed sklepem",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-P00001014",
+   "id": 1014,
+   "name": "Dino Syntetyczne Września",
+   "latitude": 52.3251,
+   "longitude": 17.565,
+   "street": "ul. Kościuszki",
+   "house_number": "2",
+   "postal_code": "62-300",
+   "city": "Września",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 233,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-WUA-P00001015",
+   "id": 1015,
+   "name": "Stokrotka Syntetyczna Opole",
+   "latitude": 50.6751,
+   "longitude": 17.9213,
+   "street": "ul. Ozimska",
+   "house_number": "48",
+   "postal_code": "45-368",
+   "city": "Opole",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 44,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-PKN-P00001021",
+   "id": 1021,
+   "name": "ORLEN Stacja nr 9001 Syntetyczna",
+   "latitude": 52.26,
+   "longitude": 20.98,
+   "street": "ul. Górczewska",
+   "house_number": "200",
+   "postal_code": "01-460",
+   "city": "Warszawa",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 44,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-PKN-P00001022",
+   "id": 1022,
+   "name": "ORLEN Stacja nr 9002 Syntetyczna",
+   "latitude": 50.2649,
+   "longitude": 19.0238,
+   "street": "ul. Chorzowska",
+   "house_number": "100",
+   "postal_code": "40-101",
+   "city": "Katowice",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 44,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-PKN-P00001023",
+   "id": 1023,
+   "name": "ORLEN Stacja nr 9003 Syntetyczna",
+   "latitude": 53.1235,
+   "longitude": 18.0084,
+   "street": "ul. Fordońska",
+   "house_number": "50",
+   "postal_code": "85-719",
+   "city": "Bydgoszcz",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 62,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-Q55-P00001031",
+   "id": 1031,
+   "name": "Lidl Syntetyczny Wrocław",
+   "latitude": 51.1079,
+   "longitude": 17.0385,
+   "street": "ul. Legnicka",
+   "house_number": "48",
+   "postal_code": "54-202",
+   "city": "Wrocław",
+   "operator_name": "Lidl Polska sp. z o. o.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 2,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 3,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 4,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 5,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    },
+    {
+     "weekday": 6,
+     "from_time": "07:00",
+     "to_time": "22:00"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 527,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-TSL-P00001032",
+   "id": 1032,
+   "name": "Tesla Supercharger Syntetyczny",
+   "latitude": 52.17,
+   "longitude": 20.81,
+   "street": "Al. Krakowska",
+   "house_number": "29",
+   "postal_code": "05-090",
+   "city": "Raszyn",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 9101,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-SY1-P00001033",
+   "id": 1033,
+   "name": "Parking Syntetyczny z historią cen",
+   "latitude": 50.0413,
+   "longitude": 21.999,
+   "street": "ul. Cicha",
+   "house_number": "1",
+   "postal_code": "35-001",
+   "city": "Rzeszów",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 4,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GJC-P00001034",
+   "id": 1034,
+   "name": "Biurowiec Syntetyczny EV+",
+   "latitude": 51.1169,
+   "longitude": 16.9973,
+   "street": "ul. Legnicka",
+   "house_number": "48G-H",
+   "postal_code": "54-202",
+   "city": "Wrocław",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 408,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-QWC-P00001035",
+   "id": 1035,
+   "name": "Opole_Syntetyczna 98",
+   "latitude": 50.66,
+   "longitude": 17.94,
+   "street": "ul. Chabrów",
+   "house_number": "98",
+   "postal_code": "45-221",
+   "city": "Opole",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 237,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-P2W-P00001036",
+   "id": 1036,
+   "name": "EKOEN - Syntetyczny Kisielin - ul. Rozwojowa 7, Zielona Góra,",
+   "latitude": 51.9356,
+   "longitude": 15.5062,
+   "street": "ul. Rozwojowa",
+   "house_number": "7",
+   "postal_code": "66-002",
+   "city": "Zielona Góra",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 41,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-KM8-P00001037",
+   "id": 1037,
+   "name": "Energa Syntetyczna Gdynia",
+   "latitude": 54.5189,
+   "longitude": 18.5305,
+   "street": "ul. Świętojańska",
+   "house_number": "1",
+   "postal_code": "81-368",
+   "city": "Gdynia",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 96,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-NOX-P00001038",
+   "id": 1038,
+   "name": "Parkowa 2, 32-640 Zator",
+   "latitude": 49.9958,
+   "longitude": 19.438,
+   "street": "Parkowa",
+   "house_number": "2",
+   "postal_code": "32-640",
+   "city": "Zator",
+   "accessibility": "Stacja położona na parkingu, bezpośrednio przy wejściu do parku.",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 27,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-JMG-P00001039",
+   "id": 1039,
+   "name": "58/72, Warszawa",
+   "latitude": 52.2475,
+   "longitude": 20.9794,
+   "street": "ul. Okopowa",
+   "house_number": "58/72",
+   "postal_code": "01-042",
+   "city": "Warszawa",
+   "accessibility": "Wjazd na parking wielopoziomowy, poziom „O”",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 420,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-IOY-P00001040",
+   "id": 1040,
+   "name": "IONITY Syntetyczne Stryków",
+   "latitude": 51.9,
+   "longitude": 19.6,
+   "street": "MOP Stryków",
+   "house_number": "1",
+   "postal_code": "95-010",
+   "city": "Stryków",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 9201,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-SY2-P00001041",
+   "id": 1041,
+   "name": "Centrum Syntetyczne Opłaty",
+   "latitude": 53.4285,
+   "longitude": 14.5528,
+   "street": "ul. Krzywoustego",
+   "house_number": "9",
+   "postal_code": "70-250",
+   "city": "Szczecin",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 9301,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-SY3-P00001042",
+   "id": 1042,
+   "name": "Parking Syntetyczny AC/DC",
+   "latitude": 50.8661,
+   "longitude": 20.6286,
+   "street": "ul. Sienkiewicza",
+   "house_number": "1",
+   "postal_code": "25-001",
+   "city": "Kielce",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 1984,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-U8S-P00001051",
+   "id": 1051,
+   "name": "<img src=x onerror=alert(1)>",
+   "latitude": 50.088,
+   "longitude": 19.979,
+   "street": "ul. Życzkowskiego",
+   "house_number": "29a",
+   "postal_code": "31-864",
+   "city": "Kraków",
+   "operator_name": "Comarch <i>Sp. z o.o.</i>",
+   "accessibility": "<b onmouseover=alert(2)>za szlabanem</b>",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 9301,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-SY3-P00001052",
+   "id": 1052,
+   "name": "Parking Syntetyczny Wiedeń (poza Polską)",
+   "latitude": 48.2082,
+   "longitude": 16.3738,
+   "street": "Ringstraße",
+   "house_number": "1",
+   "postal_code": "00-000",
+   "city": "Wien",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 9301,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-SY3-P00001053",
+   "id": 1053,
+   "name": "Parking Syntetyczny zamienione współrzędne",
+   "latitude": 19.945,
+   "longitude": 50.0647,
+   "street": "ul. Pawia",
+   "house_number": "6",
+   "postal_code": "31-154",
+   "city": "Kraków",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 12,
+   "charging": false,
+   "refilling": true,
+   "h2refilling": false,
+   "features": [
+    "gas",
+    "cng"
+   ],
+   "legalized": true,
+   "filling": true,
+   "code": "PL-79P-P00001061",
+   "id": 1061,
+   "name": "Stacja CNG Syntetyczna",
+   "latitude": 50.1712,
+   "longitude": 19.4725,
+   "street": "ul. Fabryczna",
+   "house_number": "1",
+   "postal_code": "32-540",
+   "city": "Trzebinia",
+   "accessibility": "Stacja Paliw Syntetyczna SA",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 9401,
+   "charging": false,
+   "refilling": false,
+   "h2refilling": true,
+   "features": [
+    "hydrogen"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-SY4-P00001062",
+   "id": 1062,
+   "name": "Stacja Wodorowa Syntetyczna",
+   "latitude": 52.4,
+   "longitude": 16.9,
+   "street": "ul. Wodorowa",
+   "house_number": "1",
+   "postal_code": "60-001",
+   "city": "Poznań",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 1834,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-GWN-P00001063",
+   "id": 1063,
+   "name": "Stacja Syntetyczna bez złącza",
+   "latitude": 52.0,
+   "longitude": 19.0,
+   "street": "ul. Pusta",
+   "house_number": "1",
+   "postal_code": "99-100",
+   "city": "Łęczyca",
+   "operating_hours": [
+    {
+     "weekday": 1,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 2,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 3,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 4,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 5,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 6,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    },
+    {
+     "weekday": 7,
+     "from_time": "00:00",
+     "to_time": "23:59"
+    }
+   ],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  },
+  {
+   "operator_id": 62,
+   "charging": true,
+   "refilling": false,
+   "h2refilling": false,
+   "features": [
+    "energy"
+   ],
+   "legalized": true,
+   "filling": false,
+   "code": "PL-Q55-P00001064",
+   "id": 1064,
+   "name": "Lidl Syntetyczny Mieszany",
+   "latitude": 51.7592,
+   "longitude": 19.456,
+   "street": "ul. Piotrkowska",
+   "house_number": "1",
+   "postal_code": "90-001",
+   "city": "Łódź",
+   "operating_hours": [],
+   "closing_hours": [],
+   "images": [],
+   "ts": "2024-05-10T12:00:00+02:00"
+  }
+ ],
+ "generated": "2026-12-06T10:35:06+01:00"
+}

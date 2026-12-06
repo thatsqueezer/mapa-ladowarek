@@ -1,0 +1,108 @@
+{
+ "generated_at": "2026-12-06T09:50:00Z",
+ "ok": true,
+ "force_publish": false,
+ "counts": {
+  "features": 31,
+  "pools": 30,
+  "stations": 33,
+  "points": 46,
+  "points_with_adhoc_price": 44,
+  "points_with_status": 42,
+  "operators": 18,
+  "operators_mapped": 5
+ },
+ "filtered": {
+  "non_electric_stations": 2,
+  "points_without_electric_connector": 2,
+  "prices_null": 1,
+  "prices_other_unit": 0,
+  "prices_history_dropped": 173,
+  "orphans": 1
+ },
+ "suspect": {
+  "locations": 2,
+  "prices": 11
+ },
+ "shares_pct": {
+  "points_with_adhoc_price": 95.65,
+  "points_with_status": 91.3,
+  "points_mapped": 45.65,
+  "operators_mapped": 27.78
+ },
+ "previous": null,
+ "blockers": [],
+ "warnings": [
+  {
+   "code": "no_previous",
+   "message": "Brak poprzedniej publikacji (--previous-dir) — porównanie liczby lokalizacji pominięte."
+  }
+ ],
+ "unmapped_operators_top": [
+  {
+   "operator_id": 9301,
+   "name": "Syntetyczny Operator AC DC Sp. z o.o.",
+   "points": 5
+  },
+  {
+   "operator_id": 62,
+   "name": "Lidl sp. z o.o. sp. k.",
+   "points": 3
+  },
+  {
+   "operator_id": 27,
+   "name": "Elocity Sp. z o.o.",
+   "points": 2
+  },
+  {
+   "operator_id": 41,
+   "name": "Energa Obrót S. A.",
+   "points": 2
+  },
+  {
+   "operator_id": 237,
+   "name": "EKOEN Sp. z o.o.",
+   "points": 2
+  },
+  {
+   "operator_id": 420,
+   "name": "IONITY GmbH Sp. z o.o.",
+   "points": 2
+  },
+  {
+   "operator_id": 527,
+   "name": "Tesla Poland sp. z o.o.",
+   "points": 2
+  },
+  {
+   "operator_id": 9101,
+   "name": "Syntetyczny Operator Historia Sp. z o.o.",
+   "points": 2
+  },
+  {
+   "operator_id": 4,
+   "name": "EV PLUS Spółka z ograniczoną odpowiedzialnością",
+   "points": 1
+  },
+  {
+   "operator_id": 96,
+   "name": "NOXO ENERGY Sp. z o.o.",
+   "points": 1
+  },
+  {
+   "operator_id": 408,
+   "name": "Qwello Polska Spółka z Ograniczoną Odpowiedzialnością",
+   "points": 1
+  },
+  {
+   "operator_id": 1984,
+   "name": "Comarch Sp. z o.o.",
+   "points": 1
+  },
+  {
+   "operator_id": 9201,
+   "name": "Syntetyczny Operator Opłaty Sp. z o.o.",
+   "points": 1
+  }
+ ]
+}

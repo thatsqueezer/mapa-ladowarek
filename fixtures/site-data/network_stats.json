@@ -1,0 +1,41 @@
+{
+ "generated_at": "2026-12-06T09:50:00Z",
+ "networks": {
+  "greenway": {
+   "AC": {
+    "median_per_kwh": 1.9,
+    "n_points": 7,
+    "n_points_total": 7
+   },
+   "DC": {
+    "median_per_kwh": 3.25,
+    "n_points": 5,
+    "n_points_total": 5
+   }
+  },
+  "powerdot": {
+   "AC": {
+    "median_per_kwh": 2.15,
+    "n_points": 1,
+    "n_points_total": 6
+   },
+   "DC": {
+    "median_per_kwh": 2.72,
+    "n_points": 1,
+    "n_points_total": 5
+   }
+  },
+  "orlen": {
+   "AC": {
+    "median_per_kwh": 1.95,
+    "n_points": 1,
+    "n_points_total": 1
+   },
+   "DC": {
+    "median_per_kwh": 2.69,
+    "n_points": 3,
+    "n_points_total": 3
+   }
+  }
+ }
+}

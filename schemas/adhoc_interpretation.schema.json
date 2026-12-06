@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thatsqueezer/mapa-ladowarek/schemas/adhoc_interpretation.schema.json",
+  "title": "data/adhoc_interpretation.json — interpretacja cen ad hoc z EIPA (PLAN §4.5, wersja 2)",
+  "description": "current_price i dopasowanie literal_rules (regex) wykonuje tylko importer (Python); silnik cen (JS) dostaje w dynamic.json id dopasowanej reguły (lit_rule) i liczby (params), a znaczenie bierze z effect, rules i kwh_variants. Reguły ponad schemat sprawdza importer/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "current_price", "literal_rules", "rules", "kwh_variants", "default"],
+  "properties": {
+    "version": {"const": 2},
+    "notes": {"type": "string"},
+    "current_price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "window_s", "overrides"],
+      "properties": {
+        "mode": {"$ref": "#/$defs/current_mode"},
+        "window_s": {"type": "integer", "minimum": 0, "maximum": 3600},
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "network_id", "operator_ids", "mode"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "network_id": {"$ref": "#/$defs/network_ref"},
+              "operator_ids": {"$ref": "#/$defs/operator_ids"},
+              "mode": {"$ref": "#/$defs/current_mode"},
+              "window_s": {"type": "integer", "minimum": 0, "maximum": 3600},
+              "notes": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "literal_rules": {"type": "array", "items": {"$ref": "#/$defs/literal_rule"}},
+    "rules": {"type": "array", "items": {"$ref": "#/$defs/min_rule"}},
+    "kwh_variants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "network_id", "operator_ids", "strategy"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "network_id": {"$ref": "#/$defs/network_ref"},
+          "operator_ids": {"$ref": "#/$defs/operator_ids"},
+          "strategy": {
+            "description": "range = zakres (domyślnie, gdy żaden wpis nie pasuje); lower_ac_higher_dc = dwie ceny kWh bez przypisanego prądu na punkcie AC+DC: niższa AC, wyższa DC (jawna decyzja, ostrzeżenie w wyniku).",
+            "enum": ["range", "lower_ac_higher_dc"]
+          },
+          "notes": {"type": "string"},
+          "source_url": {"$ref": "#/$defs/https_url"}
+        }
+      }
+    },
+    "default": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "as"],
+      "properties": {"unit": {"const": "min"}, "as": {"const": "unknown"}}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 60},
+    "network_ref": {
+      "description": "id sieci z networks.json albo \"*\" (każda sieć, także operator bez sieci).",
+      "type": "string",
+      "pattern": "^(\\*|[a-z0-9][a-z0-9-]*)$"
+    },
+    "operator_ids": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}
+      ]
+    },
+    "current_mode": {"enum": ["latest_group", "latest_group_per_unit"]},
+    "https_url": {"type": "string", "pattern": "^https://[^\\s]+$"},
+    "hhmm": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+    "hhmm_end": {"type": "string", "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"},
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {"from": {"$ref": "#/$defs/hhmm"}, "to": {"$ref": "#/$defs/hhmm_end"}}
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "per_min": {"type": "number"},
+        "from_min": {"type": "number"},
+        "to_min": {"type": "number"},
+        "cap_pln": {"type": "number"},
+        "amount": {"type": "number"}
+      }
+    },
+    "literal_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "network_id", "operator_ids", "units", "pattern", "flags", "effect", "examples"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "network_id": {"$ref": "#/$defs/network_ref"},
+        "operator_ids": {"$ref": "#/$defs/operator_ids"},
+        "units": {
+          "description": "Jednostki wpisów EIPA, których literal jest sprawdzany (null = wpis bez jednostki).",
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["kWh", "min", null]}
+        },
+        "pattern": {
+          "description": "Wyrażenie regularne Pythona (re.search na literal po strip). Nazwane grupy tylko: per_min, per_hour, from_min, to_min, cap_pln, amount. Bez flag wpisanych w wzorzec.",
+          "type": "string", "minLength": 1
+        },
+        "flags": {"enum": ["", "i"]},
+        "effect": {"$ref": "#/$defs/effect"},
+        "examples": {
+          "description": "Przykłady sprawdzane przez validate.py: literal musi pasować do tej reguły i dać dokładnie te params.",
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["literal", "params"],
+            "properties": {"literal": {"type": "string", "minLength": 1}, "params": {"$ref": "#/$defs/params"}}
+          }
+        },
+        "counter_examples": {"type": "array", "items": {"type": "string"}},
+        "source_url": {"$ref": "#/$defs/https_url"},
+        "notes": {"type": "string"}
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["info", "ignore", "energy", "time_fee", "session_fee", "min_session_cost"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"enum": ["info", "ignore", "min_session_cost"]}}},
+          "then": {"additionalProperties": false, "properties": {"type": true}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "energy"}}},
+          "then": {
+            "additionalProperties": false,
+            "properties": {
+              "type": true,
+              "current": {"enum": ["AC", "DC"]},
+              "label": {"type": "string", "minLength": 1, "maxLength": 40}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "session_fee"}}},
+          "then": {
+            "additionalProperties": false,
+            "properties": {"type": true, "current": {"enum": ["AC", "DC"]}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "time_fee"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["type", "kind", "clock", "increment_min"],
+            "properties": {
+              "type": true,
+              "kind": {"enum": ["idle", "time"]},
+              "clock": {"enum": ["session_start", "charging_end"]},
+              "increment_min": {"type": "number", "exclusiveMinimum": 0},
+              "from_min": {"type": "number", "minimum": 0},
+              "to_min": {"type": ["number", "null"], "exclusiveMinimum": 0},
+              "cap_pln": {"type": ["number", "null"], "minimum": 0},
+              "free_windows": {"type": "array", "items": {"$ref": "#/$defs/window"}},
+              "current": {"enum": ["AC", "DC"]}
+            }
+          }
+        }
+      ]
+    },
+    "min_rule": {
+      "description": "Interpretacja wpisu unit=min bez efektu z literal_rules (albo z efektem info). Wybór: najwyższa specyficzność 4·operator_ids + 2·(network_id ≠ \"*\") + 1·(current ≠ any).",
+      "type": "object",
+      "required": ["id", "network_id", "operator_ids", "current", "unit", "as"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "network_id": {"$ref": "#/$defs/network_ref"},
+        "operator_ids": {"$ref": "#/$defs/operator_ids"},
+        "current": {"enum": ["AC", "DC", "any"]},
+        "unit": {"const": "min"},
+        "as": {"enum": ["idle", "time", "unknown"]},
+        "from_min": {"type": "number", "minimum": 0},
+        "to_min": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "clock": {"enum": ["session_start", "charging_end"]},
+        "increment_min": {"type": "number", "exclusiveMinimum": 0},
+        "cap_pln": {"type": ["number", "null"], "minimum": 0},
+        "free_windows": {"type": "array", "items": {"$ref": "#/$defs/window"}},
+        "source_url": {"$ref": "#/$defs/https_url"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false,
+      "if": {"properties": {"as": {"enum": ["idle", "time"]}}, "required": ["as"]},
+      "then": {"required": ["from_min", "clock", "increment_min", "free_windows"]}
+    }
+  }
+}

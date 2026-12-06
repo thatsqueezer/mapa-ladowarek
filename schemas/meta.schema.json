@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thatsqueezer/mapa-ladowarek/schemas/meta.schema.json",
+  "title": "site/data/meta.json — metadane publikacji (PLAN §4.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stations_generated_at", "dynamic_generated_at", "source", "eipa_generated"],
+  "properties": {
+    "stations_generated_at": {"$ref": "#/$defs/utc"},
+    "dynamic_generated_at": {"$ref": "#/$defs/utc"},
+    "source": {"const": "EIPA (UDT)"},
+    "eipa_generated": {
+      "description": "Wartości pola generated z plików EIPA (czas lokalny z przesunięciem, bez zmian). dictionary nie ma pola generated.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operator", "pool", "station", "point", "dynamic"],
+      "properties": {
+        "operator": {"$ref": "#/$defs/eipa_ts"},
+        "pool": {"$ref": "#/$defs/eipa_ts"},
+        "station": {"$ref": "#/$defs/eipa_ts"},
+        "point": {"$ref": "#/$defs/eipa_ts"},
+        "dynamic": {"$ref": "#/$defs/eipa_ts"}
+      }
+    }
+  },
+  "$defs": {
+    "utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "format": "date-time"},
+    "eipa_ts": {
+      "oneOf": [
+        {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"},
+        {"type": "null"}
+      ]
+    }
+  }
+}

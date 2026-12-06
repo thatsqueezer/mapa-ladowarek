@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thatsqueezer/mapa-ladowarek/schemas/stations.schema.json",
+  "title": "site/data/stations.json — lokalizacje (PLAN §4.2)",
+  "description": "GeoJSON FeatureCollection. Feature = baza (pool) albo — wyjątkowo — stacja z własnymi współrzędnymi > 200 m od bazy (kind: station). Wszystkie teksty są niezaufane (renderowanie wyłącznie jako tekst).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "features"],
+  "properties": {
+    "type": {"const": "FeatureCollection"},
+    "features": {"type": "array", "items": {"$ref": "#/$defs/feature"}}
+  },
+  "$defs": {
+    "hhmm": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+    "hhmm_end": {"type": "string", "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"},
+    "utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "format": "date-time"},
+    "nullable_text": {"type": ["string", "null"], "maxLength": 2000},
+    "current": {"enum": ["AC", "DC"]},
+    "connector_type": {
+      "description": "Słownik typów złącza; mapowanie z EIPA connector_interface w docs/DECISIONS.md (D-016).",
+      "enum": ["CCS2", "CCS1", "CHAdeMO", "Type2", "Type1", "Tesla", "Domestic", "IEC309", "MCS", "Other"]
+    },
+    "feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "geometry", "properties"],
+      "properties": {
+        "type": {"const": "Feature"},
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "coordinates"],
+          "properties": {
+            "type": {"const": "Point"},
+            "coordinates": {
+              "description": "[lon, lat] w WGS84. Współrzędne poza Polską nie są usuwane — properties.suspect = true.",
+              "type": "array",
+              "prefixItems": [
+                {"type": "number", "minimum": -180, "maximum": 180},
+                {"type": "number", "minimum": -90, "maximum": 90}
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "properties": {"$ref": "#/$defs/properties"}
+      }
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "kind", "pool_id", "station_ids", "name", "address", "city", "province",
+        "operator_id", "operator_name", "network_id", "directions", "opening_hours",
+        "closed_until", "suspect", "points"
+      ],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1, "description": "id bazy (kind: pool) albo id stacji (kind: station)"},
+        "kind": {"enum": ["pool", "station"]},
+        "pool_id": {"type": "integer", "minimum": 1, "description": "id bazy EIPA (dla kind: pool równe id); używane przez match.pool_ids taryf"},
+        "station_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "name": {"type": "string", "maxLength": 500},
+        "address": {"$ref": "#/$defs/nullable_text"},
+        "city": {"$ref": "#/$defs/nullable_text"},
+        "province": {"$ref": "#/$defs/nullable_text"},
+        "operator_id": {"type": "integer", "minimum": 1},
+        "operator_name": {"$ref": "#/$defs/nullable_text"},
+        "network_id": {"oneOf": [{"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}, {"type": "null"}]},
+        "directions": {"$ref": "#/$defs/nullable_text"},
+        "opening_hours": {
+          "description": "Pusta lista = brak danych w EIPA.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["weekday", "from", "to"],
+            "properties": {
+              "weekday": {"type": "integer", "minimum": 1, "maximum": 7},
+              "from": {"$ref": "#/$defs/hhmm"},
+              "to": {"$ref": "#/$defs/hhmm_end"}
+            }
+          }
+        },
+        "closed_until": {"oneOf": [{"$ref": "#/$defs/utc"}, {"type": "null"}]},
+        "suspect": {"type": "boolean", "description": "kontrola sensowności lokalizacji (np. współrzędne poza Polską lub zamienione)"},
+        "points": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point"}}
+      },
+      "if": {"properties": {"kind": {"const": "station"}}, "required": ["kind"]},
+      "then": {"properties": {"station_ids": {"maxItems": 1}}}
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "currents", "max_power_kw", "connectors"],
+      "properties": {
+        "id": {"type": "integer", "minimum": 1},
+        "currents": {"type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": {"$ref": "#/$defs/current"}},
+        "max_power_kw": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "AC": {"type": ["number", "null"], "minimum": 0},
+            "DC": {"type": ["number", "null"], "minimum": 0}
+          }
+        },
+        "connectors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "current", "power_kw", "cable_attached"],
+            "properties": {
+              "type": {"$ref": "#/$defs/connector_type"},
+              "current": {"$ref": "#/$defs/current"},
+              "power_kw": {"type": ["number", "null"], "minimum": 0},
+              "cable_attached": {"type": ["boolean", "null"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

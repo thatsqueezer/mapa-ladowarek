@@ -1,7 +1,7 @@
 # Mapa cen ładowarek EV w Polsce — plan projektu
 
-Wersja: 0.3 · Data: 2026-12-06
-Historia: 0.1 (szkic) → 0.2 (recenzja `docs/REVIEW-plan-v0.1.md`, Z1–Z16) → 0.3 (dostęp i dane EIPA, decyzje §9 pkt 1–3, `pool_ids`/`connector_types` w regułach).
+Wersja: 0.3.1 · Data: 2026-12-06
+Historia: 0.1 (szkic) → 0.2 (recenzja `docs/REVIEW-plan-v0.1.md`, Z1–Z16) → 0.3 (dostęp i dane EIPA, decyzje §9 pkt 1–3, `pool_ids`/`connector_types` w regułach) → 0.3.1 (WP1: §4.5 w wersji 2 — cena bieżąca, reguły `literal`, warianty kWh; uzupełnienia §4.2, §4.3, §5; `docs/DECISIONS.md` D-012, D-013).
 
 Ten dokument jest jedynym źródłem prawdy dla projektu. Każda sesja agenta zaczyna pracę od przeczytania go w całości, potem swojego pakietu pracy (sekcja 6) i kontraktów danych (sekcja 4).
 
@@ -154,6 +154,7 @@ GeoJSON `FeatureCollection`. Jedna `Feature` = jedna **baza (`pool`)**, współr
     "properties": {
       "id": 12345,
       "kind": "pool",
+      "pool_id": 12345,
       "station_ids": [222, 223],
       "name": "Biedronka Warszawa ul. Przykładowa 1",
       "address": "ul. Przykładowa 1, 00-001 Warszawa",
@@ -165,6 +166,7 @@ GeoJSON `FeatureCollection`. Jedna `Feature` = jedna **baza (`pool`)**, współr
       "directions": "wjazd od ul. Bocznej",
       "opening_hours": [{"weekday": 1, "from": "00:00", "to": "24:00"}],
       "closed_until": null,
+      "suspect": false,
       "points": [{
         "id": 98765,
         "currents": ["AC", "DC"],
@@ -180,7 +182,11 @@ GeoJSON `FeatureCollection`. Jedna `Feature` = jedna **baza (`pool`)**, współr
 ```
 
 - `network_id`: wg §4.4; `null`, gdy operator niezmapowany.
+- `pool_id`: id bazy EIPA (dla `kind: "pool"` równe `id`) — potrzebne do `match.pool_ids` taryf także dla Feature `kind: "station"`.
+- `suspect`: wynik kontroli sensowności lokalizacji (współrzędne poza Polską lub zamienione, §6 WP2); UI pokazuje ostrzeżenie.
 - `current` złącza wyznaczany ze słownika `charging_mode` (nazwa zawiera „AC”/„DC”), nie z mocy. Reguła opisana w README importera.
+- `connectors[].type`: słownik `CCS2`, `CCS1`, `CHAdeMO`, `Type2`, `Type1`, `Tesla`, `Domestic`, `IEC309`, `MCS`, `Other` (mapowanie z `connector_interface` EIPA: `docs/DECISIONS.md` D-016).
+- Schematy JSON wszystkich plików z §4.2–4.6 oraz `meta.json`, `network_stats.json`, `quality.json`: `schemas/*.schema.json`.
 - Metadane w osobnym `site/data/meta.json`: `{"stations_generated_at", "dynamic_generated_at", "source": "EIPA (UDT)", "eipa_generated": {...}}`.
 
 ### 4.3 Wyjście: `site/data/dynamic.json` (MVP: raz na dobę; MVP+: co ~15 min)
@@ -194,13 +200,17 @@ GeoJSON `FeatureCollection`. Jedna `Feature` = jedna **baza (`pool`)**, współr
       "status_ts": "2026-12-05T21:37:12Z",
       "adhoc": [
         {"price": 3.14, "unit": "kWh", "literal": null, "ts": "2026-11-20T10:00:00Z", "suspect": false},
-        {"price": 0.40, "unit": "min", "literal": "opłata postojowa po 60 min", "ts": "2026-11-20T10:00:00Z", "suspect": false}
+        {"price": 0.40, "unit": "min", "literal": null, "ts": "2026-11-20T10:00:00Z", "suspect": false},
+        {"price": 2.52, "unit": "kWh", "literal": "0.50 zł/min (naliczany po 75 min)", "ts": "2024-01-24T08:28:14Z",
+         "suspect": true, "lit_rule": "idle-fee-after-min", "params": {"per_min": 0.5, "from_min": 75}}
       ]
     }
   }
 }
 ```
 
+- `adhoc` zawiera tylko cenę bieżącą (historia usunięta wg §4.5 `current_price`); `price` jest liczbą (w EIPA string), `unit` ∈ `kWh` | `min` | `null`, pusty `literal` ⇒ `null`.
+- `lit_rule`/`params` — tylko gdy `literal` pasuje do reguły z §4.5 `literal_rules` (pola pomijane w pozostałych wpisach, żeby plik był mniejszy).
 - `availability`/`status`/`status_ts` mogą być `null` (brak obiektu status w EIPA).
 - Brak ceny ad hoc ⇒ `adhoc: []` (UI: „brak ceny w EIPA”).
 - `suspect: true` — wynik kontroli sensowności (§6 WP2); UI pokazuje ostrzeżenie.
@@ -228,27 +238,69 @@ GeoJSON `FeatureCollection`. Jedna `Feature` = jedna **baza (`pool`)**, współr
 - Dopasowanie (tylko w Pythonie, w importerze): najpierw `eipa_operator_ids`, potem wzorce nazw. Dwie sieci pasujące do jednego operatora = błąd walidacji.
 - `own_operator_ids` rozróżnia stacje własne sieci od partnerskich (np. plany GreenWay działają tylko na stacjach własnych).
 
-### 4.5 Ręczne: `data/adhoc_interpretation.json`
+### 4.5 Ręczne: `data/adhoc_interpretation.json` (wersja 2)
 
-EIPA podaje opłaty minutowe z warunkiem w wolnym tekście (`literal`). Ten plik mówi silnikowi, jak je rozumieć.
+EIPA podaje ceny jako stringi, miesza w `prices[]` historię, warianty i warunki zapisane wolnym tekstem (`literal`). Ten plik mówi importerowi, jak wybrać cenę bieżącą i rozpoznać `literal`, a silnikowi — jak rozumieć wynik. Podział pracy:
+
+- **Importer (tylko Python):** `current_price` (usunięcie historii) i `literal_rules` (dopasowanie wyrażeń regularnych). Wynik dopasowania trafia do `dynamic.json` jako `lit_rule` (id reguły) i `params` (liczby z nazwanych grup). Przeglądarka nigdy nie wykonuje tych wyrażeń.
+- **Silnik cen (JS):** znaczenie dopasowania (`effect`), interpretacja zwykłych opłat minutowych (`rules`) i wybór wariantu ceny kWh (`kwh_variants`).
 
 ```json
 {
+  "version": 2,
+  "current_price": {
+    "mode": "latest_group", "window_s": 60,
+    "overrides": [{"id": "qwello-per-unit", "network_id": "*", "operator_ids": [408], "mode": "latest_group_per_unit"}]
+  },
+  "literal_rules": [
+    {"id": "idle-fee-after-min", "network_id": "powerdot", "operator_ids": null, "units": ["kWh"],
+     "pattern": "^(?P<per_min>\\d+(?:[.,]\\d+)?) ?zł/min \\(naliczany po (?P<from_min>\\d+) min\\),?$", "flags": "i",
+     "effect": {"type": "time_fee", "kind": "idle", "clock": "session_start", "increment_min": 1},
+     "examples": [{"literal": "0.50 zł/min (naliczany po 75 min)", "params": {"per_min": 0.5, "from_min": 75}}],
+     "counter_examples": ["0.50 zł/min"]},
+    {"id": "kwh-day", "network_id": "*", "operator_ids": null, "units": ["kWh"],
+     "pattern": "\\bDZIEŃ\\b", "flags": "i", "effect": {"type": "energy", "label": "dzień"},
+     "examples": [{"literal": "opłata za kWh DZIEŃ", "params": {}}]}
+  ],
   "rules": [
-    {"network_id": "greenway", "current": "DC", "unit": "min", "as": "idle",
-     "from_min": 60, "clock": "session_start", "increment_min": 1, "free_windows": []},
-    {"network_id": "greenway", "current": "AC", "unit": "min", "as": "idle",
-     "from_min": 600, "clock": "session_start", "increment_min": 1,
+    {"id": "greenway-dc-idle", "network_id": "greenway", "operator_ids": null, "current": "DC", "unit": "min",
+     "as": "idle", "from_min": 60, "to_min": null, "clock": "session_start", "increment_min": 1, "cap_pln": null,
+     "free_windows": []},
+    {"id": "greenway-ac-idle", "network_id": "greenway", "operator_ids": null, "current": "AC", "unit": "min",
+     "as": "idle", "from_min": 600, "to_min": null, "clock": "session_start", "increment_min": 1, "cap_pln": null,
      "free_windows": [{"from": "21:00", "to": "07:00"}]}
+  ],
+  "kwh_variants": [
+    {"id": "powerdot-two-prices", "network_id": "powerdot", "operator_ids": null, "strategy": "lower_ac_higher_dc"}
   ],
   "default": {"unit": "min", "as": "unknown"}
 }
 ```
 
-- `as`: `idle` (postojowa) | `time` (za czas ładowania) | `unknown`.
-- `clock`: `session_start` | `charging_end`.
+Zakres reguł (wszystkie sekcje): `network_id` (id sieci albo `"*"` = każda, także operator bez sieci) i `operator_ids` (lista id operatorów EIPA albo `null`) — reguły można pisać per sieć albo per operator, także niezmapowany.
+
+**`current_price` (importer).** Cena bieżąca = wpisy, których `ts` jest najwyżej `window_s` sekund starszy od najnowszego `ts` punktu (porównanie chwil, nie napisów). Tryb `latest_group_per_unit` liczy to osobno dla każdej jednostki (np. kWh zaktualizowane w 2026 r., opłaty minutowe z 2024 r.). Identyczne wpisy (cena, jednostka, `literal`) zostają raz. Wpisy z `price: null` i jednostkami innymi niż `kWh`/`min`/`null` są odrzucane przed wyborem (liczone w `quality.json`). `overrides` — najbardziej szczegółowy pasujący wpis (`operator_ids` > `network_id`) zmienia tryb.
+
+**`literal_rules` (importer).** Sprawdzane w kolejności pliku; pierwsza reguła, której zakres pasuje, `units` zawiera jednostkę wpisu, a `re.search(pattern, literal.strip())` znajduje dopasowanie, wygrywa. `flags` osobno (`""` albo `"i"`), flagi wpisane w wzorzec są błędem walidacji. Nazwane grupy tylko: `per_min`, `per_hour` (zamieniane na `per_min = per_hour / 60`), `from_min`, `to_min`, `cap_pln`, `amount`; przecinek dziesiętny dozwolony. `examples` (wymagane) i `counter_examples` sprawdza `importer/validate.py` — także to, że przykład nie jest „przechwycony” przez wcześniejszą regułę.
+
+**`effect` (silnik):**
+- `info` — literal bez warunków (np. „See operator's website…”, data zmiany ceny); wpis interpretowany jak bez literal.
+- `ignore` — wpis pomijany.
+- `energy` (tylko `kWh`) — cena energii; opcjonalnie `current` (`AC`/`DC`: wpis dotyczy tylko tego prądu) i `label` (np. „dzień”, „noc” — do wyświetlenia).
+- `time_fee` — opłata czasowa `{kind: idle|time, clock, increment_min, from_min?, to_min?, cap_pln?, free_windows?, current?}`; wartości z `params` mają pierwszeństwo przed stałymi z `effect`. Na wpisie `kWh` cena zostaje ceną energii, a opłata jest „przypięta” do tej ceny (idzie razem z nią przy wyborze wariantu); na wpisie `min` stawką jest `price` wpisu (albo `params.per_min`).
+- `session_fee` — opłata startowa (kwota = `params.amount` albo `price`).
+- `min_session_cost` — minimalna kwota sesji (kwota = `params.amount` albo `price`).
+
+**`rules` (silnik).** Interpretacja wpisów `unit: "min"` bez efektu (albo z `info`): wybór reguły o najwyższej specyficzności 4·(`operator_ids` ustawione) + 2·(`network_id` ≠ `*`) + 1·(`current` ≠ `any`); równa specyficzność i nakładający się zakres = błąd walidacji. Brak reguły ⇒ `default` (`unknown`).
+- `as`: `idle` (postojowa) | `time` (za czas ładowania) | `unknown`. `clock`: `session_start` | `charging_end`.
 - Składnik `unknown` ⇒ silnik zwraca cenę za kWh z `reason: "adhoc_time_fee_uninterpreted"`, UI pokazuje gwiazdkę i oryginalny `literal`.
-- Więcej niż jedna cena `kWh` na punkcie ⇒ silnik zwraca zakres (`per_kwh_range`), nie wybiera po cichu.
+- Niepusty `literal` ceny kWh bez pasującej reguły ⇒ cena jest używana, ostrzeżenie `adhoc_literal_uninterpreted` (UI pokazuje `literal`).
+
+**`kwh_variants` (silnik).** Więcej niż jedna różna cena `kWh` dla danego prądu ⇒ silnik zwraca zakres (`per_kwh_range`), nie wybiera po cichu — to zachowanie domyślne (`strategy: "range"`). Jawna opcja per sieć/operator: `lower_ac_higher_dc` — gdy punkt ma oba prądy i dokładnie dwie ceny kWh bez przypisanego prądu, niższa = AC, wyższa = DC; wynik niesie ostrzeżenie `adhoc_variant_strategy_applied`. Ceny z `effect.current` mają prąd przypisany wprost.
+
+**`adhoc_override`** (taryfa w `tariffs.json`, §4.6) ma pierwszeństwo przed tym plikiem: gdy jej reguła pasuje do (punkt, prąd, złącze), cena ad hoc pochodzi z niej (także jako baza dla `same_as_adhoc`, `percent_of_adhoc`, `adhoc_plus`).
+
+Pełna semantyka silnika (kolejność opłat, ostrzeżenia, koszt sesji) jest zapisana w `fixtures/pricing-cases.json` (`conventions`) i sprawdzona implementacją referencyjną `tools/pricing_reference.py`. Uzasadnienie zmian względem wersji 1: `docs/DECISIONS.md` D-012.
 
 ### 4.6 Ręczne: `data/tariffs.json` — model taryf
 
@@ -336,8 +388,8 @@ Pola reguły:
 Moduł `web/pricing.js`, czysty (bez DOM, bez sieci, bez `Date.now()` — czas przekazywany jawnie), testowany w Node (`node --test`).
 
 ```js
-priceForPoint(point, current, adhocPrices, tariff, {now, interpretation, tariffsById})
-  → { available, per_kwh, per_kwh_range, time_fees, session_fee, rule_id, reason, warnings[] }
+priceForPoint(point, current, adhocPrices, tariff, {now, interpretation, tariffsById, connector})
+  → { available, per_kwh, per_kwh_range, time_fees, session_fee, min_session_cost, rule_id, reason, warnings[] }
 
 sessionCost(priceResult, {kwh, minutes, start_local}) → number | null
 
@@ -349,6 +401,8 @@ rankTariffs(point, current, adhocPrices, tariffs, {kwh, minutes, userTariffIds, 
 ```
 
 Wymagania:
+- Reguła taryfy wybierana dla trójki (punkt, prąd, złącze) — złącze (`type`, `power_kw`) w opcji `connector`. `min_session_cost` = minimalna kwota sesji z EIPA (§4.5, `null` gdy brak); `sessionCost` zwraca `max(koszt, min_session_cost)`.
+- Kody `reason` i `warnings`, kolejność `time_fees`, model sesji i wzory break-even: `fixtures/pricing-cases.json` → `conventions` (implementacja referencyjna: `tools/pricing_reference.py`).
 - Obliczenia na pełnej precyzji, zaokrąglenie (2 miejsca) tylko przy wyświetlaniu.
 - Minuty z kWh, gdy użytkownik nie poda czasu: `minutes = kwh / min(moc złącza, moc auta) × 60 × k` (k domyślnie 1,25 dla DC, 1,05 dla AC; konfigurowalne). Moc auta AC/DC ustawia użytkownik w UI.
 - `valid_from/valid_to` sprawdzane względem `now`.

@@ -1,0 +1,207 @@
+{
+ "data": [
+  {
+   "id": 4,
+   "name": "EV PLUS Spółka z ograniczoną odpowiedzialnością",
+   "code": "PL-GJC",
+   "phone": "+48533708555",
+   "email": "biuro@evplus.com.pl",
+   "website": "http://evplus.com.pl",
+   "short_name": "EV PLUS Sp. z o.o.",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 5,
+   "name": "GreenWay Polska Sp. z o.o.",
+   "code": "PL-7R5",
+   "phone": "+48583251017",
+   "email": "bok@greenwaypolska.pl",
+   "website": "http://greenwaypolska.pl/",
+   "short_name": "GWPL",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 12,
+   "name": "myORLEN sp. z o.o.",
+   "code": "PL-79P",
+   "phone": "+48225151515",
+   "email": "cng@myorlen.pl",
+   "website": "http://www.myorlen.pl",
+   "short_name": "myORLEN sp. z o.o.",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 27,
+   "name": "Elocity Sp. z o.o.",
+   "code": "PL-JMG",
+   "phone": "+48222907992",
+   "email": "kontakt@elo.city",
+   "website": "http://elo.city",
+   "short_name": "Elocity",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 41,
+   "name": "Energa Obrót S. A.",
+   "code": "PL-KM8",
+   "phone": "+48555555537",
+   "email": "emobility@energa.pl",
+   "website": "https://emobility.pl/",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 44,
+   "name": "ORLEN S.A.",
+   "code": "PL-PKN",
+   "phone": "+48502167536",
+   "website": "https://opinie.orlen.pl/",
+   "short_name": "ORLEN",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 62,
+   "name": "Lidl sp. z o.o. sp. k.",
+   "code": "PL-Q55",
+   "phone": "+48800012071",
+   "website": "http://www.lidl.pl",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 96,
+   "name": "NOXO ENERGY Sp. z o.o.",
+   "code": "PL-NOX",
+   "phone": "224794040",
+   "email": "zamow@noxo.energy",
+   "website": "http://www.noxo.energy",
+   "short_name": "NOXO.",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 233,
+   "name": "Power Dot Poland Sp. z o.o.",
+   "code": "PL-WUA",
+   "phone": "+48221042777",
+   "email": "support@powerdot.pl",
+   "short_name": "Power Dot Poland",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 237,
+   "name": "EKOEN Sp. z o.o.",
+   "code": "PL-P2W",
+   "phone": "+48699585858",
+   "email": "kontakt@ekoen.pl",
+   "website": "https://ekoen.pl/",
+   "short_name": "EKOEN",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 408,
+   "name": "Qwello Polska Spółka z Ograniczoną Odpowiedzialnością",
+   "code": "PL-QWC",
+   "phone": "+48607309874",
+   "email": "lce@qwello.eu",
+   "website": "http://qwello.eu",
+   "short_name": "Qwello Polska Sp. z o.o.",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 420,
+   "name": "IONITY GmbH Sp. z o.o.",
+   "code": "PL-IOY",
+   "phone": "+4989414178585",
+   "email": "info@ionity.eu",
+   "website": "http://www.ionity.eu",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 527,
+   "name": "Tesla Poland sp. z o.o.",
+   "code": "PL-TSL",
+   "phone": "+48223072645",
+   "website": "http://www.tesla.com",
+   "short_name": "Tesla",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 1834,
+   "name": "GreenWay Polska Sp. z o.o.",
+   "code": "PL-GWN",
+   "phone": "+48583251077",
+   "email": "bok@greenwaypolska.pl",
+   "website": "https://greenwaypolska.pl",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 1850,
+   "name": "GreenWay Polska Sp. z o.o.",
+   "code": "PL-GWP",
+   "phone": "+48583251017",
+   "email": "bok@greenwaypolska.pl",
+   "website": "https://greenwaypolska.pl/",
+   "short_name": "GreenWay",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 1984,
+   "name": "Comarch Sp. z o.o.",
+   "code": "PL-U8S",
+   "phone": "+48126461000",
+   "email": "info@comarch.pl",
+   "website": "http://www.comarch.pl",
+   "short_name": "Comarch",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 9101,
+   "name": "Syntetyczny Operator Historia Sp. z o.o.",
+   "code": "PL-SY1",
+   "phone": "+48000000001",
+   "email": "test@example.invalid",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 9201,
+   "name": "Syntetyczny Operator Opłaty Sp. z o.o.",
+   "code": "PL-SY2",
+   "phone": "+48000000002",
+   "short_name": "SynOpłaty",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 9301,
+   "name": "Syntetyczny Operator AC DC Sp. z o.o.",
+   "code": "PL-SY3",
+   "phone": "+48000000003",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 9401,
+   "name": "Syntetyczny Wodór Sp. z o.o.",
+   "code": "PL-SY4",
+   "phone": "+48000000004",
+   "type": 1,
+   "country": "pl"
+  }
+ ],
+ "generated": "2026-12-06T10:40:07+01:00"
+}

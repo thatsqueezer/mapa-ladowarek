@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thatsqueezer/mapa-ladowarek/schemas/network_stats.schema.json",
+  "title": "site/data/network_stats.json — mediany cen ad hoc per sieć i prąd (PLAN §5)",
+  "description": "Próbka: punkt sieci z jedną jednoznaczną ceną energii ad hoc dla danego prądu (po literal_rules i kwh_variants), nieoznaczoną jako suspect. Zakres cen (per_kwh_range) nie wchodzi do próbki. Bez adhoc_override — mediana opisuje dane EIPA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "networks"],
+  "properties": {
+    "generated_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "format": "date-time"},
+    "networks": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z0-9][a-z0-9-]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["AC", "DC"],
+        "properties": {
+          "AC": {"$ref": "#/$defs/stat"},
+          "DC": {"$ref": "#/$defs/stat"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["median_per_kwh", "n_points", "n_points_total"],
+      "properties": {
+        "median_per_kwh": {"type": ["number", "null"], "minimum": 0},
+        "n_points": {"type": "integer", "minimum": 0, "description": "punkty w próbce"},
+        "n_points_total": {"type": "integer", "minimum": 0, "description": "wszystkie punkty sieci z tym prądem"}
+      },
+      "if": {"properties": {"n_points": {"const": 0}}},
+      "then": {"properties": {"median_per_kwh": {"type": "null"}}},
+      "else": {"properties": {"median_per_kwh": {"type": "number"}}}
+    }
+  }
+}
