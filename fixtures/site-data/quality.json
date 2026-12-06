@@ -3,12 +3,12 @@
  "ok": true,
  "force_publish": false,
  "counts": {
-  "features": 31,
-  "pools": 30,
-  "stations": 33,
-  "points": 46,
-  "points_with_adhoc_price": 44,
-  "points_with_status": 42,
+  "features": 30,
+  "pools": 29,
+  "stations": 32,
+  "points": 45,
+  "points_with_adhoc_price": 43,
+  "points_with_status": 41,
   "operators": 18,
   "operators_mapped": 5
  },
@@ -25,9 +25,9 @@
   "prices": 11
  },
  "shares_pct": {
-  "points_with_adhoc_price": 95.65,
-  "points_with_status": 91.3,
-  "points_mapped": 45.65,
+  "points_with_adhoc_price": 95.56,
+  "points_with_status": 91.11,
+  "points_mapped": 44.44,
   "operators_mapped": 27.78
  },
  "previous": null,
@@ -36,6 +36,14 @@
   {
    "code": "no_previous",
    "message": "Brak poprzedniej publikacji (--previous-dir) — porównanie liczby lokalizacji pominięte."
+  },
+  {
+   "code": "suspended_stations",
+   "message": "Stacje zawieszone w EIPA (station.suspended = true) pominięte na mapie: 1."
+  },
+  {
+   "code": "points_without_connectors",
+   "message": "Punkty stacji elektrycznych bez złączy pominięte na mapie: 2; najwięcej: Lidl sp. z o.o. sp. k. (62): 1, GreenWay Polska Sp. z o.o. (1834): 1."
   }
  ],
  "unmapped_operators_top": [

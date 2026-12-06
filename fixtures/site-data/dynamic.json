@@ -167,22 +167,6 @@
     }
    ]
   },
-  "3011": {
-   "availability": 1,
-   "status": 1,
-   "status_ts": "2026-12-06T08:30:00Z",
-   "adhoc": [
-    {
-     "price": 1.9,
-     "unit": "kWh",
-     "literal": "See operator's website for more information",
-     "ts": "2026-11-20T10:00:00Z",
-     "suspect": false,
-     "lit_rule": "info-see-website",
-     "params": {}
-    }
-   ]
-  },
   "3021": {
    "availability": 0,
    "status": 0,
