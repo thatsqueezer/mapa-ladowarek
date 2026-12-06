@@ -286,3 +286,108 @@ Słownik typów złącza z D-016 bez zmian (nieznane `connector_interface` = `Ot
 - `network_stats.json` liczy funkcja importera `transform.eipa_energy_price` (część energetyczna semantyki z `fixtures/pricing-cases.json`); test porównuje ją z `tools/pricing_reference.resolve_eipa_adhoc` na wszystkich punktach `synthetic`, `real-sample` i próbki `perf`. Importer nie importuje `tools/` w runtime.
 
 **Powód:** PLAN §6 WP2 i polecenie koordynatora (generator site-data korzysta z importera); `tools/pricing_reference.py` jest narzędziem testowym, nie zależnością runtime.
+
+## D-033 · 2026-12-06 · Biblioteki w `web/vendor/` (WP5)
+
+**Decyzja:** strona korzysta wyłącznie z bibliotek skopiowanych do `web/vendor/`, bez CDN. Sumy wszystkich plików są w `web/vendor/SHA256SUMS`. Test `web/tests/vendor.test.js` sprawdza sumy, komplet plików i licencje.
+
+| Plik w `web/vendor/` | Źródło | SHA-256 |
+|---|---|---|
+| `leaflet-1.9.4/leaflet.js` | `leaflet.zip` z wydania GitHub v1.9.4, `dist/` | `85d455b4522415f6badc42a0e7d17c919d100347d6b8958bd0dc738fdecd6d50` |
+| `leaflet-1.9.4/leaflet.css` | jw. | `a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6` |
+| `leaflet-1.9.4/LICENSE` (BSD-2-Clause) | tag `v1.9.4` repozytorium Leaflet/Leaflet | `53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb` |
+| `leaflet.markercluster-1.5.3/src/index.js` | tag `v1.5.3` repozytorium Leaflet/Leaflet.markercluster, `src/` | `61c8b47f28c13992e20838944e2f514b5aadd81176bc49e6b33a4b78b88be5f4` |
+| `…/src/MarkerClusterGroup.js` | jw. | `da8111e0bf77ffe78a2170d3173f2301f56f8916ffe7f6f7a4a2b35cd00ad7ce` |
+| `…/src/MarkerCluster.js` | jw. | `a08aed0ad72803c075866048807cb22a5faa0bc3c91504eb92a0caba55b8f0f2` |
+| `…/src/MarkerOpacity.js` | jw. | `696209e1ede61bcf951553470075eec7e3fe34ca152cd6573bfc7e6c99d0c0a9` |
+| `…/src/DistanceGrid.js` | jw. | `30a23b42a65cb6340ff36907c171c7dd38b9e8f8167ef85a03da9807ff4f1ebf` |
+| `…/src/MarkerCluster.QuickHull.js` | jw. | `9e26a71f311d738e460cbef8a9f2bf21e264827f703d85fef320f4b3265943e5` |
+| `…/src/MarkerCluster.Spiderfier.js` | jw. | `af5e4adf9d5dc60e4663bfc731db725d2c26e17a077309736618e64b2823e0bc` |
+| `…/src/MarkerClusterGroup.Refresh.js` | jw. | `f8f555917e07d99fdd9124f02efaeb68476cdfe585bf232f5ae8206a4501ff81` |
+| `leaflet.markercluster-1.5.3/MarkerCluster.css` | tag `v1.5.3`, `dist/` | `614dea0a98ff3f4ead74f04918f6b1d1b9ba435c25b5fc23b21a394d1e3e4d87` |
+| `leaflet.markercluster-1.5.3/MIT-LICENCE.txt` (MIT) | tag `v1.5.3` | `3133dacd38250bd1f524d8166cc60a016a382522e062fce143691c65bf5e4b3d` |
+
+Pochodzenie (2026-12-06):
+
+- **Leaflet:** archiwum `https://github.com/Leaflet/Leaflet/releases/download/v1.9.4/leaflet.zip` (SHA-256 archiwum `aaec1d5c3239a613a53e996087629aca1483cb2f0438b11b8a335c6cede4c16b`). Nagłówek `leaflet.js` podaje „1.9.4+v1.d15112c”, co zgadza się z commitem tagu `v1.9.4` (`d15112c9e8ac339f0f74f563959d0423d291308d`, `git ls-remote`). Nie skopiowano obrazków (`images/`: domyślna ikona znacznika i kontrolka warstw, których strona nie używa), map źródeł ani wersji `-src`.
+- **Leaflet.markercluster:** tag `v1.5.3` (commit `e5124b27a8374d7037c31bf81235f9ba007a715e`). Repozytorium nie zawiera zbudowanego `dist/leaflet.markercluster.js` ani w tagu, ani w zasobach wydania (`WhereAreTheJavascriptFiles.txt`: JS jest tylko w npm), a npm, unpkg i jsDelivr są z tego środowiska niedostępne. Dlatego kopiujemy **niezmienione źródła** `src/*.js`. To moduły ES, które rozszerzają globalny `L`. `app.js` ładuje je przez `import './vendor/leaflet.markercluster-1.5.3/src/index.js'` po `leaflet.js` (`defer`, kolejność wykonania gwarantuje HTML). Oficjalny `dist` to tylko pakiet rollup tych samych plików, a kopia 1:1 z tagu jest łatwiejsza do zweryfikowania niż własny bundel (sumy można porównać z `git show v1.5.3:src/…`). Koszt: 8 dodatkowych małych żądań, spłaszczonych przez `<link rel="modulepreload">`.
+
+Archiwa i klony traktowano jako niezaufane dane: rozpakowane w osobnych katalogach w `/tmp`, nic z nich nie było uruchamiane. Najnowszy tag 1.x markercluster to `v1.5.4` (2021, poprawka `package.json`). Zostajemy przy `1.5.3` zgodnie z zadaniem. **Do sprawdzenia w WP11:** porównanie z tarballem npm `leaflet.markercluster@1.5.3` (integrity z rejestru), gdy będzie dostępny.
+
+**Powód:** PLAN §2 i §8 pkt 5 (biblioteki tylko w `vendor/`, z licencjami, wersje przypięte), ryzyko „Leaflet 2.0 niezgodny z wtyczkami” (PLAN §10).
+
+## D-034 · 2026-12-06 · CSP z Leafletem: `data:` w `img-src`, bez `'unsafe-inline'` (WP5)
+
+**Decyzja:** CSP w `web/index.html`:
+
+```
+default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'
+```
+
+Jedyna zmiana względem D-007 to `data:` w `img-src`. Leaflet 1.9.4 przy anulowaniu ładowania kafelka (np. szybkie przybliżanie) ustawia `tile.src = 'data:image/gif;base64,…'` (`Util.emptyImageUrl`, `GridLayer._abortLoading`). Sprawdzono to w Chromium: bez `data:` szybkie przybliżanie klawiszami `+`/`-` i kółkiem daje serię błędów „Loading the image 'data:image/gif;base64,…' violates … img-src” w konsoli, a z `data:` nie ma żadnego. Ryzyko jest małe, bo obrazek `data:` nie wykonuje kodu.
+
+**Weryfikacja** (Chromium 158 headless przez Playwright, nasłuch `securitypolicyviolation`, zbiory `synthetic`, `real-sample` i `perf`, viewport desktop 1366×820 i mobilny 390×800): zero naruszeń CSP i zero komunikatów w konsoli. Sprawdzone scenariusze: start i klastrowanie, przybliżanie, panele, zmiana złącza, suwak, okrąg „najtaniej w okolicy” (SVG), geolokalizacja przyznana i odmówiona, zablokowany `localStorage` oraz otwarcie paneli wszystkich 30 lokalizacji `synthetic` i 48 `real-sample`. Leaflet i markercluster działają bez `'unsafe-inline'` w `style-src`, bo pozycje, transformacje i rozmiary ustawiają przez `element.style` (CSSOM), na co CSP pozwala. `style-src` blokuje tylko atrybuty `style` w HTML i elementy `<style>`, a nasze pliki ich nie mają (test `ui-security.test.js`). Leaflet używa `innerHTML` tylko w kontrolce atrybucji (tekst z zaufanego `config.js`) i w nieużywanych kontrolkach. Ikony klastrów przekazujemy jako element DOM, a nie napis HTML, więc `DivIcon` nie parsuje HTML-a. `web/tests/skeleton.test.js` sprawdza dokładną wartość `img-src` i to, że host kafelków z `config.js` jest w CSP.
+
+**Powód:** D-007 (każde poluzowanie CSP wymaga wpisu), PLAN §6 WP5.
+
+## D-035 · 2026-12-06 · Układ katalogu `site/` i cele `make site`, `make serve` (WP5, do potwierdzenia w WP6)
+
+**Decyzja:** `site/` = zawartość `web/` bez `tests/`, `package.json` i `README.md` (D-011) + `site/data/` z ręcznymi `tariffs.json`, `networks.json`, `adhoc_interpretation.json` (kopie z `data/`) + wynik importera (`stations.json`, `dynamic.json`, `meta.json`, `network_stats.json`, `quality.json`). Jeden katalog danych dla strony (`CONFIG.dataBaseUrl = 'data/'`). Nazwy plików ręcznych i wyjścia importera się nie pokrywają.
+
+- `make site` (zmienne `SITE=site`, `SITE_FIXTURES=fixtures/eipa/synthetic`) składa katalog od zera i uruchamia `python3 -m importer.main --fixtures $(SITE_FIXTURES) --out $(SITE)/data`.
+- `make site-perf` robi to samo na `fixtures/eipa/perf/out` (po `make perf-fixtures`).
+- `make serve` uruchamia `python3 -m http.server --bind 127.0.0.1 --directory site 8000`. Serwer słucha tylko na localhost, który jest bezpiecznym kontekstem, więc geolokalizacja działa.
+
+WP6 buduje to samo w workflow, ale importer pobiera wtedy prawdziwe dane (bez `--fixtures`, z `--previous-dir`) i potem sprawdza schematy (D-029). Najprościej wywołać `make site` z importem podmienionym przez zmienną albo powtórzyć 4 kroki z `Makefile`.
+
+**Powód:** PLAN §2 i §6 WP5/WP6 (budowa `site/` = `web/` + `data/` + wynik importera).
+
+## D-036 · 2026-12-06 · Rozstrzygnięcia interfejsu mapy (WP5, do potwierdzenia)
+
+**Decyzja:**
+
+- **Statusy:** status punktu starszy niż `statusMaxAgeMin` (60) według zegara strony to „nieznany” (PLAN §4.3), ale panel pokazuje też ostatni znany status z datą. Status lokalizacji na znaczniku jest priorytetowy: wolny (gdy choć jeden punkt jest wolny), potem zajęty, potem nieczynny (gdy wszystkie są nieczynne), potem nieznany. W MVP z importem raz na dobę prawie wszystkie znaczniki są więc szare. To zgodne z kontraktem, a kolory zaczną działać w MVP+ (WP6b).
+- **Ceny na stacji:** dla każdego prądu punktu strona pokazuje osobną tabelę (`rankTariffs`), w której mieszczą się wszystkie dostępne taryfy, a moje są wyróżnione. Taryfy niedostępne trafiają do zwijanej listy z powodem. Domyślne złącze jest najmocniejsze. Wybór złącza pojawia się tylko wtedy, gdy któraś taryfa (albo ad hoc) wycenia złącza tego prądu inaczej (`pricesDependOnConnector`). Start sesji to „teraz” (okna `free_windows` liczą się od bieżącej godziny).
+- **Gwiazdka (opłata nieinterpretowana):** oryginalne teksty pochodzą z wpisów `unit: "min"` bez `lit_rule`, których stawka nie występuje wśród opłat ad hoc zinterpretowanych przez silnik. To heurystyka UI, bo silnik nie zwraca listy wpisów nieinterpretowanych. Propozycja na przyszłość: kompatybilne pole w wyniku `priceForPoint`.
+- **Najtaniej w okolicy:**
+  - Środek wyszukiwania to środek *widocznej* części mapy, a nie część zasłonięta panelem.
+  - Liczą się tylko moje taryfy i ad hoc, i tylko wpisy `rankable` (bez weryfikacji starszej niż 90 dni). Zakres cen liczy się dolnym krańcem (D-024).
+  - Dla każdej lokalizacji strona bierze najtańszy punkt danego prądu.
+  - **Ceny ad hoc z ostrzeżeniem `adhoc_suspect` są pomijane**, bo np. 0,00 zł/kWh z EIPA trafiłoby na pierwsze miejsce. Liczbę pominiętych lokalizacji strona podaje pod wynikami.
+- **Break-even:** liczony dla abonamentów i członkostw z `monthly_fee > 0` dostępnych na punkcie, prądzie i złączu, zawsze względem ad hoc. Gdy na punkcie nie ma jednoznacznej ceny ad hoc, strona pisze „brak jednoznacznej ceny ad hoc do porównania”. Mediana sieci pochodzi z `network_stats.json`. Wynik jest zaokrąglany w górę do pełnych kWh.
+- **Preferencje (`localStorage`, klucz `mapa-ladowarek:prefs:v1`):** wybrane taryfy, moc auta AC/DC (domyślnie 11/100 kW), kWh sesji, promień i filtry. Wczytane wartości są walidowane, a id taryf usuniętych z `tariffs.json` są pomijane. Współrzędnych strona nigdy nie zapisuje.
+- **Linki i tryb testowy:** `#stacja=pool:<id>` albo `#stacja=station:<id>` otwiera stację. Adres aktualizuje się bez zapisu w historii. `?now=RRRR-MM-DDTGG:MM[:SS]Z` ustawia zegar strony do testów na fixtures, a strona pokazuje wtedy baner „Tryb testowy”. Wyłącza się to przez `CONFIG.allowNowOverride`.
+- **Punkty bez złączy (D-028, sprawa otwarta):** importer bez zmian. „O danych” podaje liczbę `quality.filtered.points_without_electric_connector` i komunikaty ostrzeżeń `points_without_connectors` i `suspended_stations` z `quality.json` (jako tekst). Dopisek mówi, że w pełnych danych dotyczy to głównie Tesli.
+- **Dwa etapy wczytywania:** najpierw `meta` i `stations` (znaczniki), potem `dynamic`, `network_stats` i `quality` (kolory statusów, ceny). Kliknięcie znacznika przed drugim etapem otwiera stację, gdy dane dojdą. `?v=` jak w PLAN §4.3 (`stations` z `stations_generated_at`, reszta z `dynamic_generated_at`).
+
+**Powód:** PLAN §6 WP5 nie rozstrzyga tych szczegółów. Wybrano najprostsze warianty zgodne z kontraktem (PLAN §8 pkt 8), a API silnika (D-024) wystarczyło bez zmian w `pricing.js`.
+
+## D-037 · 2026-12-06 · Pomiary wydajności i weryfikacja w przeglądarce (WP5)
+
+**Decyzja / wynik:** Lighthouse nie jest dostępny w środowisku agenta. Pomiar wykonano w Chromium 158 headless (Playwright): czas, LCP przez `PerformanceObserver`, pierwszy znacznik przez `MutationObserver`. Strona była serwowana z kompresją gzip, jak na GitHub Pages. Zbiór `perf` po imporcie (`make site-perf`) ma 6 026 lokalizacji i ok. 15 tys. punktów. `stations.json` waży 6,66 MB (gzip 0,365 MB), a `dynamic.json` 3,22 MB (gzip 0,125 MB). Łączny transfer danych to 0,50 MB. Mediana z 3 przebiegów:
+
+| Scenariusz | LCP | pierwsze znaczniki | statusy i ceny gotowe |
+|---|---|---|---|
+| bez ograniczeń, desktop 1366×820 | 0,14–0,18 s | 0,44–0,50 s | 0,57–0,65 s |
+| bez ograniczeń, telefon 390×800 | 0,14–0,16 s | 0,39–0,45 s | 0,54–0,58 s |
+| „Slow 4G” (150 ms RTT, 1,6 Mbit/s) + CPU ×4, telefon | **2,1–2,2 s** | 5,6 s | 6,2 s |
+| jw., desktop (więcej kafelków na ekranie) | 2,1 s | 6,7–7,1 s | 7,5–7,7 s |
+
+W scenariuszu „Slow 4G” kafelki o wielkości ok. 19 kB pochodziły z lokalnego serwera przez to samo ograniczone łącze. Elementem LCP jest kafelek mapy, bo znaczniki i klastry to małe elementy `div`. Kryterium PLAN §6 WP5 (LCP < 3 s, mobile, 4G) jest więc spełnione w emulacji. W Node 22 zmierzono też:
+
+- `JSON.parse` `stations.json` — 33 ms;
+- `dynamic.json` — 25 ms;
+- `buildStations` — 10 ms;
+- statusy — 9 ms;
+- „najtaniej w okolicy” w Warszawie: 10 km — 0,8 ms, 25 km — 2,8 ms, 50 km — 5,1 ms (154 lokalizacje);
+- `rankTariffs` dla wszystkich punktów kraju — 222 ms.
+
+**Ograniczenia:**
+
+- To emulacja CDP (`Network.emulateNetworkConditions`, `Emulation.setCPUThrottlingRate`), a nie Lighthouse. Lighthouse liczy „symulowane” throttling (Lantern), więc wyniki mogą się różnić.
+- Kafelki OSM w testach są podmienione (sandbox bez dostępu do `tile.openstreetmap.org`, bez obciążania OSM).
+- Na wolnym łączu znaczniki pojawiają się dopiero po ok. 5,6 s, głównie przez transfer `stations.json`. Możliwe usprawnienia wymagają zmiany kontraktu i są poza WP5: lżejszy `stations.json` (D-031: pominięcie `opening_hours` dla lokalizacji całodobowych) albo osobny mały plik znaczników.
+
+Zrzuty ekranu i skrypty pomiarowe nie są w repozytorium (pomiar wymaga Playwright, a projekt nie ma zależności npm). Opis scenariuszy jest w raporcie WP5. **Do powtórzenia w WP11:** Lighthouse na opublikowanej stronie.
+
+**Powód:** PLAN §6 WP5 („Gotowe gdy”: `perf`, LCP < 3 s, brak błędów w konsoli, fixture XSS jako tekst).

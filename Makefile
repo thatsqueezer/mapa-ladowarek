@@ -18,7 +18,14 @@ JS_TEST_GLOB := web/tests/**/*.test.js
 
 EIPA_OPERATORS := fixtures/eipa/real-sample/operator.json fixtures/eipa/synthetic/operator.json
 
-.PHONY: test test-python test-js validate-data fixtures fixtures-check perf-fixtures perf import-sample
+# WP5: local site (layout described in web/README.md, built the same way by WP6).
+SITE ?= site
+SITE_FIXTURES ?= fixtures/eipa/synthetic
+PORT ?= 8000
+# Development files in web/ that are not published (D-011, D-035).
+SITE_EXCLUDE := tests package.json README.md
+
+.PHONY: test test-python test-js validate-data fixtures fixtures-check perf-fixtures perf import-sample site site-perf serve
 
 test: test-python test-js validate-data
 	@echo "== make test: OK"
@@ -71,3 +78,25 @@ perf: perf-fixtures
 import-sample:
 	@$(PYTHON) -m importer.main --fixtures fixtures/eipa/real-sample --out /tmp/mapa-ladowarek-real-sample
 	@$(PYTHON) tools/check_schemas.py --site-data /tmp/mapa-ladowarek-real-sample $(if $(filter 1,$(REQUIRE_JSONSCHEMA)),--require)
+
+# WP5: assemble $(SITE)/ = web/ (without dev files) + data/*.json (manual) + importer
+# output for $(SITE_FIXTURES) in $(SITE)/data/. Real data: WP6 runs the importer
+# without --fixtures. Example: make site SITE_FIXTURES=fixtures/eipa/real-sample
+site:
+	@case "$(SITE)" in ''|/|.|..) echo "refusing SITE=$(SITE)" >&2; exit 2;; esac
+	@rm -rf "$(SITE)"
+	@mkdir -p "$(SITE)/data"
+	@cp -R web/. "$(SITE)/"
+	@cd "$(SITE)" && rm -rf $(SITE_EXCLUDE)
+	@cp data/tariffs.json data/networks.json data/adhoc_interpretation.json "$(SITE)/data/"
+	@$(PYTHON) -m importer.main --fixtures "$(SITE_FIXTURES)" --out "$(SITE)/data"
+	@echo "== site: $(SITE)/ (dane: $(SITE_FIXTURES)); podgląd: make serve"
+
+# WP5: site on the large perf dataset (~6 100 locations / ~15 000 points).
+site-perf: perf-fixtures
+	@$(MAKE) --no-print-directory site SITE_FIXTURES=fixtures/eipa/perf/out
+
+# WP5: local preview on http://127.0.0.1:$(PORT)/ (localhost = secure context, geolocation works).
+serve:
+	@test -f "$(SITE)/index.html" || { echo "brak $(SITE)/index.html — najpierw make site" >&2; exit 2; }
+	@$(PYTHON) -m http.server --bind 127.0.0.1 --directory "$(SITE)" $(PORT)

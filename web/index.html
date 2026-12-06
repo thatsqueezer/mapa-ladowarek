@@ -3,16 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- CSP (docs/PLAN.md §6 WP0). img-src: OSM tiles for development only; production tile provider per §9 pt 5. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- CSP: docs/DECISIONS.md D-007 and D-034 (WP5). img-src: OSM tiles (web/config.js) + data: (Leaflet's empty tile image). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- Personal use, no promotion (docs/PLAN.md §9 pt 1). -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Ile zapłacisz na ładowarce EV w Polsce z Twoimi pakietami i abonamentami — ceny orientacyjne.">
   <title>Mapa cen ładowarek EV w Polsce</title>
+  <link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.css">
+  <link rel="stylesheet" href="vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
   <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/leaflet-1.9.4/leaflet.js"></script>
   <script type="module" src="app.js"></script>
+  <!-- Flatten the ES module waterfall (no build step, PLAN §2). -->
+  <link rel="modulepreload" href="config.js">
+  <link rel="modulepreload" href="pricing.js">
+  <link rel="modulepreload" href="ui/dom.js">
+  <link rel="modulepreload" href="ui/format.js">
+  <link rel="modulepreload" href="ui/messages.js">
+  <link rel="modulepreload" href="ui/model.js">
+  <link rel="modulepreload" href="ui/storage.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/index.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/MarkerClusterGroup.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/MarkerCluster.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/MarkerOpacity.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/DistanceGrid.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/MarkerCluster.QuickHull.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/MarkerCluster.Spiderfier.js">
+  <link rel="modulepreload" href="vendor/leaflet.markercluster-1.5.3/src/MarkerClusterGroup.Refresh.js">
 </head>
 <body>
-  <main>
-    <h1>Mapa cen ładowarek EV w Polsce</h1>
-    <p>W budowie.</p>
+  <a class="skip-link" href="#toolbar">Przejdź do menu</a>
+  <header class="topbar">
+    <h1 class="title">Mapa cen ładowarek <abbr title="pojazdy elektryczne">EV</abbr></h1>
+    <nav id="toolbar" class="toolbar" aria-label="Narzędzia" tabindex="-1">
+      <button type="button" class="tool" data-view="nearby" aria-controls="panel" aria-expanded="false">Najtaniej w okolicy</button>
+      <button type="button" class="tool" data-view="packages" aria-controls="panel" aria-expanded="false">Moje pakiety</button>
+      <button type="button" class="tool" data-view="filters" aria-controls="panel" aria-expanded="false">Filtry</button>
+      <button type="button" class="tool" data-view="about" aria-controls="panel" aria-expanded="false">O danych</button>
+    </nav>
+  </header>
+  <div id="banner" class="banner" role="status" hidden></div>
+  <main class="layout">
+    <div id="map" class="map" role="region" aria-label="Mapa ładowarek. Strzałki przesuwają mapę, plus i minus zmieniają przybliżenie, Tab przechodzi po znacznikach."></div>
+    <p id="loading" class="loading" role="status">Wczytywanie danych…</p>
+    <ul class="legend" aria-label="Legenda znaczników">
+      <li><span class="dot dot-free" aria-hidden="true"></span>wolny</li>
+      <li><span class="dot dot-occupied" aria-hidden="true"></span>zajęty</li>
+      <li><span class="dot dot-out_of_service" aria-hidden="true"></span>nieczynny</li>
+      <li><span class="dot dot-unknown" aria-hidden="true"></span>status nieznany</li>
+    </ul>
+    <aside id="panel" class="panel" aria-labelledby="panel-title" hidden>
+      <div class="panel-head">
+        <h2 id="panel-title" class="panel-title" tabindex="-1">Panel</h2>
+        <button type="button" id="panel-close" class="panel-close" aria-label="Zamknij panel (Esc)">×</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
   </main>
+  <footer class="footer">
+    <span id="footer-data">Dane: EIPA (UDT)</span>
+    <span>Mapa: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></span>
+    <span class="footer-disclaimer">Ceny orientacyjne — sprawdź przed ładowaniem.</span>
+    <button type="button" class="linklike" data-view="about" aria-controls="panel">O danych</button>
+  </footer>
 </body>
 </html>
