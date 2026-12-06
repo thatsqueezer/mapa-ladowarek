@@ -1,0 +1,779 @@
+{
+  "notes": "PRZYKŁAD (WP1): taryfy przykładowe do testów kontraktu, oznaczone verified_by = PRZYKŁAD. Prawdziwe wpisy przygotowuje WP8.",
+  "tariffs": [
+    {
+      "id": "powerdot-adhoc-override",
+      "provider": "Power Dot",
+      "name": "Cennik Power Dot bez umowy (zamiast EIPA)",
+      "kind": "adhoc_override",
+      "monthly_fee": 0,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 0,
+      "valid_from": "2026-09-01",
+      "valid_to": null,
+      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+      "source_type": "website",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD: ceny EIPA Power Dot są w dużej części z 2024 r. (docs/research/tariffs-mvp.md). Brak reguły AC = dla AC zostaje cena z EIPA. Opłaty postojowe do ustalenia (WP8).",
+      "rules": [
+        {
+          "id": "dc-ccs",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": [
+              "CCS2"
+            ],
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 3.14
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc-chademo",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": [
+              "CHAdeMO"
+            ],
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 3.01
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "greenway-standard",
+      "provider": "GreenWay",
+      "name": "STANDARD",
+      "kind": "payg",
+      "monthly_fee": 0,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 0,
+      "valid_from": "2026-09-01",
+      "valid_to": null,
+      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+      "source_type": "website",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 1.89
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 600,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "21:00",
+                  "to": "07:00"
+                }
+              ]
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.99
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "greenway-plus",
+      "provider": "GreenWay",
+      "name": "PLUS",
+      "kind": "subscription",
+      "monthly_fee": 4.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 1,
+      "valid_from": "2026-09-01",
+      "valid_to": null,
+      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+      "source_type": "website",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 1.75
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 600,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "21:00",
+                  "to": "07:00"
+                }
+              ]
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.4
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "greenway-max",
+      "provider": "GreenWay",
+      "name": "MAX",
+      "kind": "subscription",
+      "monthly_fee": 39.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 1,
+      "valid_from": "2026-09-01",
+      "valid_to": null,
+      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+      "source_type": "website",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 1.6
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 600,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "21:00",
+                  "to": "07:00"
+                }
+              ]
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.1
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "powerdot-sub-999",
+      "provider": "Power Dot",
+      "name": "Abonament 9,99 zł",
+      "kind": "subscription",
+      "monthly_fee": 9.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 1,
+      "min_commitment_months": 1,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "source_url": "https://superbiz.se.pl/firma/powerdot-tnie-ceny-ladowania-nowy-abonament-juz-w-polsce-aa-YW78-L2Yq-hCtQ.html",
+      "source_type": "press",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (XI 2026). Pierwszy miesiąc gratis.",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.15
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.39
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "powerdot-sub-2499",
+      "provider": "Power Dot",
+      "name": "Abonament 24,99 zł",
+      "kind": "subscription",
+      "monthly_fee": 24.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 1,
+      "min_commitment_months": 1,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "source_url": "https://superbiz.se.pl/firma/powerdot-tnie-ceny-ladowania-nowy-abonament-juz-w-polsce-aa-YW78-L2Yq-hCtQ.html",
+      "source_type": "press",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (XI 2026). Pierwszy miesiąc gratis.",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 1.99
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.19
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "orlen-charge-app",
+      "provider": "Orlen Charge",
+      "name": "Aplikacja Orlen Charge",
+      "kind": "payg",
+      "monthly_fee": 0,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 0,
+      "valid_from": "2026-04-01",
+      "valid_to": null,
+      "source_url": "https://orlencharge.pl/en/pricing/",
+      "source_type": "website",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD: cena jak ad hoc (AC 1,95 / DC 2,69 od 1.04.2026), promocja DC −20% w aplikacji wg recenzji planu; opłaty postojowe z EIPA wg adhoc_interpretation.json.",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "orlen"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "same_as_adhoc"
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "inherit"
+        },
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "orlen"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "percent_of_adhoc",
+            "value": -20
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "inherit"
+        }
+      ]
+    },
+    {
+      "id": "electroverse-payg",
+      "provider": "Octopus Electroverse",
+      "name": "Electroverse bez subskrypcji (Power Dot)",
+      "kind": "payg",
+      "monthly_fee": 0,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 0,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "source_url": "https://lovev.pl/octopus-electroverse-powerdot-ceny/",
+      "source_type": "in_app",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD: typowe ceny AC 2,26 / DC CCS2 2,85 / CHAdeMO 2,74; reguła pool_ids z ceną 3,00 to przykład stacji o innej cenie (pool_id wybrany przykładowo z real-sample). Taryfa aplikacyjna — wymaga porównania na 3–5 stacjach (PLAN §4.6).",
+      "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.26
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc-ccs",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": [
+              "CCS2"
+            ],
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.85
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc-chademo",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": [
+              "CHAdeMO"
+            ],
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.74
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        },
+        {
+          "id": "dc-ccs-pool-300",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": [
+              79964
+            ],
+            "connector_types": [
+              "CCS2"
+            ],
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 3.0
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "electroverse-powerdot-sub",
+      "provider": "Octopus Electroverse",
+      "name": "Subskrypcja Power Dot w Electroverse",
+      "kind": "subscription",
+      "monthly_fee": 9.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 2,
+      "min_commitment_months": 1,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "source_url": "https://electroverse.com/community/electroverse-features/electroverse-subscriptions-what-are-they-and-how-to-sign-up",
+      "source_type": "website",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD: −28% od ceny stacji w Electroverse; 2 miesiące gratis.",
+      "rules": [
+        {
+          "id": "all",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "any",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "percent_of_tariff",
+            "base_tariff": "electroverse-payg",
+            "value": -28
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "elocity-payg",
+      "provider": "Elocity",
+      "name": "Elocity na stacjach Power Dot",
+      "kind": "payg",
+      "monthly_fee": 0,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 0,
+      "valid_from": "2026-11-01",
+      "valid_to": null,
+      "source_url": "https://lovev.pl/octopus-electroverse-powerdot-ceny/",
+      "source_type": "in_app",
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "PRZYKŁAD: hipoteza cena Elocity ≈ Electroverse × 1,09 (obserwacje właściciela 2026-12-06, docs/research/tariffs-mvp.md) — do potwierdzenia na kolejnych stacjach.",
+      "rules": [
+        {
+          "id": "all",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "any",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "percent_of_tariff",
+            "base_tariff": "electroverse-payg",
+            "value": 9
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "notes": "PRZYKŁAD (WP1): dane przykładowe do testów kontraktu. Prawdziwe mapowanie operatorów robi WP3 (właściciel) na podstawie list_operators.py.",
+  "networks": [
+    {
+      "id": "greenway",
+      "name": "GreenWay",
+      "website": "https://greenwaynetwork.com",
+      "eipa_operator_ids": [5, 1834, 1850],
+      "eipa_operator_name_patterns": [{"pattern": "greenway", "flags": "i"}],
+      "own_operator_ids": [5, 1834],
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "W EIPA GreenWay ma trzy identyfikatory: 5 (stary, short_name GWPL), 1834 i 1850. Bazy operatora 1850 mają w nazwie dopisek „(P)” i w operator_name partnera (np. Volvo Euroservice) — przyjęto, że to stacje partnerskie (poza own_operator_ids). Do potwierdzenia w WP3."
+    },
+    {
+      "id": "powerdot",
+      "name": "Power Dot",
+      "website": "https://powerdot.pl",
+      "eipa_operator_ids": [233],
+      "eipa_operator_name_patterns": [{"pattern": "power ?dot", "flags": "i"}],
+      "own_operator_ids": [233],
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "Operator EIPA: Power Dot Poland Sp. z o.o. (id 233)."
+    },
+    {
+      "id": "orlen",
+      "name": "Orlen Charge",
+      "website": "https://orlencharge.pl",
+      "eipa_operator_ids": [44],
+      "eipa_operator_name_patterns": [{"pattern": "^ORLEN S\\.A\\.$", "flags": ""}],
+      "own_operator_ids": [44],
+      "verified_at": "2026-12-06",
+      "verified_by": "PRZYKŁAD",
+      "notes": "Operator EIPA: ORLEN S.A. (id 44). Wzorzec celowo nie obejmuje „myORLEN sp. z o.o.” (id 12, m.in. stacje CNG) — czy jego punkty ładowania należą do Orlen Charge, ustali WP3."
+    }
+  ]
+}
