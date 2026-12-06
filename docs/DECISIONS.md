@@ -83,3 +83,26 @@ Uwagi dla późniejszych WP:
 **Decyzja (do potwierdzenia):** `web/` zawiera też `package.json` i `tests/`. Budując `site/` (WP6), warto je pominąć, żeby nie publikować plików deweloperskich.
 
 **Powód:** PLAN §3 umieszcza testy i `package.json` w `web/`, a PLAN §6 WP6 buduje `site/` z `web/`.
+
+## D-012 · 2026-12-06 · WP1 · Kontrakt §4.5 w wersji 2 (zmiana kontraktu)
+
+**Decyzja:** `data/adhoc_interpretation.json` dostaje `version: 2` i cztery sekcje: `current_price` (wybór ceny bieżącej z historii, z wyjątkami per sieć/operator), `literal_rules` (dopasowanie `literal` wyrażeniem regularnym z osobnym polem `flags`, wynik zapisywany w `dynamic.json` jako `lit_rule` + `params`), `rules` (dotychczasowa interpretacja opłat minutowych, teraz z `id` i opcjonalnym `operator_ids`) oraz `kwh_variants` (strategia dla kilku cen kWh; domyślnie zakres, `lower_ac_higher_dc` tylko jako jawna opcja z ostrzeżeniem). Każda reguła ma zakres `network_id` (`"*"` = każda sieć, także brak sieci) + `operator_ids`. Każda reguła `literal_rules` musi mieć przykłady, które walidator sprawdza. Opis w PLAN §4.5.
+
+**Powód:** prawdziwe dane (docs/EIPA_ACCESS.md, `report.json`) pokazały, że wersja 1 nie wystarcza:
+- historia w `prices[]` (do 7657 wpisów, Tesla wiele identycznych wpisów na jeden `ts`) — trzeba ją usunąć w importerze, inaczej `dynamic.json` jest ogromny, a silnik nie wie, która cena obowiązuje;
+- Qwello: cena kWh z 2026 r., opłaty minutowe z 2024 r. — wybór najnowszej grupy dla całego punktu zgubiłby opłaty, stąd tryb `latest_group_per_unit` per operator;
+- warunki zapisane w `literal` ceny kWh (Power Dot „0.50 zł/min (naliczany po 75 min)”, EKOEN „60.00 zł/h parkowania (naliczane od 15 min po zakończenia sesji)”, „Energia 2,00 zł/kWh + Czas 0,08 zł/min”), okna z limitem („20:00-8:00 max. 16.20 zł”), opłata startowa, minimalna kwota sesji, dzień/noc, „AC”/„DC”, „CHEAP/FAST mode”;
+- dwie ceny kWh bez opisu (Power Dot 2.15 / 2.72) — zgadywanie AC/DC tylko jako jawna, oznaczona opcja.
+
+Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce nazw operatorów): składnia `re` i JS różni się, a przeglądarka nie powinna wykonywać wzorców z plików ręcznych. Silnik dostaje gotowe `lit_rule`/`params` i stosuje `effect` deklaratywnie. Konsekwencja: zmiana `literal_rules` zaczyna działać po kolejnym imporcie (raz na dobę), a importer musi czytać `data/adhoc_interpretation.json`.
+
+**Do potwierdzenia (WP2, WP4, WP8):** jednostka wpisów „Opłata startowa” i „Minimalna kwota sesji” w pełnych danych (reguły przyjmują `kWh`, `min` i `null`); literał EKOEN z dwiema opłatami w jednym tekście celowo zostaje nieinterpretowany (jedna reguła = jeden efekt).
+
+## D-013 · 2026-12-06 · WP1 · Uzupełnienia §4.2, §4.3 i §5 (zmiana kontraktu)
+
+**Decyzja:**
+- §4.2: Feature dostaje `pool_id` (dla `kind: "station"` inaczej nie da się dopasować `match.pool_ids`) i `suspect` (flaga współrzędnych z kontroli WP2 — wcześniej nie było gdzie jej zapisać); `connectors[].type` ze stałego słownika (D-016).
+- §4.3: `price` liczbą, `unit` może być `null`, pusty `literal` ⇒ `null`, opcjonalne `lit_rule`/`params` (D-012); `adhoc` bez historii.
+- §5: `priceForPoint` dostaje złącze w opcji `connector` (reguły §4.6 wybierane są dla trójki punkt–prąd–złącze, a sygnatura z v0.3 go nie miała) i zwraca `min_session_cost` (minimalna kwota sesji z EIPA). Kody `reason`/`warnings`, kolejność opłat, model sesji i wzory break-even są zapisane w `fixtures/pricing-cases.json` → `conventions`.
+
+**Powód:** bez tych pól kontrakty §4.6 i §5 były niewykonalne albo niejednoznaczne na prawdziwych danych. Zmiany są addytywne (nowe pola i opcje), nic nie zostało usunięte.
