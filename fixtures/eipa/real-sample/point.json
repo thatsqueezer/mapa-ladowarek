@@ -1,0 +1,4143 @@
+{
+ "data": [
+  {
+   "gas_connector_interfaces": [
+    1
+   ],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 38,
+   "max_output_unit": "Nm3/h",
+   "code": "PL-79P-E00000001",
+   "id": 81,
+   "charging_solutions": [],
+   "gas_type": "CNG",
+   "max_output": 600,
+   "ts": "2019-01-11T13:17:09+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [
+    2
+   ],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 38,
+   "max_output_unit": "Nm3/h",
+   "code": "PL-79P-E00000002",
+   "id": 383,
+   "charging_solutions": [],
+   "gas_type": "CNG",
+   "max_output": 600,
+   "ts": "2019-01-21T09:52:47+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [
+    1
+   ],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 39,
+   "max_output_unit": "Nm3/h",
+   "code": "PL-79P-E00000003",
+   "id": 384,
+   "charging_solutions": [],
+   "gas_type": "CNG",
+   "max_output": 1200,
+   "ts": "2019-01-21T10:05:41+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [
+    1
+   ],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 39,
+   "max_output_unit": "Nm3/h",
+   "code": "PL-79P-E00000004",
+   "id": 385,
+   "charging_solutions": [],
+   "gas_type": "CNG",
+   "max_output": 1200,
+   "ts": "2019-01-21T10:05:57+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [
+    2
+   ],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 39,
+   "max_output_unit": "Nm3/h",
+   "code": "PL-79P-E00000005",
+   "id": 386,
+   "charging_solutions": [],
+   "gas_type": "CNG",
+   "max_output": 1200,
+   "ts": "2019-01-21T10:06:44+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 37789,
+   "code": "PL-JMG-E6A0BBC89",
+   "id": 118747,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T10:55:00+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2023-11-07T10:55:01+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 37790,
+   "code": "PL-JMG-E90880298",
+   "id": 118748,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T10:55:05+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2023-11-07T10:55:05+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 113315,
+   "code": "PL-JMG-E80B944A9",
+   "id": 303046,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2024-06-14T09:22:14+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2024-06-14T09:22:15+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 113317,
+   "code": "PL-JMG-EF843F181",
+   "id": 303049,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2024-06-14T09:29:51+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2024-06-14T09:29:51+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 104172,
+   "code": "PL-JMG-E608FD0A2",
+   "id": 285699,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T10:54:54+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 5,
+     "cable_attached": false,
+     "ts": "2023-11-07T10:54:54+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 104172,
+   "code": "PL-JMG-EEF218230",
+   "id": 285700,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T10:54:55+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 5,
+     "cable_attached": false,
+     "ts": "2023-11-07T10:54:55+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 108599,
+   "code": "PL-JMG-E6E14EAFD",
+   "id": 294478,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T10:56:03+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2023-11-07T10:56:04+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 108599,
+   "code": "PL-JMG-E0EFEDE09",
+   "id": 294479,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T10:56:05+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2023-11-07T10:56:05+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 118204,
+   "code": "PL-JMG-E00000128",
+   "id": 312465,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2024-10-17T14:03:01+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 22,
+     "cable_attached": true,
+     "ts": "2024-10-17T14:03:23+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 118243,
+   "code": "PL-JMG-E00000129",
+   "id": 312545,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2024-10-18T13:47:17+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 22,
+     "cable_attached": true,
+     "ts": "2024-10-18T13:47:37+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 118243,
+   "code": "PL-JMG-E00000130",
+   "id": 312546,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 60
+    }
+   ],
+   "ts": "2024-10-18T13:47:17+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 60,
+     "cable_attached": true,
+     "ts": "2024-10-18T13:48:14+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 118243,
+   "code": "PL-JMG-E00000131",
+   "id": 312547,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 60
+    }
+   ],
+   "ts": "2024-10-18T13:47:17+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 60,
+     "cable_attached": true,
+     "ts": "2024-10-18T13:48:41+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 122946,
+   "code": "PL-JMG-E3579C00E",
+   "id": 320444,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2025-06-09T12:42:17+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 22,
+     "cable_attached": true,
+     "ts": "2025-06-09T12:42:17+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 122946,
+   "code": "PL-JMG-E3A3345AB",
+   "id": 320445,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2025-06-09T12:42:17+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 22,
+     "cable_attached": true,
+     "ts": "2025-06-09T12:42:17+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 134154,
+   "code": "PL-JMG-EC616EFAD",
+   "id": 334006,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2026-03-09T10:33:35+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 11,
+     "cable_attached": true,
+     "ts": "2026-03-09T10:33:35+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 134155,
+   "code": "PL-JMG-E82BD0373",
+   "id": 334007,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2026-03-09T10:33:38+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 11,
+     "cable_attached": true,
+     "ts": "2026-03-09T10:33:38+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 134156,
+   "code": "PL-JMG-EE6C61213",
+   "id": 334008,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2026-03-09T10:33:40+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 11,
+     "cable_attached": true,
+     "ts": "2026-03-09T10:33:40+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 134157,
+   "code": "PL-JMG-E8F9BEACC",
+   "id": 334009,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2026-03-09T10:33:43+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 11,
+     "cable_attached": true,
+     "ts": "2026-03-09T10:33:43+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 98418,
+   "code": "PL-KM8-E87370101",
+   "id": 262309,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2021-10-01T08:53:58+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2021-10-01T08:53:58+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 98418,
+   "code": "PL-KM8-E87370102",
+   "id": 262310,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2021-10-01T08:53:58+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2021-10-01T08:53:58+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 34546,
+   "code": "PL-PKN-E81240101",
+   "id": 96848,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 100
+    }
+   ],
+   "ts": "2025-06-13T06:31:21+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 100,
+     "cable_attached": true,
+     "ts": "2025-06-13T06:31:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 34546,
+   "code": "PL-PKN-E81240103",
+   "id": 96850,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 44
+    }
+   ],
+   "ts": "2025-06-13T06:31:21+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 44,
+     "cable_attached": true,
+     "ts": "2025-06-13T06:31:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 34546,
+   "code": "PL-PKN-E81240102",
+   "id": 293465,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2025-06-13T06:31:21+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      11
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2025-06-13T06:31:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 36901,
+   "code": "PL-PKN-E81580101",
+   "id": 114238,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 100
+    }
+   ],
+   "ts": "2024-10-23T12:21:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 100,
+     "cable_attached": true,
+     "ts": "2024-10-23T12:21:28+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 36901,
+   "code": "PL-PKN-E81580102",
+   "id": 114239,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2024-10-23T12:21:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      11
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2024-10-23T12:21:28+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 36901,
+   "code": "PL-PKN-E81580103",
+   "id": 114240,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 44
+    }
+   ],
+   "ts": "2024-10-23T12:21:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 44,
+     "cable_attached": true,
+     "ts": "2024-10-23T12:21:28+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126604,
+   "code": "PL-PKN-E81580201",
+   "id": 322781,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:55:35+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:55:35+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126604,
+   "code": "PL-PKN-E81580202",
+   "id": 322782,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:55:35+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:55:35+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126605,
+   "code": "PL-PKN-E81580301",
+   "id": 322783,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:56:04+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:56:04+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126605,
+   "code": "PL-PKN-E81580302",
+   "id": 322784,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:56:04+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:56:04+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126606,
+   "code": "PL-PKN-E81580401",
+   "id": 322785,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:57:01+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:57:01+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126606,
+   "code": "PL-PKN-E81580402",
+   "id": 322786,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:57:01+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:57:01+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126607,
+   "code": "PL-PKN-E81580501",
+   "id": 322787,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:57:28+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:57:28+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126607,
+   "code": "PL-PKN-E81580502",
+   "id": 322788,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-04T08:57:28+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-04T08:57:28+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78821,
+   "code": "PL-PKN-E82270101",
+   "id": 231695,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 100
+    }
+   ],
+   "ts": "2025-08-27T08:34:55+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 100,
+     "cable_attached": true,
+     "ts": "2025-08-27T08:34:55+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78821,
+   "code": "PL-PKN-E82270102",
+   "id": 231696,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2025-08-27T08:34:55+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      11
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2025-08-27T08:34:55+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78821,
+   "code": "PL-PKN-E82270103",
+   "id": 231697,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 44
+    }
+   ],
+   "ts": "2025-08-27T08:34:55+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 44,
+     "cable_attached": true,
+     "ts": "2025-08-27T08:34:55+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 119977,
+   "code": "PL-PKN-E82700101",
+   "id": 315772,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 180
+    }
+   ],
+   "ts": "2026-11-18T14:05:59+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 180,
+     "cable_attached": true,
+     "ts": "2026-11-18T14:05:59+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 119977,
+   "code": "PL-PKN-E82700102",
+   "id": 315773,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 180
+    }
+   ],
+   "ts": "2026-11-18T14:05:59+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 180,
+     "cable_attached": true,
+     "ts": "2026-11-18T14:05:59+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 119977,
+   "code": "PL-PKN-E82700103",
+   "id": 315774,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2026-11-18T14:05:59+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2026-11-18T14:05:59+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 184012,
+   "code": "PL-PKN-E82380101",
+   "id": 463068,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 100
+    }
+   ],
+   "ts": "2025-10-14T07:21:21+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 100,
+     "cable_attached": true,
+     "ts": "2025-10-14T07:21:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 184012,
+   "code": "PL-PKN-E82380102",
+   "id": 463069,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2025-10-14T07:21:21+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      11
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2025-10-14T07:21:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 184012,
+   "code": "PL-PKN-E82380103",
+   "id": 463070,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 44
+    }
+   ],
+   "ts": "2025-10-14T07:21:21+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 44,
+     "cable_attached": true,
+     "ts": "2025-10-14T07:21:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 224764,
+   "code": "PL-PKN-E83640101",
+   "id": 575784,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 200
+    }
+   ],
+   "ts": "2026-08-07T08:27:38+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 200,
+     "cable_attached": true,
+     "ts": "2026-08-07T08:27:38+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 224764,
+   "code": "PL-PKN-E83640102",
+   "id": 575785,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 200
+    }
+   ],
+   "ts": "2026-08-07T08:27:38+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 200,
+     "cable_attached": true,
+     "ts": "2026-08-07T08:27:38+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 236178,
+   "code": "PL-Q55-E01206301",
+   "id": 603087,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2026-12-05T20:07:48+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2026-12-01T17:37:20+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 236178,
+   "code": "PL-Q55-E01206303",
+   "id": 603088,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 60
+    }
+   ],
+   "ts": "2026-12-05T20:07:48+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 60,
+     "cable_attached": true,
+     "ts": "2026-12-01T17:37:21+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 236178,
+   "code": "PL-Q55-E01206302",
+   "id": 603089,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 60
+    }
+   ],
+   "ts": "2026-12-05T20:07:48+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 60,
+     "cable_attached": true,
+     "ts": "2026-12-01T17:37:21+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 112870,
+   "code": "PL-WUA-EPDOT0559",
+   "id": 302314,
+   "charging_solutions": [
+    {
+     "mode": 4,
+     "power": 22
+    },
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2024-05-27T13:40:53+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2024-05-27T13:41:42+02:00"
+    },
+    {
+     "interfaces": [
+      11
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2024-05-27T13:41:42+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 112870,
+   "code": "PL-WUA-EPDOT0560",
+   "id": 302315,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2024-05-27T13:40:53+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 100,
+     "cable_attached": true,
+     "ts": "2024-05-27T13:41:25+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78848,
+   "code": "PL-P2W-E12605001",
+   "id": 231728,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 150
+    }
+   ],
+   "ts": "2024-06-01T11:33:24+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": true,
+     "ts": "2021-12-23T12:16:58+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78848,
+   "code": "PL-P2W-E12605002",
+   "id": 231729,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 100
+    }
+   ],
+   "ts": "2024-07-17T10:36:10+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 100,
+     "cable_attached": true,
+     "ts": "2021-12-23T12:18:22+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78848,
+   "code": "PL-P2W-E12605003",
+   "id": 231731,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2024-08-29T10:56:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2021-12-23T12:18:35+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78848,
+   "code": "PL-P2W-E12605004",
+   "id": 231732,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2024-08-30T06:09:26+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2021-12-23T12:18:42+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 78848,
+   "code": "PL-P2W-E12605005",
+   "id": 231733,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2025-03-05T10:33:36+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2021-12-23T12:18:48+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 108411,
+   "code": "PL-P2W-E19825001",
+   "id": 322706,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2025-10-01T16:34:12+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 120,
+     "cable_attached": true,
+     "ts": "2025-10-01T16:35:09+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 108411,
+   "code": "PL-P2W-E19825002",
+   "id": 322707,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2025-10-01T16:34:29+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 120,
+     "cable_attached": true,
+     "ts": "2025-10-01T16:35:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 110964,
+   "code": "PL-P2W-E19827001",
+   "id": 298991,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 150
+    }
+   ],
+   "ts": "2025-09-29T15:19:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": true,
+     "ts": "2024-02-15T16:49:53+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 110964,
+   "code": "PL-P2W-E19827002",
+   "id": 305813,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 150
+    }
+   ],
+   "ts": "2025-09-29T15:19:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": true,
+     "ts": "2024-08-21T16:14:01+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 111818,
+   "code": "PL-P2W-E83220001",
+   "id": 300505,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 180
+    }
+   ],
+   "ts": "2024-04-03T11:43:07+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 180,
+     "cable_attached": true,
+     "ts": "2025-08-13T11:39:25+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 111818,
+   "code": "PL-P2W-E83220002",
+   "id": 300506,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 180
+    }
+   ],
+   "ts": "2024-04-03T11:43:07+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 180,
+     "cable_attached": true,
+     "ts": "2025-08-13T11:39:32+02:00"
+    },
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2024-04-08T16:35:12+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120277,
+   "code": "PL-P2W-E15968001",
+   "id": 316341,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    },
+    {
+     "mode": 7,
+     "power": 130
+    }
+   ],
+   "ts": "2025-05-08T15:09:27+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 130,
+     "cable_attached": true,
+     "ts": "2025-08-05T10:59:30+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120277,
+   "code": "PL-P2W-E15968002",
+   "id": 316342,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    },
+    {
+     "mode": 7,
+     "power": 130
+    }
+   ],
+   "ts": "2025-05-08T15:09:27+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 130,
+     "cable_attached": true,
+     "ts": "2025-08-05T10:59:50+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120277,
+   "code": "PL-P2W-E15968003",
+   "id": 316343,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2025-05-08T15:09:27+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 22,
+     "cable_attached": false,
+     "ts": "2025-02-03T22:05:24+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126748,
+   "code": "PL-P2W-E19826001",
+   "id": 322855,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2025-10-08T14:18:24+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2026-07-21T12:51:19+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126748,
+   "code": "PL-P2W-E19826002",
+   "id": 322856,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2025-10-08T14:18:24+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2026-07-21T12:51:33+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 106117,
+   "code": "PL-SSS-EF01DA9B3",
+   "id": 290245,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T11:13:41+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2023-11-07T11:13:41+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 106117,
+   "code": "PL-SSS-E1786BE75",
+   "id": 290246,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-07T11:13:42+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2023-11-07T11:13:42+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107709,
+   "code": "PL-IOY-E2038XX01",
+   "id": 292817,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2023-08-14T18:10:43+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2023-08-14T18:18:05+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107709,
+   "code": "PL-IOY-E2038XX02",
+   "id": 322015,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T11:58:32+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T11:59:36+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107709,
+   "code": "PL-IOY-E2038XX03",
+   "id": 322016,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T11:58:32+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:00:31+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107709,
+   "code": "PL-IOY-E2038XX04",
+   "id": 322017,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T11:58:32+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:00:42+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107715,
+   "code": "PL-IOY-E2035XX01",
+   "id": 292836,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2023-08-14T18:40:58+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2023-08-14T18:46:35+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107715,
+   "code": "PL-IOY-E2035XX02",
+   "id": 322022,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:11:35+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:12:18+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107715,
+   "code": "PL-IOY-E2035XX03",
+   "id": 322023,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:11:35+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:12:30+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107715,
+   "code": "PL-IOY-E2035XX04",
+   "id": 322024,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:11:35+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:12:42+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109098,
+   "code": "PL-IOY-E2032XX01",
+   "id": 295439,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2023-11-27T15:42:27+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2023-11-27T15:43:22+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109098,
+   "code": "PL-IOY-E2032XX02",
+   "id": 322031,
+   "charging_solutions": [],
+   "ts": "2025-08-28T12:22:00+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:22:38+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109098,
+   "code": "PL-IOY-E2032XX03",
+   "id": 322032,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:22:00+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:22:48+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109098,
+   "code": "PL-IOY-E2032XX04",
+   "id": 322033,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:22:00+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:22:59+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109100,
+   "code": "PL-IOY-E2169XX01",
+   "id": 295441,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2023-11-27T15:45:09+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2023-11-27T15:45:30+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109100,
+   "code": "PL-IOY-E2169XX02",
+   "id": 322034,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:24:50+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:25:32+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109100,
+   "code": "PL-IOY-E2169XX03",
+   "id": 322035,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:24:50+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:25:41+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109100,
+   "code": "PL-IOY-E2169XX04",
+   "id": 322036,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:24:50+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:25:51+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107729,
+   "code": "PL-IOY-E2030XX01",
+   "id": 292827,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2023-08-14T18:29:51+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2023-08-14T18:33:51+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107729,
+   "code": "PL-IOY-E2030XX02",
+   "id": 322040,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:30:09+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:45:23+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107729,
+   "code": "PL-IOY-E2030XX03",
+   "id": 322041,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:30:09+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:45:33+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 107729,
+   "code": "PL-IOY-E2030XX04",
+   "id": 322042,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T12:30:09+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T12:45:42+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109103,
+   "code": "PL-IOY-E2263XX01",
+   "id": 295445,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2023-11-27T16:57:19+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2023-11-27T17:03:16+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109103,
+   "code": "PL-IOY-E2263XX02",
+   "id": 322046,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T13:08:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T13:09:43+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109103,
+   "code": "PL-IOY-E2263XX03",
+   "id": 322047,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T13:08:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T13:09:55+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109103,
+   "code": "PL-IOY-E2263XX04",
+   "id": 322048,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T13:08:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T13:10:05+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109103,
+   "code": "PL-IOY-E2263XX05",
+   "id": 322049,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T13:08:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T13:10:14+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109103,
+   "code": "PL-IOY-E2263XX06",
+   "id": 322050,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 350
+    }
+   ],
+   "ts": "2025-08-28T13:08:28+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 350,
+     "cable_attached": true,
+     "ts": "2025-08-28T13:10:27+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 233832,
+   "code": "NL*TNM-E14003011",
+   "id": 596363,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-05T20:00:53+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-29T20:00:57+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 233832,
+   "code": "NL*TNM-E14003012",
+   "id": 596365,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-12-05T20:00:53+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-29T20:00:57+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 126514,
+   "code": "PL-8BA-E5A334F97",
+   "id": 322678,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 30
+    }
+   ],
+   "ts": "2025-10-01T09:44:15+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 30,
+     "cable_attached": true,
+     "ts": "2025-10-01T09:44:15+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120773,
+   "code": "PL-TSL-E00000FP0",
+   "id": 317312,
+   "charging_solutions": [],
+   "ts": "2025-03-21T01:42:13+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 250,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 150,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    },
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 250,
+     "cable_attached": false,
+     "ts": "2025-03-20T20:18:20+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120773,
+   "code": "PL-TSL-E00000FP2",
+   "id": 318217,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:55:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120773,
+   "code": "PL-TSL-E00000FP4",
+   "id": 318218,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:55:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120773,
+   "code": "PL-TSL-E00000FP6",
+   "id": 318219,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:55:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120879,
+   "code": "PL-TSL-E00000FOY",
+   "id": 318220,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:56:08+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120879,
+   "code": "PL-TSL-E00000FOW",
+   "id": 318221,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:56:08+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121271,
+   "code": "PL-TSL-E00000FOU",
+   "id": 318222,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:56:49+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121271,
+   "code": "PL-TSL-E00000FOS",
+   "id": 318223,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:56:49+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120782,
+   "code": "PL-TSL-E000CXCDR",
+   "id": 317321,
+   "charging_solutions": [],
+   "ts": "2025-03-21T01:42:37+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 250,
+     "cable_attached": false,
+     "ts": "2025-03-14T13:46:35+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120782,
+   "code": "PL-TSL-E000CXCDP",
+   "id": 318204,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:13:16+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120782,
+   "code": "PL-TSL-E000CXCDN",
+   "id": 318205,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:21:16+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120782,
+   "code": "PL-TSL-E000CXCDL",
+   "id": 318206,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:21:16+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121268,
+   "code": "PL-TSL-E000CXCDD",
+   "id": 318207,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:22:13+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121268,
+   "code": "PL-TSL-E000CXCDB",
+   "id": 318208,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:22:13+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121268,
+   "code": "PL-TSL-E000CXCD9",
+   "id": 318209,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:22:13+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121268,
+   "code": "PL-TSL-E000CXCD7",
+   "id": 318210,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:22:13+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121269,
+   "code": "PL-TSL-E000CXCD3",
+   "id": 318211,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:23:39+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121269,
+   "code": "PL-TSL-E000CXCD1",
+   "id": 318212,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:23:39+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121269,
+   "code": "PL-TSL-E000CXCCZ",
+   "id": 318213,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:23:39+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121269,
+   "code": "PL-TSL-E000CXCCX",
+   "id": 318214,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:23:39+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121270,
+   "code": "PL-TSL-E000CXCCV",
+   "id": 318215,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:24:16+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121270,
+   "code": "PL-TSL-E000CXCCT",
+   "id": 318216,
+   "charging_solutions": [],
+   "ts": "2025-04-16T21:24:16+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120785,
+   "code": "PL-TSL-E000JRA6R",
+   "id": 317324,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 250
+    }
+   ],
+   "ts": "2025-03-21T01:42:48+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 250,
+     "cable_attached": false,
+     "ts": "2025-03-20T07:31:32+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120785,
+   "code": "PL-TSL-E000JRACL",
+   "id": 318178,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:10:07+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120785,
+   "code": "PL-TSL-E000JRAM8",
+   "id": 318179,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:10:07+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 120785,
+   "code": "PL-TSL-E000JRAP8",
+   "id": 318180,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:10:07+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 250,
+     "cable_attached": true,
+     "ts": "2025-07-18T17:15:11+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121263,
+   "code": "PL-TSL-E000JRAYC",
+   "id": 318181,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:11:41+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121263,
+   "code": "PL-TSL-E000JRB08",
+   "id": 318182,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:11:41+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121263,
+   "code": "PL-TSL-E000JRBDC",
+   "id": 318183,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:11:41+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121263,
+   "code": "PL-TSL-E000JRBH0",
+   "id": 318184,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:11:41+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121264,
+   "code": "PL-TSL-E000KA47U",
+   "id": 318185,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:14:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121264,
+   "code": "PL-TSL-E000KA47V",
+   "id": 318186,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:14:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121264,
+   "code": "PL-TSL-E000KA47W",
+   "id": 318187,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:14:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 121264,
+   "code": "PL-TSL-E000KA47X",
+   "id": 318188,
+   "charging_solutions": [],
+   "ts": "2025-04-16T20:14:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206852,
+   "code": "PL-TSL-E00MUOQB1",
+   "id": 526342,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:12:23+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206852,
+   "code": "PL-TSL-E00MUORA3",
+   "id": 526343,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:12:23+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206852,
+   "code": "PL-TSL-E00MUOSAH",
+   "id": 526344,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:12:23+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206852,
+   "code": "PL-TSL-E00MUOTE2",
+   "id": 526345,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:12:23+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124658,
+   "code": "PL-TSL-E001SSIOA",
+   "id": 321612,
+   "charging_solutions": [],
+   "ts": "2025-07-30T21:07:31+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124658,
+   "code": "PL-TSL-E001SSLMU",
+   "id": 321689,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:29:11+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124658,
+   "code": "PL-TSL-E001SSMP7",
+   "id": 321690,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:29:11+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124867,
+   "code": "PL-TSL-E001SSPI3",
+   "id": 321691,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:30:31+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124867,
+   "code": "PL-TSL-E001SSQCI",
+   "id": 321692,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:30:31+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124867,
+   "code": "PL-TSL-E001SSQQE",
+   "id": 321693,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:30:31+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124867,
+   "code": "PL-TSL-E001SSRCO",
+   "id": 321694,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:30:31+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124868,
+   "code": "PL-TSL-E001SSSIK",
+   "id": 321695,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:31:14+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124868,
+   "code": "PL-TSL-E001SSTJL",
+   "id": 321696,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:31:14+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124868,
+   "code": "PL-TSL-E001SSV1F",
+   "id": 321697,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:31:14+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 124868,
+   "code": "PL-TSL-E001SSVP1",
+   "id": 321698,
+   "charging_solutions": [],
+   "ts": "2025-08-07T14:31:14+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 127482,
+   "code": "PL-TSL-E002OG7SX",
+   "id": 526350,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:23:25+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 127482,
+   "code": "PL-TSL-E002OG95W",
+   "id": 526351,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:23:25+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 127482,
+   "code": "PL-TSL-E002OGASY",
+   "id": 526352,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:23:25+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 127482,
+   "code": "PL-TSL-E002OGDRH",
+   "id": 526353,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:23:25+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206854,
+   "code": "PL-TSL-E002OGJYN",
+   "id": 526354,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206854,
+   "code": "PL-TSL-E002OGMYT",
+   "id": 526355,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206854,
+   "code": "PL-TSL-E002OGPGR",
+   "id": 526356,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206854,
+   "code": "PL-TSL-E002OGSC2",
+   "id": 526357,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:19+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206855,
+   "code": "PL-TSL-E002OFYQY",
+   "id": 526358,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:47+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206855,
+   "code": "PL-TSL-E002OFWYJ",
+   "id": 526359,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:47+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206855,
+   "code": "PL-TSL-E002OG0GO",
+   "id": 526360,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:47+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206855,
+   "code": "PL-TSL-E002OG4E2",
+   "id": 526361,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:24:47+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206856,
+   "code": "PL-TSL-E00MPHN6R",
+   "id": 526362,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:25:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206856,
+   "code": "PL-TSL-E00MPHWCY",
+   "id": 526363,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:25:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206856,
+   "code": "PL-TSL-E00MPLDTI",
+   "id": 526364,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:25:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 206856,
+   "code": "PL-TSL-E00MPLI25",
+   "id": 526365,
+   "charging_solutions": [],
+   "ts": "2026-08-09T20:25:18+02:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132121,
+   "code": "PL-TSL-E007YROJW",
+   "id": 331395,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:05:58+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132121,
+   "code": "PL-TSL-E007YROJU",
+   "id": 331396,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:05:58+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132121,
+   "code": "PL-TSL-E007YROR3",
+   "id": 331397,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:05:58+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132121,
+   "code": "PL-TSL-E007YROJS",
+   "id": 331398,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:05:58+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132122,
+   "code": "PL-TSL-E007YROK2",
+   "id": 331399,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:06:34+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132122,
+   "code": "PL-TSL-E007YRORC",
+   "id": 331400,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:06:34+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132122,
+   "code": "PL-TSL-E00814H95",
+   "id": 331401,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:06:34+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132122,
+   "code": "PL-TSL-E007YROKT",
+   "id": 331402,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:06:34+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132123,
+   "code": "PL-TSL-E007YROJQ",
+   "id": 331403,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:07:03+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132123,
+   "code": "PL-TSL-E007YROQW",
+   "id": 331404,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:07:03+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132123,
+   "code": "PL-TSL-E007YRND1",
+   "id": 331405,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:07:03+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 132123,
+   "code": "PL-TSL-E007YRND2",
+   "id": 331406,
+   "charging_solutions": [],
+   "ts": "2026-02-05T18:07:03+01:00",
+   "connectors": []
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109122,
+   "code": "PL-JMH-E99223345",
+   "id": 295467,
+   "charging_solutions": [
+    {
+     "mode": 1,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-28T10:43:36+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 22,
+     "cable_attached": true,
+     "ts": "2023-11-28T11:04:46+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 109122,
+   "code": "PL-JMH-E99223346",
+   "id": 295470,
+   "charging_solutions": [
+    {
+     "mode": 1,
+     "power": 22
+    }
+   ],
+   "ts": "2023-11-28T11:05:43+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 22,
+     "cable_attached": true,
+     "ts": "2023-11-28T11:06:09+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 122164,
+   "code": "PL-FEH-EIM000014",
+   "id": 319216,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2025-05-21T08:36:55+02:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 11,
+     "cable_attached": true,
+     "ts": "2025-05-21T08:41:11+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 118837,
+   "code": "PL-UAC-ED2EC3F71",
+   "id": 313513,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2024-11-15T11:26:15+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      17
+     ],
+     "power": 11,
+     "cable_attached": true,
+     "ts": "2024-11-15T11:26:15+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129055,
+   "code": "PL-GWN-E42099601",
+   "id": 326075,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2025-11-14T05:35:14+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2026-10-09T13:43:20+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129244,
+   "code": "PL-GWN-E50854801",
+   "id": 326381,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 150
+    }
+   ],
+   "ts": "2025-11-13T13:00:20+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": true,
+     "ts": "2026-10-11T20:36:05+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129244,
+   "code": "PL-GWN-E50854803",
+   "id": 326382,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 150
+    }
+   ],
+   "ts": "2025-11-13T12:57:34+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 150,
+     "cable_attached": true,
+     "ts": "2026-10-11T20:36:01+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129245,
+   "code": "PL-GWN-E52465103",
+   "id": 326383,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 200
+    }
+   ],
+   "ts": "2025-11-13T11:03:02+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 200,
+     "cable_attached": true,
+     "ts": "2026-10-12T15:35:00+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129245,
+   "code": "PL-GWN-E52465101",
+   "id": 326384,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 200
+    }
+   ],
+   "ts": "2025-11-13T11:37:31+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 200,
+     "cable_attached": true,
+     "ts": "2026-10-12T15:35:00+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129246,
+   "code": "PL-GWN-E82458602",
+   "id": 326385,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2025-11-13T08:01:30+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2026-10-11T15:38:04+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129246,
+   "code": "PL-GWN-E82458601",
+   "id": 326386,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 50
+    }
+   ],
+   "ts": "2025-11-13T08:01:30+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      11
+     ],
+     "power": 50,
+     "cable_attached": true,
+     "ts": "2026-10-11T15:38:03+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129310,
+   "code": "PL-GWN-E43758601",
+   "id": 326482,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2025-11-14T04:51:18+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2026-10-22T07:33:07+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129424,
+   "code": "PL-GWN-E80869901",
+   "id": 326651,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2025-11-13T05:43:01+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2026-10-11T16:21:49+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131547,
+   "code": "PL-GWN-E51439301",
+   "id": 330448,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2026-01-19T15:10:57+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2026-11-28T16:28:39+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131548,
+   "code": "PL-GWN-E12653302",
+   "id": 330449,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:36+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-30T13:15:44+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131548,
+   "code": "PL-GWN-E12653301",
+   "id": 330450,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:36+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-27T16:30:47+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131549,
+   "code": "PL-GWN-E59206801",
+   "id": 330451,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:54+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-30T13:25:57+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131549,
+   "code": "PL-GWN-E59206802",
+   "id": 330452,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:54+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-30T13:25:57+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131550,
+   "code": "PL-GWN-E66702302",
+   "id": 330453,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:24+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-27T04:22:29+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131550,
+   "code": "PL-GWN-E66702301",
+   "id": 330454,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:24+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-27T04:23:21+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131551,
+   "code": "PL-GWN-E17694001",
+   "id": 330455,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:38+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-11-27T10:26:45+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 131551,
+   "code": "PL-GWN-E17694002",
+   "id": 330456,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 400
+    }
+   ],
+   "ts": "2026-01-19T15:12:38+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 400,
+     "cable_attached": true,
+     "ts": "2026-12-02T18:22:38+01:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129761,
+   "code": "PL-GWP-E50168703",
+   "id": 327192,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2025-11-18T16:07:24+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 120,
+     "cable_attached": true,
+     "ts": "2026-10-09T08:11:04+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 129761,
+   "code": "PL-GWP-E50168701",
+   "id": 327193,
+   "charging_solutions": [
+    {
+     "mode": 7,
+     "power": 120
+    }
+   ],
+   "ts": "2025-11-18T16:07:24+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      29
+     ],
+     "power": 120,
+     "cable_attached": true,
+     "ts": "2026-10-08T17:28:21+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 130881,
+   "code": "PL-GWP-E82820302",
+   "id": 329270,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2025-12-17T16:59:16+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2026-10-12T14:23:32+02:00"
+    }
+   ]
+  },
+  {
+   "gas_connector_interfaces": [],
+   "hydrogen_refill_solutions": [],
+   "fuel_types": [],
+   "station_id": 130881,
+   "code": "PL-GWP-E82820301",
+   "id": 329271,
+   "charging_solutions": [
+    {
+     "mode": 6,
+     "power": 11
+    }
+   ],
+   "ts": "2025-12-17T16:59:12+01:00",
+   "connectors": [
+    {
+     "interfaces": [
+      10
+     ],
+     "power": 11,
+     "cable_attached": false,
+     "ts": "2026-10-12T13:05:56+02:00"
+    }
+   ]
+  }
+ ],
+ "generated": "2026-12-06T10:35:12+01:00"
+}

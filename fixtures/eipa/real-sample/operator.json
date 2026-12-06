@@ -1,0 +1,188 @@
+{
+ "data": [
+  {
+   "id": 5,
+   "name": "GreenWay Polska Sp. z o.o.",
+   "code": "PL-7R5",
+   "phone": "+48583251017",
+   "email": "bok@greenwaypolska.pl",
+   "website": "http://greenwaypolska.pl/",
+   "short_name": "GWPL",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 12,
+   "name": "myORLEN sp. z o.o.",
+   "code": "PL-79P",
+   "phone": "+48225151515",
+   "email": "cng@myorlen.pl",
+   "website": "http://www.myorlen.pl",
+   "short_name": "myORLEN sp. z o.o.",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 27,
+   "name": "Elocity Sp. z o.o.",
+   "code": "PL-JMG",
+   "phone": "+48222907992",
+   "email": "kontakt@elo.city",
+   "website": "http://elo.city",
+   "short_name": "Elocity",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 41,
+   "name": "Energa Obrót S. A.",
+   "code": "PL-KM8",
+   "phone": "+48555555537",
+   "email": "emobility@energa.pl",
+   "website": "https://emobility.pl/",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 44,
+   "name": "ORLEN S.A.",
+   "code": "PL-PKN",
+   "phone": "+48502167536",
+   "website": "https://opinie.orlen.pl/",
+   "short_name": "ORLEN",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 62,
+   "name": "Lidl sp. z o.o. sp. k.",
+   "code": "PL-Q55",
+   "phone": "+48800012071",
+   "website": "http://www.lidl.pl",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 233,
+   "name": "Power Dot Poland Sp. z o.o.",
+   "code": "PL-WUA",
+   "phone": "+48221042777",
+   "email": "support@powerdot.pl",
+   "short_name": "Power Dot Poland",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 237,
+   "name": "EKOEN Sp. z o.o.",
+   "code": "PL-P2W",
+   "phone": "+48699585858",
+   "email": "kontakt@ekoen.pl",
+   "website": "https://ekoen.pl/",
+   "short_name": "EKOEN",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 401,
+   "name": "Budimex Mobility Spółka Akcyjna",
+   "code": "PL-SSS",
+   "phone": "+48573433777",
+   "website": "https://budimexmobility.pl/",
+   "short_name": "Budimex PPP S.A.",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 420,
+   "name": "IONITY GmbH Sp. z o.o.",
+   "code": "PL-IOY",
+   "phone": "+4989414178585",
+   "email": "info@ionity.eu",
+   "website": "http://www.ionity.eu",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 439,
+   "name": "Shell Polska Sp z o.o.",
+   "code": "NL*TNM",
+   "phone": "+48-800-080-014",
+   "website": "http://shellrecharge.com/pl-pl",
+   "short_name": "Shell",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 467,
+   "name": "CHARGE POLSKA SP Z O O",
+   "code": "PL-8BA",
+   "phone": "+48535968256",
+   "email": "help@chargeeuropa.com",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 527,
+   "name": "Tesla Poland sp. z o.o.",
+   "code": "PL-TSL",
+   "phone": "+48223072645",
+   "website": "http://www.tesla.com",
+   "short_name": "Tesla",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 560,
+   "name": "Przedsiębiorstwo Energetyki Cieplnej Sp. z o.o.",
+   "code": "PL-JMH",
+   "phone": "+48158325840",
+   "email": "sekretariat@pecsandomierz.pl",
+   "short_name": "PEC Sandomierz",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 1615,
+   "name": "ChargeIn CPO",
+   "code": "PL-FEH",
+   "phone": "+48519407813",
+   "email": "biuro@chargein.com",
+   "website": "http://www.chargein.com",
+   "short_name": "ChargeIn",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 1642,
+   "name": "Basic Energy Sp. z o.o.",
+   "code": "PL-UAC",
+   "phone": "+48668414176",
+   "email": "biuro@pevna.pl",
+   "type": 1,
+   "country": "pl"
+  },
+  {
+   "id": 1834,
+   "name": "GreenWay Polska Sp. z o.o.",
+   "code": "PL-GWN",
+   "phone": "+48583251077",
+   "email": "bok@greenwaypolska.pl",
+   "website": "https://greenwaypolska.pl",
+   "type": 3,
+   "country": "pl"
+  },
+  {
+   "id": 1850,
+   "name": "GreenWay Polska Sp. z o.o.",
+   "code": "PL-GWP",
+   "phone": "+48583251017",
+   "email": "bok@greenwaypolska.pl",
+   "website": "https://greenwaypolska.pl/",
+   "short_name": "GreenWay",
+   "type": 3,
+   "country": "pl"
+  }
+ ],
+ "generated": "2026-12-06T10:35:03+01:00"
+}
