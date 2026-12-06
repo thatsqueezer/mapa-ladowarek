@@ -178,3 +178,24 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 - `fixtures/pricing-cases.json` ma własną, zamrożoną kopię sieci, interpretacji i taryf (`shared`) + taryfy testowe, żeby zmiany danych w WP8 nie zmieniały oczekiwanych wyników. Ta sama kopia jest bazą dla celowo zepsutych przykładów w `importer/tests/invalid/`.
 
 **Powód:** spójność fixtures z kontraktem bez ręcznego utrzymywania kilku kopii.
+
+## D-023 · 2026-12-06 · Operatorzy GreenWay i Orlen w EIPA — ciąg dalszy D-015 (WP8)
+
+**Decyzja (do potwierdzenia przez właściciela w WP3):** mapowanie z D-015 zostaje bez zmian. GreenWay: **1834** (kod EIPA `PL-GWN`, 1958 punktów) = stacje własne; **1850** (kod `PL-GWP`, 523 punkty) = stacje partnerskie — nazwy baz kończą się „(P)”, a `operator_name` bazy wskazuje partnera („GreenWay Polska Sp. z o.o. (Volvo Euroservice)”, „… (VW Rzepecki)”), co odpowiada oznaczeniu „stacje partnerskie (P)” w cenniku GreenWay od 01.05.2026 (plany abonamentowe działają tylko na stacjach własnych — art. 3.2; na stacjach (P) cena wg stawek partnera). Ceny ad hoc w EIPA też się różnią: 1834 — AC 2,06 / DC 3,25 (jak „Jednorazowe” w cenniku: 2,05 / 3,25), 1850 — AC 1,90 / DC 2,99. **5** (kod `PL-7R5`, short_name GWPL) = stary identyfikator, bazy z 2019 r. z `operator_name` „… (GreenWay PL)”, w real-sample bez punktów i poza top 40 operatorów — zostaje w `own_operator_ids` (niepewne). Reguły postojowe GreenWay w `adhoc_interpretation.json` ograniczone do operatorów 5 i 1834. Orlen Charge = tylko **44** „ORLEN S.A.” (`PL-PKN`); „myORLEN sp. z o.o.” (12, `PL-79P`) w real-sample ma tylko stacje CNG (ceny w m3, e-mail `cng@myorlen.pl`) — poza siecią. `networks.json`: Power Dot oznaczony jako sprawdzony; GreenWay i Orlen zostają z `verified_by = "PRZYKŁAD"` do WP3.
+
+**Do sprawdzenia przez właściciela (WP3, `importer/list_operators.py` na pełnych danych):** czy operator 5 ma punkty; czy są bazy GreenWay z dopiskiem „(R)” (roaming) i pod jakim operatorem; czy myORLEN ma stacje typu E; czy istnieją inne warianty nazw Orlen. Po WP3 trzeba też zmienić testy `test_example_data_is_marked` i `test_cli_strict_rejects_examples` w `importer/tests/test_validate.py` — zakładają, że `data/` zawiera wpisy „PRZYKŁAD” (dlatego WP8, który nie może zmieniać `importer/`, zostawił to oznaczenie przy dwóch sieciach).
+
+**Powód:** dowód „(P)” jest spójny z oficjalnym cennikiem, ale wycinek ma tylko 56 baz.
+
+## D-024 · 2026-12-06 · Model taryf MVP (WP8)
+
+**Decyzja:**
+- **Promocje jako osobne taryfy z `valid_to`.** GreenWay „15 lat” (DC −15% od 20.11.2026 do 10.01.2027) = trzy taryfy `greenway-*-promo-15` z samą regułą DC; plany podstawowe zostają z `valid_to: null`. Przez czas promocji ranking pokazuje obie pozycje (podstawową i promocyjną), po 10.01.2027 promocyjna znika sama. Schemat nie ma dat na poziomie reguły ani pola „zastępuje taryfę X” — propozycja zmiany w raporcie WP8.
+- **Power Dot `adhoc_override`:** CCS2 3,11 (standardowa stawka DC od X 2026), CHAdeMO 2,99, AC 2,47 (lovev.pl + obserwacja w Elocity; pewność średnia), `adhoc_time_fees: "inherit"` — opłaty postojowe z literałów EIPA są doliczane, bo nie znaleziono aktualnego cennika postojowego, a brak opłaty zaniżałby długie sesje AC. Ranking elektromobilni.pl (3,14 / 3,01) uznany za nieaktualny.
+- **`kwh_variants` Power Dot (`lower_ac_higher_dc`) zostaje** mimo override: działa dla mediany w `network_stats.json` (liczonej bez override), dla przypięcia opłat postojowych przy `inherit` i jako zabezpieczenie dla złączy spoza override.
+- **Orlen:** taryfa `orlen-charge-app` ze stałymi cenami z cennika (AC 1,95 / DC 2,69 + postojowe), a nie `same_as_adhoc`, bo część punktów w EIPA ma starą stawkę 2,89. Cena ad hoc Orlen nadal z EIPA (bez override).
+- **GreenWay ad hoc:** z EIPA, bez override (ceny zgodne z cennikiem, a EIPA może pokazywać promocje stacyjne „Mapa Dobrych Cen”). Znana luka: GreenWay nie publikuje w EIPA wpisów `unit=min`, więc koszt sesji ad hoc nie zawiera opłaty postojowej.
+- **Elocity:** `percent_of_tariff` **+9,12%** od `electroverse-payg` zamiast +9%: przy +9% AC wychodzi 2,46 zamiast obserwowanych 2,47; wszystkie cztery pomiary (2,26→2,47, 2,85→3,11, 3,00→3,27, 2,74→2,99) pasują dla 9,07–9,16%. Hipoteza do potwierdzenia.
+- Subskrypcja Electroverse −28% (`percent_of_tariff`), wyliczenia zgodne z opublikowanymi cenami (2,85→2,05; 2,26→1,63; 2,74→1,97).
+
+**Powód:** najprostsze odwzorowanie w obecnym kontrakcie (PLAN §8 pkt 8); szczegóły i źródła: `docs/research/tariffs-mvp.md`.
