@@ -391,3 +391,116 @@ W scenariuszu „Slow 4G” kafelki o wielkości ok. 19 kB pochodziły z lokalne
 Zrzuty ekranu i skrypty pomiarowe nie są w repozytorium (pomiar wymaga Playwright, a projekt nie ma zależności npm). Opis scenariuszy jest w raporcie WP5. **Do powtórzenia w WP11:** Lighthouse na opublikowanej stronie.
 
 **Powód:** PLAN §6 WP5 („Gotowe gdy”: `perf`, LCP < 3 s, brak błędów w konsoli, fixture XSS jako tekst).
+
+## D-038 · 2026-12-06 · Akcje w `publish.yml` i `keepalive.yml` (WP6)
+
+**Decyzja:** workflowy publikacji używają tylko akcji z organizacji `actions`, przypiętych do pełnych SHA z komentarzem wersji:
+
+| Akcja | Wersja | SHA commitu | Uwagi |
+|---|---|---|---|
+| `actions/checkout` | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` | jak w `ci.yml` (D-001) |
+| `actions/setup-python` | v7.1.0 | `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0` | jak w `ci.yml` (D-001) |
+| `actions/upload-pages-artifact` | v5.0.0 | `fc324d3547104276b827a68afc52ff2a11cc49c9` | wewnętrznie `actions/upload-artifact` v7.0.0 przypięte do SHA przez autorów |
+| `actions/deploy-pages` | v5.0.1 | `368f82528645a54fb793d4d04e342629a3f51346` | `node24`; wymaga `pages: write` + `id-token: write` |
+
+**Weryfikacja (2026-12-06):** `git ls-remote https://github.com/actions/<repo>.git` — najnowsze tagi; wszystkie cztery to tagi lekkie (brak wpisów `^{}`), więc SHA tagu = SHA commitu. Klony płytkie `--branch v5.0.0` / `--branch v5.0.1` dały te same `HEAD`, a ich `action.yml` (wejścia `path`, `retention-days`, `artifact_name`, wyjście `page_url`) i README `deploy-pages` (minimalne uprawnienia) przeczytano jako dane, bez uruchamiania. SHA są też zapisane w teście `tools/tests/test_workflows.py` (`VERIFIED`), więc każda zmiana przypięcia wymaga świadomej zmiany testu i tego wpisu.
+
+`actions/github-script` nie jest używane: issues obsługuje `gh` CLI preinstalowane na `ubuntu-latest` przez `tools/gh_issue.py` (D-042) — o jedną zewnętrzną akcję mniej.
+
+**Powód:** PLAN §8 pkt 7, D-001.
+
+## D-039 · 2026-12-06 · Kolejka `concurrency` z `queue: max` (WP6)
+
+**Decyzja:** `publish.yml` ma na poziomie workflow `concurrency: {group: eipa-download, cancel-in-progress: false, queue: max}`. Ta sama grupa co `eipa-snapshot.yml` (bez zmian w tamtym pliku).
+
+**Ustalenia (dokumentacja GitHub, pobrana 2026-12-06):**
+- Domyślnie (`queue: single`) w grupie może czekać najwyżej jeden przebieg; nowy oczekujący **anuluje** wcześniejszy oczekujący. [Control workflow concurrency](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+- `queue: max` istnieje (od maja 2026, [changelog 2026-05-07](https://github.blog/changelog/2026-05-07-github-actions-concurrency-groups-now-allow-larger-queues)): do 100 oczekujących przebiegów, obsługiwanych FIFO wg chwili wejścia do kolejki („ordering is not guaranteed”); przy pełnej kolejce kolejne są anulowane. Połączenie z `cancel-in-progress: true` to błąd walidacji workflowu.
+- Kolejka gwarantuje tylko, że pobrania nie biegną **równocześnie**. Nie pilnuje limitu godzinowego: trzy pełne importy jeden po drugim w tej samej godzinie (3 × 5 pobrań statycznych) przekroczą limit 10/h i ostatni skończy się kodem 4 (issue z informacją o limicie). Stąd zalecenie w README: pełny import ręcznie najwyżej raz na godzinę.
+
+**Otwarte:** `eipa-snapshot.yml` ma domyślne `queue: single` w tej samej grupie. Dokumentacja nie opisuje grupy z mieszanymi ustawieniami; możliwe, że przebieg snapshotu anuluje oczekującą publikację (najwyżej jedna pominięta publikacja — snapshot uruchamia się tylko ręcznie). Jeśli snapshot ma zostać w użyciu, warto dodać mu `queue: max` osobnym PR-em.
+
+**Powód:** PLAN §6 WP6 („jedna grupa `concurrency` z `queue: max`”), limit EIPA (docs/EIPA_ACCESS.md).
+
+## D-040 · 2026-12-06 · Przebieg `publish.yml`: skrypty, krok importu, kody wyjścia (WP6)
+
+**Decyzja:**
+- Logika jest w skryptach w `tools/` (testowalne lokalnie), a YAML tylko je wywołuje: `build_site.sh` (szkielet `site/`, wspólny z `make site`), `fetch_previous.py` (D-047), `publish_import.sh` (import), `publish_report.py` (raport), `gh_issue.py` (issues), `check_freshness.py` (wiek danych).
+- **D-011 i D-035 potwierdzone:** `site/` = `web/` bez `tests/`, `package.json`, `README.md` + `data/{tariffs,networks,adhoc_interpretation}.json` + wynik importera. Lista wykluczeń jest teraz tylko w `tools/build_site.sh` (`Makefile` ją wywołuje).
+- `publish_import.sh` uruchamia `python3 -m importer.main --out site/data --previous-dir previous --all [--force-publish]` i mapuje kod wyjścia (D-030) na status: 0 → `ok` (albo `forced`, gdy `quality.ok = false` i `force_publish = true`), 1 → `blocked` (gdy jest `quality.json`) albo `crash` (kod 1 bez `quality.json` = nieobsłużony wyjątek Pythona, który też kończy się kodem 1), 2 → `usage`, 3 → `download`, 4 → `rate_limit`, inne → `crash`. Kod niezerowy kończy krok błędem, więc kolejne kroki (walidacja, artefakt) i wdrożenie są pomijane. Przed importem skrypt usuwa stary `quality.json`, żeby wykrywanie `crash` było pewne.
+- **Sekret tylko w kroku importu**, a przed tym krokiem nie instalujemy żadnych pakietów: `requirements-dev.txt` (jsonschema) instaluje się dopiero po imporcie. Pakiety z PyPI mogą wykonywać kod przy starcie interpretera (pliki `.pth`), więc zainstalowane wcześniej działałyby w procesie z `EIPA_HASH` w środowisku.
+- Walidacja przed wdrożeniem (D-029): `tools/check_schemas.py --require --site-data site/data` (sprawdza też `data/` i `pricing-cases`) oraz `python3 -m importer.validate data/ --site-data site/data` (spójność wyniku z danymi ręcznymi; pkt 7 checklisty z importer/README.md).
+- `--save-raw` i artefakt z surowymi plikami (pkt 3 i 9 checklisty) **nie są** częścią workflowu — do decyzji właściciela, np. osobne wejście `workflow_dispatch` z krótką retencją artefaktu.
+
+**Powód:** PLAN §6 WP6, D-029, D-030; najprostszy wariant, który da się przetestować bez Actions.
+
+## D-041 · 2026-12-06 · Trzy joby i uprawnienia per job (WP6, odstępstwo od listy w PLAN)
+
+**Decyzja:** `permissions: {}` na poziomie workflow, a w jobach:
+
+| Job | Uprawnienia | Co robi |
+|---|---|---|
+| `build` | `contents: read` | import (z sekretem), walidacja, artefakt Pages, raport |
+| `deploy` | `pages: write`, `id-token: write` | `actions/deploy-pages`, środowisko `github-pages` |
+| `issue` | `contents: read`, `issues: write` | otwiera/aktualizuje albo zamyka issue „Import nieudany” |
+
+Zadanie WP6 proponowało `issues: write` w jobie `build`. Wydzielenie osobnego jobu `issue` daje mniej: token w jobie z sekretem EIPA nie może pisać w issues, więc nawet przejęty krok importu nie opublikuje sekretu w issue. `build` przekazuje raport (markdown) jako wyjście jobu. Job `issue` działa z `if: !cancelled()`, czyli także po błędzie `build` lub `deploy`.
+
+Ochrona przed wstrzyknięciem: żaden skrypt `run:` nie zawiera `${{ … }}` (test). Wartości z kontekstów (wejścia, wyniki kroków, raport) przechodzą przez `env:`. Raport zawiera liczby i kody z `quality.json` oraz link do przebiegu. Komunikaty blokad (generowane przez importer z liczb) są w bloku kodu, z którego nie da się wyjść (backticki zamieniane). Ostrzeżenia mają tylko kody, bo ich treść może zawierać nazwy operatorów z EIPA.
+
+**Powód:** PLAN §8 pkt 7 (minimalne `permissions`), PLAN §10 („sekret tylko w kroku importu”). **Do potwierdzenia przez właściciela:** odstępstwo od listy uprawnień z PLAN §6 WP6 (lista z PLAN jest sumą uprawnień trzech jobów).
+
+## D-042 · 2026-12-06 · Issue „Import nieudany” przez `gh` CLI (WP6)
+
+**Decyzja:** `tools/gh_issue.py open|close --title T --label import --body-file F`:
+- `open`: szuka otwartego issue z dokładnie tym tytułem i etykietą (`gh issue list --label … --json number,title`); jeśli jest — dodaje komentarz (najstarszemu), jeśli nie — tworzy etykietę (`gh label create --force`, więc właściciel nie musi jej zakładać) i issue. Bez duplikatów.
+- `close`: komentarz „Publikacja udana” + zamknięcie (`--reason completed`) wszystkich otwartych issues o tym tytule.
+- Treść: etap błędu, znaczenie kodu wyjścia (przy kodzie 4: „nie uruchamiaj ponownie w tej godzinie”), skrót `quality.json`, link do przebiegu; bez zmiennych środowiskowych i adresów EIPA.
+- Publikacja wymuszona (`force_publish`) też zamyka issue, bo strona została zaktualizowana.
+
+**Powód:** PLAN §6 WP6; `gh` jest preinstalowane na runnerach, więc nie potrzeba kolejnej akcji (D-038).
+
+## D-043 · 2026-12-06 · Keepalive harmonogramów i reguła 60 dni (WP6)
+
+**Decyzja:** `keepalive.yml` 1. dnia miesiąca (`29 5 1 * *`) i ręcznie wywołuje `gh api -X PUT repos/{owner}/{repo}/actions/workflows/<plik>/enable` dla `publish.yml` **i** `keepalive.yml` (sam keepalive też jest harmonogramem i podlega tej regule). Job ma tylko `actions: write`.
+
+**Ustalenia:**
+- Dokumentacja GitHub: „In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days” ([Disable and enable workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)). Dokumentacja nie definiuje „aktywności”; według opisów narzędzi keepalive liczą się commity na gałęzi domyślnej, a przebiegi samych workflowów nie.
+- Endpoint „Enable a workflow” przyjmuje nazwę pliku zamiast id, zwraca 204 i wymaga uprawnienia „Actions” (write) ([REST: workflows](https://docs.github.com/en/rest/actions/workflows)).
+- **Niepewne:** dokumentacja nie mówi, czy wywołanie „enable” na włączonym workflowie zeruje licznik 60 dni. Akcja `gautamkrishnar/keepalive-workflow` używa w trybie API tego samego mechanizmu z `actions: write` i deklaruje, że utrzymuje harmonogram ([npm](https://www.npmjs.com/package/keepalive-workflow)). Z kolei autor `efrecon/gh-action-keepalive` pisze, że przełączanie stanu workflowów nie omijało terminu i przeszedł na commity ([README](https://github.com/efrecon/gh-action-keepalive)). Nie robimy automatycznych commitów (wymagałyby `contents: write` i zaśmiecały historię). Zabezpieczenia: wywołanie „enable” **włącza z powrotem** workflow już wyłączony (o ile sam keepalive jeszcze działa), issue „Nieświeże dane na stronie” (D-044) i baner świeżości na stronie. Właściciel powinien po ok. 60–70 dniach bez commitów sprawdzić, czy harmonogramy działają.
+- Skutek uboczny: keepalive włącza też `publish.yml` wyłączony ręcznie, dlatego README każe przy dłuższej przerwie wyłączyć oba workflowy.
+
+**Powód:** PLAN §2, §6 WP6, §10.
+
+## D-044 · 2026-12-06 · Alarm nieświeżych danych w `keepalive.yml` (WP6)
+
+**Decyzja:** job `freshness` w `keepalive.yml` codziennie o 14:43 UTC pobiera `meta.json` z opublikowanej strony (`fetch_previous.py --files meta.json`) i sprawdza `stations_generated_at` (`check_freshness.py --max-age-hours 48`). Starsze niż 48 h → otwarcie/komentarz issue „Nieświeże dane na stronie” (etykieta `import`), świeże → zamknięcie takiego issue, brak `meta.json` (404, przed pierwszą publikacją) → tylko komunikat.
+
+Wybrano osobny workflow zamiast kroku na początku `publish.yml`, bo kontrola wewnątrz publikacji nie zadziała właśnie wtedy, gdy publikacja się nie uruchamia (pominięty cron, wyłączony harmonogram, przebiegi wiszące w kolejce). Gdy publikacja się uruchamia i pada, alarmuje już issue „Import nieudany”.
+
+**Powód:** PLAN §6 WP6 („pełny import starszy niż 48 h ⇒ issue”); najprostszy wariant bez nowych akcji.
+
+## D-045 · 2026-12-06 · PyYAML w `requirements-dev.txt` i testy workflowów (WP6)
+
+**Decyzja:** `tools/tests/` (uruchamiane przez `make test`, `PY_TEST_PACKAGES` = `importer tools radar`) sprawdzają workflowy statycznie: poprawny YAML, każde `uses:` przypięte do 40-znakowego SHA z komentarzem wersji (wszystkie workflowy), SHA z D-038, `EIPA_HASH`/`secrets.` tylko w kroku importu, `permissions` per job, `concurrency`, wyzwalacze, wyłączony harmonogram WP6b, brak `${{ … }}` w `run:`. Testy skryptów: `build_site.sh` + importer na `synthetic` + `check_schemas.py --require` + `importer.validate`; `publish_import.sh` z fałszywym importerem (kody 0/1/2/3/4/7, `force_publish`, tryb `dynamic`) i z prawdziwym importerem na fixtures (publikacja → blokada `features_drop` → wymuszenie); `fetch_previous.py` z podmienionym pobieraniem; `gh_issue.py` z fałszywym `gh`.
+
+Do parsowania YAML dodano `PyYAML==6.0.3` do `requirements-dev.txt` (bez zależności, instalacja jak reszta: `--no-deps --only-binary=:all:`). Wersja to ta zainstalowana lokalnie; PyPI nie jest osiągalne ze środowiska agenta, więc dostępności koła dla CPython 3.12 nie dało się sprawdzić (6.0.3 publikuje koła manylinux dla 3.8–3.14 — do potwierdzenia pierwszym przebiegiem CI). Jak w D-020: bez hashy. `REQUIRE_JSONSCHEMA=1` (CI) oznacza, że brak **któregokolwiek** narzędzia z `requirements-dev.txt` jest błędem; lokalnie bez PyYAML testy YAML są pomijane z komunikatem. Lokalnie YAML sprawdzono też drugim parserem (Ruby `YAML.load_file`). `actionlint` nie był dostępny i nie był instalowany.
+
+**Powód:** GitHub Actions nie da się uruchomić lokalnie; PLAN §2 dopuszcza przypięte narzędzia w CI/testach.
+
+## D-046 · 2026-12-06 · WP6b przygotowany, wyłączony (WP6)
+
+**Decyzja:** `publish.yml` ma zakomentowany harmonogram `# - cron: "7-59/15 * * * *"` i wejście `workflow_dispatch` `mode` (`all`/`dynamic`). Tryb wynika z wyrażenia `IMPORT_MODE`: ręcznie — wybrane `mode`; z harmonogramu — `all` dla `17 2 * * *`, `dynamic` dla każdego innego. W trybie `dynamic` `publish_import.sh` sam przechodzi na pełny import, gdy w `previous/` brak `stations.json` albo `meta.stations_generated_at` jest starsze niż 24 h (`FULL_IMPORT_MAX_AGE_HOURS`, PLAN §6 WP6b). Ten sam przebieg (kolejka, walidacja, wdrożenie, issues) obsługuje oba tryby. Włączenie: odkomentować linię i zmienić test (README → „Publikacja”).
+
+**Otwarte przy włączaniu:** zużycie minut Actions (~96 przebiegów na dobę, każdy z trzema jobami), komentarze co 15 min do issue przy dłuższej awarii (możliwe ograniczenie: komentować tylko zmianę statusu), harmonogram co 15 min bywa w Actions opóźniany lub pomijany, a Pages ma cache 10 min. Ręczne `mode: dynamic` jest dostępne już teraz (zużywa tylko limit `dynamic` 240/h).
+
+**Powód:** zadanie WP6 (WP6b tylko przygotować), PLAN §6 WP6b.
+
+## D-047 · 2026-12-06 · Poprzednia publikacja z opublikowanej strony (WP6)
+
+**Decyzja:** `tools/fetch_previous.py` pobiera `stations.json`, `dynamic.json`, `meta.json`, `quality.json` z `<adres strony>/data/` do `previous/`. Adres to `https://<owner małymi literami>.github.io/<repo>/` (dla repo `<owner>.github.io` — korzeń domeny) wyliczany z `GITHUB_REPOSITORY`, a nie z `github.event.repository.name`, którego nie ma w zdarzeniu `schedule`. Opcjonalna zmienna repozytorium `PAGES_URL` nadpisuje adres (np. własna domena; tylko `https://`).
+- HTTP 404 = plik nigdy nie opublikowany → pominięty (pierwsza publikacja: importer zgłosi ostrzeżenie `no_previous`).
+- Inne błędy (sieć, 5xx po 2 ponowieniach co 5 i 20 s, 4xx ≠ 404, niepoprawny JSON, > 100 MB) → kod 1 i brak importu/wdrożenia z issue. Inaczej chwilowa awaria Pages wyłączyłaby po cichu kontrolę spadku liczby lokalizacji.
+- Pliki zapisywane atomowo; nie są interpretowane poza parsowaniem JSON (dalej czyta je importer).
+
+**Powód:** PLAN §6 WP6 („poprzednia publikacja pobierana z opublikowanej strony do `--previous-dir`”).
