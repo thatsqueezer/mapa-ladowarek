@@ -1,5 +1,5 @@
 // Performance of rankTariffs (WP4): 15 000 points × all tariffs from data/tariffs.json
-// (10 tariffs + synthetic ad hoc). Target from the WP4 brief: < 300 ms in Node.
+// (all tariffs from data/tariffs.json, at least 10, + synthetic ad hoc). Target from the WP4 brief: < 300 ms in Node.
 // The assertion limit is PRICING_PERF_LIMIT_MS (default 1000 ms, so that a slow CI
 // runner does not fail the build); the measured time is printed as a diagnostic.
 import test from 'node:test';
@@ -29,7 +29,7 @@ function buildPoints() {
   return out;
 }
 
-test(`rankTariffs: ${POINTS} points × 10 tariffs`, (t) => {
+test(`rankTariffs: ${POINTS} points × all data/tariffs.json tariffs (≥ 10)`, (t) => {
   const tariffs = loadJson('data/tariffs.json').tariffs;
   const options = {
     now: '2026-12-06T12:00:00Z',
@@ -40,7 +40,7 @@ test(`rankTariffs: ${POINTS} points × 10 tariffs`, (t) => {
     interpretation: loadJson('data/adhoc_interpretation.json'),
     networksById: Object.fromEntries(loadJson('data/networks.json').networks.map((n) => [n.id, n])),
   };
-  assert.equal(tariffs.length, 10);
+  assert.ok(tariffs.length >= 10, `expected at least 10 tariffs, got ${tariffs.length}`);
   const points = buildPoints();
   const run = () => {
     let priced = 0;
