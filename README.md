@@ -2,7 +2,7 @@
 
 Mapa publicznych ładowarek do samochodów elektrycznych w Polsce, która pokazuje, ile kierowca zapłaci na danej ładowarce w zależności od posiadanych abonamentów, pakietów i aplikacji, a nie tylko w cenie „ad hoc”. Lokalizacje, złącza i ceny ad hoc pochodzą z EIPA (UDT) i są odświeżane automatycznie raz na dobę. Ceny pakietowe wylicza przeglądarka na podstawie ręcznie weryfikowanych taryf. Strona podpowiada też, od jakiego miesięcznego zużycia abonament się opłaca.
 
-**Stan:** szkielet repozytorium (pakiet pracy WP0). Pełny plan, kontrakty danych i pakiety pracy: [docs/PLAN.md](docs/PLAN.md).
+**Stan:** szkielet repozytorium (WP0) i kontrakty danych (WP1: schematy, walidacja, fixtures, przypadki testowe silnika cen). Pełny plan, kontrakty danych i pakiety pracy: [docs/PLAN.md](docs/PLAN.md).
 
 ## Uruchomienie lokalne
 
@@ -26,7 +26,9 @@ Jedna komenda uruchamia:
 
 - testy Pythona (`python3 -m unittest discover`) dla `importer/` (oraz `radar/`, jeśli kiedyś powstanie),
 - testy JavaScript (`node --test` dla plików `web/tests/**/*.test.js`),
-- sprawdzenie, czy pliki `data/*.json` są poprawnym JSON-em (pełna walidacja schematami przyjdzie w WP1).
+- walidację `data/*.json`, `fixtures/site-data/*.json` i `fixtures/pricing-cases.json`: JSON Schema (`tools/check_schemas.py`, wymaga `jsonschema` z `requirements-dev.txt`; bez niego krok jest pomijany z komunikatem) oraz reguły ponad schemat (`python3 -m importer.validate data/`).
+
+Walidacja samych danych ręcznych: `python3 -m importer.validate data/` (kod wyjścia ≠ 0 przy błędach). Opis fixtures i generatorów: [fixtures/README.md](fixtures/README.md).
 
 Te same testy uruchamia CI (`.github/workflows/ci.yml`) przy każdym pull requeście i pushu do `main`.
 
@@ -36,6 +38,7 @@ Te same testy uruchamia CI (`.github/workflows/ci.yml`) przy każdym pull reque�
 README.md, Makefile, .editorconfig, requirements-dev.txt
 docs/           plan, recenzja, dziennik decyzji, dostęp do EIPA, instrukcja taryf
 schemas/        JSON Schema kontraktów danych (WP1)
+tools/          narzędzia CI/testów: check_schemas.py, pricing_reference.py (WP1)
 data/           dane utrzymywane ręcznie przez PR: sieci, taryfy, interpretacja ad hoc (WP1, WP8)
 importer/       importer EIPA w Pythonie, tylko biblioteka standardowa (WP2)
 fixtures/       dane testowe: wycinek EIPA, dane syntetyczne, przykładowe wyjścia (F0, WP1)

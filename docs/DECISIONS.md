@@ -106,3 +106,75 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 - §5: `priceForPoint` dostaje złącze w opcji `connector` (reguły §4.6 wybierane są dla trójki punkt–prąd–złącze, a sygnatura z v0.3 go nie miała) i zwraca `min_session_cost` (minimalna kwota sesji z EIPA). Kody `reason`/`warnings`, kolejność opłat, model sesji i wzory break-even są zapisane w `fixtures/pricing-cases.json` → `conventions`.
 
 **Powód:** bez tych pól kontrakty §4.6 i §5 były niewykonalne albo niejednoznaczne na prawdziwych danych. Zmiany są addytywne (nowe pola i opcje), nic nie zostało usunięte.
+
+## D-014 · 2026-12-06 · WP1 · Styl schematów JSON
+
+**Decyzja:** jeden samodzielny plik na kontrakt (`schemas/<nazwa>.schema.json`, draft 2020-12, bez odwołań między plikami); `additionalProperties: false` wszędzie (nowe pole = świadoma zmiana kontraktu); pola z PLAN są wymagane, a brak wartości zapisujemy jawnym `null`. Wyjątki dla rozmiaru `dynamic.json`: `lit_rule`/`params` pomijane, gdy nie ma dopasowania. Daty i czasy mają `pattern` oprócz `format`, bo `jsonschema` bez dodatków nie sprawdza `format: date-time`. Typy zależne od pola rozwiązane przez `if/then` (`energy.type`, `effect.type`, `kind` taryfy, `as` reguły, `status` null, `ok` raportu jakości). Reguły, których schemat nie wyrazi (unikalność, odwołania, cykle, konflikty), sprawdza `importer/validate.py`.
+
+**Powód:** prostota i czytelne komunikaty błędów; ścisłe kontrakty łatwiej utrzymać między WP2, WP4 i WP5.
+
+## D-015 · 2026-12-06 · WP1 · Przykładowe mapowanie sieci (do potwierdzenia w WP3)
+
+**Decyzja (do potwierdzenia):** `data/networks.json` (PRZYKŁAD): GreenWay = operatorzy EIPA **5, 1834, 1850** (real-sample zawiera też stary identyfikator 5 „GWPL”, nie tylko 1834 i 1850), stacje własne = 5 i 1834; 1850 traktujemy jako partnerskie, bo jego bazy mają w nazwie „(P)” i w `operator_name` partnera (np. „(Volvo Euroservice)”). Power Dot = 233 („Power Dot Poland Sp. z o.o.”). Orlen Charge = 44 („ORLEN S.A.”), wzorzec nazwy zakotwiczony tak, by nie łapał „myORLEN sp. z o.o.” (id 12, m.in. stacje CNG). Walidator wymaga, by `own_operator_ids` ⊆ `eipa_operator_ids`.
+
+**Powód:** sprawdzone w `fixtures/eipa/real-sample/operator.json` i `pool.json`; ostateczne mapowanie należy do WP3.
+
+## D-016 · 2026-12-06 · WP1 · Słownik typów złącza i prąd złącza (propozycja dla WP2, do potwierdzenia)
+
+**Decyzja (do potwierdzenia):** `connectors[].type` w `stations.json` ma wartości: `CCS2` (EIPA `IEC-62196-T2-COMBO`, id 29), `CCS1` (30), `CHAdeMO` (11), `Type2` (10, 17), `Type1` (19, 20), `Tesla` (25), `Domestic` (1–9, 12–14), `IEC309` (21, 22, 35), `MCS` (36), `Other` (pozostałe). Te same nazwy w `match.connector_types` taryf. Prąd złącza w generatorze site-data: gdy `charging_solutions` punktu wskazują jeden prąd — ten prąd; gdy dwa — po typie złącza (CCS/CHAdeMO/IEC-309-DC/MCS = DC, reszta AC); gdy `charging_solutions` jest puste (tak jest u Tesli w real-sample) — po typie złącza, a `Type2` o mocy > 43 kW = DC (Supercharger V2 z kablem Type 2, np. punkt 317312: złącza 17 o mocy 150 kW).
+
+**Powód:** PLAN §4.2 wymaga prądu z `charging_mode`, ale `charging_solutions` nie są powiązane ze złączami i bywają puste. WP2 musi tę regułę potwierdzić na pełnych danych i opisać w README importera.
+
+## D-017 · 2026-12-06 · WP1 · Reguły transformacji użyte w fixtures/site-data (propozycje dla WP2, do potwierdzenia)
+
+**Decyzja (do potwierdzenia):** generator `fixtures/eipa/synthetic/generate.py` tworzy site-data tak:
+- ceny `null` i jednostki inne niż `kWh`/`min`/`null` odrzucane **przed** wyborem ceny bieżącej (liczone w `quality.json` → `filtered`);
+- `suspect` ceny: `ts` starszy niż 365 dni od `generated` pliku `dynamic` EIPA; zakres 0,5–6 zł dla kWh i 0–3 zł dla min sprawdzany tylko dla wpisów, które są ceną energii lub opłatą (nie dla wpisów z efektem `session_fee`, `min_session_cost`, `ignore` — np. „Minimalna kwota sesji” ma `price` 0.00);
+- `suspect` lokalizacji: współrzędne poza 49,0–54,9 N / 14,1–24,2 E (także zamienione);
+- `operator_name` = `pool.operator_name`, jeśli jest (nadpisanie z EIPA, np. partner GreenWay), inaczej `operator.name`;
+- `opening_hours` kopiowane bez zmian (EIPA podaje „23:59”, schemat dopuszcza też „24:00”); pusta lista = brak danych;
+- `closed_until` zawsze `null` — w real-sample `closing_hours` jest zawsze puste, format nieznany;
+- stacja `suspended: true` zostaje na mapie (kontrakt nie ma pola na zawieszenie — do decyzji w WP2);
+- `address` = „ulica numer, kod miasto”; `province` z `station.location`.
+
+**Powód:** te szczegóły nie są opisane w PLAN; site-data musiała je jakoś rozstrzygnąć, a WP2 powinien je potwierdzić albo zmienić (wtedy `make fixtures`).
+
+## D-018 · 2026-12-06 · WP1 · Struktura `network_stats.json` i `quality.json`
+
+**Decyzja:** `network_stats.json`: `{generated_at, networks: {<id>: {AC|DC: {median_per_kwh, n_points, n_points_total}}}}`. Próbka = punkt sieci z jedną jednoznaczną, niepodejrzaną ceną energii ad hoc z EIPA dla danego prądu (po `literal_rules` i `kwh_variants`; bez `adhoc_override`, bo mediana opisuje dane EIPA). `quality.json`: `ok`, `force_publish`, `counts`, `filtered`, `suspect`, `shares_pct` (% punktów z ceną, ze statusem, zmapowanych; % zmapowanych operatorów), `previous` (porównanie z poprzednią publikacją albo `null`), `blockers`/`warnings` jako `{code, message}`, `unmapped_operators_top` (≤ 30). Schemat wymusza `ok = (blockers == [])`.
+
+**Powód:** PLAN §5 i §6 WP2 wymieniają zawartość, ale nie format.
+
+## D-019 · 2026-12-06 · WP1 · Semantyka silnika w pricing-cases (do potwierdzenia w WP4)
+
+**Decyzja (do potwierdzenia):** zapisana w `fixtures/pricing-cases.json` → `conventions` i w `tools/pricing_reference.py` (implementacja referencyjna, tylko testy). Najważniejsze:
+- model sesji: `minutes` = czas od podłączenia do odjazdu = czas ładowania, więc opłaty z `clock: charging_end` dają 0; okna `free_windows` liczone w czasie lokalnym od `start_local`; zaokrąglenie do `increment_min` w górę, potem `cap_pln`;
+- `sessionCost` = `null`, gdy cena jest zakresem (UI może policzyć koszt dla krańców zakresu);
+- remis specyficzności (dane niepoprawne) → pierwsza reguła w kolejności pliku + ostrzeżenie `rule_specificity_tie`;
+- `adhoc_override` zastępuje cenę bazową ad hoc także dla `same_as_adhoc`/`percent_of_adhoc`/`adhoc_plus`; taryfa `adhoc_override` nie jest osobną pozycją w rankingu;
+- `percent_of_tariff`: cena = cena taryfy bazowej dla tego samego punktu, prądu i złącza × (1 + value/100); opłaty i `session_fee` z własnej reguły;
+- break-even liczony tylko z ceny energii; `included_kwh` i `discount_cap_kwh` naraz są odrzucane przez walidator; dla mediany sieci abonament liczony na „punkcie wirtualnym” (stacja własna, bez puli, złącza i mocy);
+- ważność taryfy (`valid_from`/`valid_to`, włącznie) sprawdzana dla daty lokalnej Europe/Warsaw chwili `now`.
+
+**Powód:** PLAN §5 nie rozstrzyga tych szczegółów, a przypadki testowe muszą mieć jednoznaczne wyniki. Wyniki 55 przypadków policzono ręcznie (pole `calc`) i sprawdzono skryptem (test `importer/tests/test_pricing_cases.py`).
+
+## D-020 · 2026-12-06 · WP1 · `requirements-dev.txt` bez hashy, instalacja `--no-deps`
+
+**Decyzja:** przypinamy pełny zestaw zależności `jsonschema==4.26.0` (attrs 26.1.0, jsonschema-specifications 2025.9.1, referencing 0.37.0, rpds-py 2026.6.3, typing-extensions 4.16.0 dla Pythona < 3.13 — wersje zweryfikowane lokalnie), **bez** `--hash`. CI instaluje `pip install --no-deps --only-binary=:all: -r requirements-dev.txt` i uruchamia `make test` z `REQUIRE_JSONSCHEMA=1` (brak pakietu = błąd, nie pominięcie). Lokalnie bez `jsonschema` krok schematów i testy schematów są pomijane z komunikatem.
+
+**Powód:** środowisko WP1 nie ma dostępu do pypi.org, więc hashy plików wheel nie dało się ustalić wiarygodnie (D-005 przewidywał ich dodanie). `--require-hashes` wymaga hashy wszystkich pakietów, w tym `rpds-py` (wheel zależny od platformy). `--no-deps` gwarantuje, że nic nieprzypiętego nie zostanie doinstalowane, a `--only-binary` — że nic nie jest budowane ze źródeł. **Otwarte:** dodać hashe (np. `pip-compile --generate-hashes` z dostępem do PyPI) i przejść na `--require-hashes`.
+
+## D-021 · 2026-12-06 · WP1 · Zasady `importer/validate.py` ponad PLAN
+
+**Decyzja:** oprócz reguł z PLAN §6 WP1 walidator odrzuca: `own_operator_ids` spoza `eipa_operator_ids`; ten sam wzorzec nazwy w dwóch sieciach; operatora z `--operators`, którego nazwa pasuje do wzorców dwóch sieci (a jego id nie jest przypisane); flagi wpisane w wzorzec (`(?i)`); `base_tariff` = `adhoc` lub taryfa `adhoc_override`; taryfę `adhoc_override` z ceną zależną od ad hoc; dwie taryfy `adhoc_override` mogące dotyczyć tego samego punktu; `monthly_fee` ≠ 0 dla `payg`/`adhoc_override`; pusty przedział mocy; okno o zerowej długości; `to_min` ≤ `from_min`; `included_kwh` + `discount_cap_kwh` naraz; id taryfy `adhoc`. Wpisy `verified_by = "PRZYKŁAD"` dają ostrzeżenie (z `--strict` — błąd; przed publikacją prawdziwych danych warto go użyć). Opcje `--site-data` (spójność wyników importera) i `--pricing-cases` (dane osadzone w przypadkach testowych).
+
+**Powód:** każdy z tych błędów prowadzi do cichego złego wyniku silnika albo importera.
+
+## D-022 · 2026-12-06 · WP1 · Organizacja fixtures
+
+**Decyzja:**
+- `fixtures/eipa/synthetic/*.json` i `fixtures/site-data/*.json` są generowane jednym skryptem `fixtures/eipa/synthetic/generate.py` (deterministycznym) z modelu w kodzie oraz `data/networks.json` i `data/adhoc_interpretation.json`. Test sprawdza, że pliki są aktualne (`--check`); po zmianie tych dwóch plików danych (np. w WP8) trzeba uruchomić `make fixtures`.
+- `fixtures/eipa/perf/generate.py` tworzy ~6 100 baz / ~15 300 punktów do `fixtures/eipa/perf/out/` (w `.gitignore`), liczby jak w `report.json` (PLAN §6 WP1 podaje ~8 tys. / ~14 tys. — przyjęto liczby z prawdziwego pobrania).
+- `fixtures/pricing-cases.json` ma własną, zamrożoną kopię sieci, interpretacji i taryf (`shared`) + taryfy testowe, żeby zmiany danych w WP8 nie zmieniały oczekiwanych wyników. Ta sama kopia jest bazą dla celowo zepsutych przykładów w `importer/tests/invalid/`.
+
+**Powód:** spójność fixtures z kontraktem bez ręcznego utrzymywania kilku kopii.
