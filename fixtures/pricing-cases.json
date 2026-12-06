@@ -4,14 +4,14 @@
   "conventions": {
     "call": "priceForPoint — pola expected.price odpowiadają wynikowi priceForPoint (§5) rozszerzonemu o min_session_cost; expected.session_cost = sessionCost(wynik, input.session); expected.minutes — gdy input.session.minutes = null, czas liczony z kWh (§5: kwh / min(moc złącza, car_power_kw) × 60 × k, k = 1.25 DC / 1.05 AC). breakEvenKwhPerMonth — expected.break_even_kwh (null = nigdy się nie opłaca).",
     "input": "pool = właściwości Feature ze stations.json (pool_id, network_id, operator_id); point = punkt (currents, connectors); connector = złącze, dla którego liczymy (para prąd + złącze z §4.6); adhoc = wpisy z dynamic.json (§4.3) dla punktu; tariff_id = id taryfy z shared.tariffs + cases[].tariffs albo \"adhoc\" (taryfa syntetyczna); now = chwila (UTC), ważność taryfy liczona dla daty lokalnej Europe/Warsaw; session.start_local = czas lokalny Europe/Warsaw (bez strefy).",
-    "tariffs": "Dostępne taryfy = shared.tariffs + cases[].tariffs. cases[].data_valid = false oznacza dane celowo niepoprawne (validate.py je odrzuca) — przypadek sprawdza tylko zachowanie obronne silnika.",
+    "tariffs": "Dostępne taryfy = shared.tariffs + cases[].tariffs. cases[].data_valid = false oznacza dane celowo niepoprawne (validate.py je odrzuca) — przypadek sprawdza tylko zachowanie obronne silnika. Cykl percent_of_tariff albo brak taryfy bazowej (dane niepoprawne) ⇒ taryfa niedostępna z reason base_tariff_unavailable (bez wyjątku).",
     "own_station": "Stacja własna = operator_id punktu ∈ own_operator_ids sieci network_id (shared.networks).",
     "unavailable": "available=false ⇒ per_kwh=null, per_kwh_range=null, time_fees=[], session_fee=null, min_session_cost=null, warnings=[], rule_id = id dopasowanej reguły albo null.",
     "time_fees": "Kolejność: opłaty z reguły taryfy (source \"tariff\"), potem opłaty ad hoc (source \"adhoc\"): najpierw przypięte do ceny energii (literal_rules time_fee na wpisie kWh), potem z wpisów unit=min w kolejności dynamic.json. Opłata \"unknown\" nie trafia do listy — ustawia reason adhoc_time_fee_uninterpreted.",
-    "session_cost": "kwh × per_kwh + session_fee + Σ opłat czasowych, potem max(·, min_session_cost). Opłata: minuty [from_min, min(minutes, to_min)) od startu sesji, minus minuty w free_windows (czas lokalny, okna mogą przechodzić przez północ), zaokrąglenie w górę do increment_min, × per_min, potem min(·, cap_pln). clock = charging_end ⇒ 0 (model: auto odjeżdża po zakończeniu ładowania). per_kwh = null (zakres lub niedostępna) ⇒ null.",
+    "session_cost": "kwh × per_kwh + session_fee + Σ opłat czasowych, potem max(·, min_session_cost). Opłata: minuty [from_min, min(minutes, to_min)) od startu sesji, minus minuty w free_windows (czas lokalny Europe/Warsaw, okna mogą przechodzić przez północ; minuty sesji to czas rzeczywisty, więc w noc zmiany czasu okno trwa godzinę krócej lub dłużej; godzina lokalna nieistniejąca lub podwójna — jak zoneinfo z fold=0: przesunięcie sprzed zmiany, pierwsze wystąpienie), zaokrąglenie w górę do increment_min, × per_min, potem min(·, cap_pln). clock = charging_end ⇒ 0 (model: auto odjeżdża po zakończeniu ładowania). per_kwh = null (zakres lub niedostępna) ⇒ null.",
     "warnings": "Lista posortowana alfabetycznie, bez powtórzeń. Ostrzeżenia ceny ad hoc (adhoc_multiple_kwh_prices, adhoc_suspect dla użytej ceny/opłaty startowej, adhoc_literal_uninterpreted, adhoc_literal_rule_unknown, adhoc_unknown_unit, adhoc_variant_strategy_applied, adhoc_overridden) przechodzą do taryf liczonych od ceny ad hoc (same_as_adhoc, percent_of_adhoc, adhoc_plus); ostrzeżenia opłat (adhoc_suspect dla użytej opłaty minutowej, adhoc_variant_fees_ambiguous) — do taryf z adhoc_time_fees = inherit; percent_of_tariff dziedziczy ostrzeżenia taryfy bazowej; rule_specificity_tie — remis reguł (dane niepoprawne).",
     "adhoc": "Taryfa syntetyczna \"adhoc\": jeśli ważna taryfa kind = adhoc_override ma pasującą regułę dla (punkt, prąd, złącze) — cena z tej reguły (rule_id = id reguły, ostrzeżenie adhoc_overridden, session_fee z reguły; opłaty ad hoc z EIPA tylko przy adhoc_time_fees = inherit). Inaczej interpretacja EIPA wg adhoc_interpretation.json (§4.5). Ta sama cena bazowa ad hoc jest używana przez same_as_adhoc / percent_of_adhoc / adhoc_plus.",
-    "break_even": "fee = monthly_fee, b = cena baseline za kWh, s = cena abonamentu za kWh (ta sama para punkt/prąd/złącze). Bez limitów: fee / (b − s), gdy b > s, inaczej null. discount_cap_kwh = C: wynik jak wyżej, ale null, gdy > C. included_kwh = I: fee / b, gdy fee ≤ I × b; inaczej (fee − I × s) / (b − s), gdy b > s; inaczej null. Opłaty czasowe i startowe pomijane. Kontekst network_median: b = median_per_kwh; s liczone dla punktu wirtualnego (sieć network_id, stacja własna, bez pool_id i złącza — reguły z pool_ids, connector_types lub przedziałem mocy nie pasują; cena ad hoc = mediana)."
+    "break_even": "fee = monthly_fee, b = cena baseline za kWh, s = cena abonamentu za kWh (ta sama para punkt/prąd/złącze). Bez limitów: fee / (b − s), gdy b > s, inaczej null. discount_cap_kwh = C: wynik jak wyżej, ale null, gdy > C. included_kwh = I: fee / b, gdy fee ≤ I × b; inaczej (fee − I × s) / (b − s), gdy b > s; inaczej null. Opłaty czasowe i startowe pomijane. Kontekst network_median: b = median_per_kwh, gdy baseline = adhoc (inna taryfa jako baseline — jej cena na tym samym punkcie wirtualnym); s liczone dla punktu wirtualnego (sieć network_id, stacja własna, bez pool_id i złącza — reguły z pool_ids, connector_types lub przedziałem mocy nie pasują; cena ad hoc = mediana)."
   },
   "shared": {
     "networks": [
@@ -6009,6 +6009,451 @@
         "break_even_kwh": 12.518796992481203
       },
       "calc": "9.99 / (2.85 − 2.052) = 12.5187…"
+    },
+    {
+      "id": "dst-spring-forward-window",
+      "title": "Zmiana czasu na letni (29.03.2026, 02:00 → 03:00): minuty sesji to czas rzeczywisty, okno 00:00–04:00 trwa tej nocy 180 min",
+      "covers": [
+        "free_window_dst",
+        "free_window_midnight"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9002,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-dst-window",
+        "now": "2026-03-29T12:00:00Z",
+        "session": {
+          "kwh": 10,
+          "minutes": 240,
+          "start_local": "2026-03-29T00:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.0,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "time",
+              "per_min": 0.1,
+              "from_min": 0,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "00:00",
+                  "to": "04:00"
+                }
+              ],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 16.0
+      },
+      "calc": "10 × 1.00 = 10.00; start 00:00 CET (23:00 UTC), koniec po 240 min rzeczywistych = 05:00 CEST; okno 00:00 CET–04:00 CEST = 180 min bez opłaty; płatne 60 min × 0.10 = 6.00; razem 16.00 (bez uwzględnienia DST: 0 min płatnych, 10.00)",
+      "tariffs": [
+        {
+          "id": "test-dst-window",
+          "provider": "Test",
+          "name": "test-dst-window",
+          "kind": "payg",
+          "monthly_fee": 0,
+          "currency": "PLN",
+          "prices_include_vat": true,
+          "included_kwh": null,
+          "discount_cap_kwh": null,
+          "trial_months": 0,
+          "min_commitment_months": 0,
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "source_url": "https://example.invalid/test",
+          "source_type": "website",
+          "verified_at": "2026-12-06",
+          "verified_by": "TEST",
+          "notes": "Taryfa testowa (pricing-cases).",
+          "rules": [
+            {
+              "id": "all",
+              "match": {
+                "networks": "*",
+                "own_stations_only": false,
+                "pool_ids": null,
+                "connector_types": null,
+                "current": "any",
+                "power_kw_min": null,
+                "power_kw_max": null,
+                "exclude_pool_ids": [],
+                "schedule": null
+              },
+              "energy": {
+                "type": "fixed_per_kwh",
+                "value": 1.0
+              },
+              "session_fee": 0,
+              "time_fees": [
+                {
+                  "kind": "time",
+                  "per_min": 0.1,
+                  "from_min": 0,
+                  "to_min": null,
+                  "clock": "session_start",
+                  "increment_min": 1,
+                  "cap_pln": null,
+                  "free_windows": [
+                    {
+                      "from": "00:00",
+                      "to": "04:00"
+                    }
+                  ]
+                }
+              ],
+              "adhoc_time_fees": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dst-fall-back-window",
+      "title": "Zmiana czasu na zimowy (25.10.2026, 03:00 → 02:00): okno 00:00–03:00 trwa tej nocy 240 min",
+      "covers": [
+        "free_window_dst",
+        "free_window_midnight"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9002,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-dst-window",
+        "now": "2026-10-25T12:00:00Z",
+        "session": {
+          "kwh": 10,
+          "minutes": 300,
+          "start_local": "2026-10-25T00:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.0,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "time",
+              "per_min": 0.1,
+              "from_min": 0,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "00:00",
+                  "to": "03:00"
+                }
+              ],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 16.0
+      },
+      "calc": "10 × 1.00 = 10.00; start 00:00 CEST (22:00 UTC), koniec po 300 min = 03:00 UTC = 04:00 CET; okno 00:00 CEST–03:00 CET = 240 min bez opłaty; płatne 60 min × 0.10 = 6.00; razem 16.00 (bez uwzględnienia DST: 120 min płatnych, 22.00)",
+      "tariffs": [
+        {
+          "id": "test-dst-window",
+          "provider": "Test",
+          "name": "test-dst-window",
+          "kind": "payg",
+          "monthly_fee": 0,
+          "currency": "PLN",
+          "prices_include_vat": true,
+          "included_kwh": null,
+          "discount_cap_kwh": null,
+          "trial_months": 0,
+          "min_commitment_months": 0,
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "source_url": "https://example.invalid/test",
+          "source_type": "website",
+          "verified_at": "2026-12-06",
+          "verified_by": "TEST",
+          "notes": "Taryfa testowa (pricing-cases).",
+          "rules": [
+            {
+              "id": "all",
+              "match": {
+                "networks": "*",
+                "own_stations_only": false,
+                "pool_ids": null,
+                "connector_types": null,
+                "current": "any",
+                "power_kw_min": null,
+                "power_kw_max": null,
+                "exclude_pool_ids": [],
+                "schedule": null
+              },
+              "energy": {
+                "type": "fixed_per_kwh",
+                "value": 1.0
+              },
+              "session_fee": 0,
+              "time_fees": [
+                {
+                  "kind": "time",
+                  "per_min": 0.1,
+                  "from_min": 0,
+                  "to_min": null,
+                  "clock": "session_start",
+                  "increment_min": 1,
+                  "cap_pln": null,
+                  "free_windows": [
+                    {
+                      "from": "00:00",
+                      "to": "03:00"
+                    }
+                  ]
+                }
+              ],
+              "adhoc_time_fees": "ignore"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "percent-of-tariff-cycle",
+      "title": "Cykl percent_of_tariff (dane niepoprawne — validate.py je odrzuca): taryfa niedostępna, bez wyjątku",
+      "covers": [
+        "percent_of_tariff_cycle"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9002,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-cycle-a",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": "base_tariff_unavailable",
+          "warnings": []
+        }
+      },
+      "calc": "test-cycle-a → test-cycle-b → test-cycle-a: base_tariff_unavailable, rule_id reguły taryfy pytanej",
+      "tariffs": [
+        {
+          "id": "test-cycle-a",
+          "provider": "Test",
+          "name": "test-cycle-a",
+          "kind": "payg",
+          "monthly_fee": 0,
+          "currency": "PLN",
+          "prices_include_vat": true,
+          "included_kwh": null,
+          "discount_cap_kwh": null,
+          "trial_months": 0,
+          "min_commitment_months": 0,
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "source_url": "https://example.invalid/test",
+          "source_type": "website",
+          "verified_at": "2026-12-06",
+          "verified_by": "TEST",
+          "notes": "Taryfa testowa (pricing-cases).",
+          "rules": [
+            {
+              "id": "all",
+              "match": {
+                "networks": "*",
+                "own_stations_only": false,
+                "pool_ids": null,
+                "connector_types": null,
+                "current": "any",
+                "power_kw_min": null,
+                "power_kw_max": null,
+                "exclude_pool_ids": [],
+                "schedule": null
+              },
+              "energy": {
+                "type": "percent_of_tariff",
+                "base_tariff": "test-cycle-b",
+                "value": -10
+              },
+              "session_fee": 0,
+              "time_fees": [],
+              "adhoc_time_fees": "ignore"
+            }
+          ]
+        },
+        {
+          "id": "test-cycle-b",
+          "provider": "Test",
+          "name": "test-cycle-b",
+          "kind": "payg",
+          "monthly_fee": 0,
+          "currency": "PLN",
+          "prices_include_vat": true,
+          "included_kwh": null,
+          "discount_cap_kwh": null,
+          "trial_months": 0,
+          "min_commitment_months": 0,
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "source_url": "https://example.invalid/test",
+          "source_type": "website",
+          "verified_at": "2026-12-06",
+          "verified_by": "TEST",
+          "notes": "Taryfa testowa (pricing-cases).",
+          "rules": [
+            {
+              "id": "all-b",
+              "match": {
+                "networks": "*",
+                "own_stations_only": false,
+                "pool_ids": null,
+                "connector_types": null,
+                "current": "any",
+                "power_kw_min": null,
+                "power_kw_max": null,
+                "exclude_pool_ids": [],
+                "schedule": null
+              },
+              "energy": {
+                "type": "percent_of_tariff",
+                "base_tariff": "test-cycle-a",
+                "value": 10
+              },
+              "session_fee": 0,
+              "time_fees": [],
+              "adhoc_time_fees": "ignore"
+            }
+          ]
+        }
+      ],
+      "data_valid": false
+    },
+    {
+      "id": "break-even-network-median-vs-tariff",
+      "title": "Próg dla mediany sieci, baseline = inna taryfa (GreenWay MAX vs STANDARD) — baseline liczony na punkcie wirtualnym, nie mediana",
+      "covers": [
+        "break_even",
+        "network_median"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "greenway-max",
+        "baseline_id": "greenway-standard",
+        "context": {
+          "network_median": {
+            "network_id": "greenway",
+            "current": "DC",
+            "median_per_kwh": 3.25
+          }
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 44.93258426966292
+      },
+      "calc": "39.99 / (2.99 − 2.10) = 44.9325…"
     }
   ]
 }

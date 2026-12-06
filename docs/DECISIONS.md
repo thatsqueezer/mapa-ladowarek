@@ -178,3 +178,16 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 - `fixtures/pricing-cases.json` ma własną, zamrożoną kopię sieci, interpretacji i taryf (`shared`) + taryfy testowe, żeby zmiany danych w WP8 nie zmieniały oczekiwanych wyników. Ta sama kopia jest bazą dla celowo zepsutych przykładów w `importer/tests/invalid/`.
 
 **Powód:** spójność fixtures z kontraktem bez ręcznego utrzymywania kilku kopii.
+
+## D-023 · 2026-12-06 · Potwierdzenie D-019 i korekty semantyki silnika (WP4)
+
+**Decyzja:** WP4 potwierdza semantykę z D-019 (55 pierwotnych przypadków `fixtures/pricing-cases.json` bez zmian oczekiwanych wyników) z czterema korektami, wprowadzonymi jednocześnie w `tools/pricing_reference.py` i `web/pricing.js`:
+
+1. **`free_windows` a zmiana czasu.** Implementacja referencyjna liczyła okna na „gołym” czasie lokalnym (start + minuty jako godzina na zegarze), więc w noc zmiany czasu myliła się o godzinę. Teraz minuty sesji to czas rzeczywisty, a okna (godziny lokalne Europe/Warsaw) są zamieniane na chwile w czasie z uwzględnieniem DST: okno 22:00–08:00 trwa w marcu 9 h, w październiku 11 h. Godzina lokalna, która nie istnieje (wiosną 02:00–03:00), dostaje przesunięcie sprzed zmiany, a godzina podwójna (jesienią 02:00–03:00) oznacza pierwsze wystąpienie. To ta sama reguła co `zoneinfo` z `fold=0` w Pythonie. Nowe przypadki: `dst-spring-forward-window`, `dst-fall-back-window`.
+2. **Cykl `percent_of_tariff` albo brak taryfy bazowej** (dane niepoprawne, `validate.py` je odrzuca). Wcześniej był wyjątek, teraz taryfa jest niedostępna z `reason: "base_tariff_unavailable"` i `rule_id` swojej reguły. Silnik w przeglądarce nie może wywrócić całej mapy przez jeden błędny wpis. Nowy przypadek: `percent-of-tariff-cycle` (`data_valid: false`).
+3. **Break-even dla mediany sieci z baseline innym niż `adhoc`.** Implementacja referencyjna ignorowała `baseline_id` i zawsze porównywała z medianą ad hoc, więc np. „MAX vs STANDARD” dawało wynik „MAX vs ad hoc”. Teraz baseline `adhoc` = mediana (bez zmian), a inna taryfa jest liczona na tym samym punkcie wirtualnym co abonament. Nowy przypadek: `break-even-network-median-vs-tariff`.
+4. **Opłata czasowa bez stawki** (efekt `time_fee` na wpisie kWh bez `params.per_min`, co `validate.py` odrzuca) jest traktowana jak opłata nieinterpretowana (`reason: "adhoc_time_fee_uninterpreted"`), a nie jako błąd albo `NaN`.
+
+Opis w `conventions` (`session_cost`, `break_even`, `tariffs`) zaktualizowany. `pricing_reference.py` dostał CLI (`python3 tools/pricing_reference.py < partia.json`), z którego korzysta test zgodności JS↔Python (`web/tests/pricing-parity.test.js`).
+
+**Powód:** PLAN §4.0 wymaga okien w czasie Europe/Warsaw z uwzględnieniem DST. PLAN §5 każe chronić rekurencję przed cyklem. Break-even ma porównywać abonament z wybranym baseline. Pierwotne przypadki tych sytuacji nie obejmowały, dlatego ich wyniki się nie zmieniły.
