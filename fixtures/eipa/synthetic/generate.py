@@ -10,29 +10,23 @@ Writes:
   EXACTLY the format of fixtures/eipa/real-sample (same keys and types: prices
   as strings, `dictionary` without the `data` wrapper, timestamps with offsets);
 * fixtures/site-data/{stations,dynamic,meta,network_stats,quality}.json —
-  the output the importer (WP2) should produce for these inputs, using
-  data/networks.json and data/adhoc_interpretation.json. This is the
-  contract example for the frontend (WP5).
+  the output of the importer (importer.main.run_full, WP2) for these inputs,
+  using data/networks.json and data/adhoc_interpretation.json, with the
+  import time fixed to IMPORT_AT. This is the contract example for the
+  frontend (WP5); the importer is the single source of truth for it.
 
-The site-data part is a simplified reference transform written for WP1; the
-real importer is WP2. Rules it follows that WP2 still has to confirm are
-listed in docs/DECISIONS.md (D-016 … D-019). Standard library only;
-deterministic (no clock, no randomness).
+Standard library only; deterministic (no clock, no randomness).
 """
 
 import argparse
 import json
-import math
 import os
-import statistics
 import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, REPO)
 
-from importer import adhoc  # noqa: E402
-from importer.validate import match_operator  # noqa: E402
-from tools import pricing_reference as ref  # noqa: E402
+from importer import main as importer_main  # noqa: E402
 
 EIPA_DIR = os.path.join(REPO, "fixtures", "eipa", "synthetic")
 SITE_DIR = os.path.join(REPO, "fixtures", "site-data")
@@ -42,18 +36,7 @@ GEN_STATIC = "2026-12-06T10:35:06+01:00"
 GEN_OTHER = "2026-12-06T10:40:07+01:00"
 IMPORT_AT = "2026-12-06T09:50:00Z"
 
-# Sanity thresholds (WP2 owns the real values in importer/config.py).
-KWH_RANGE = (0.5, 6.0)
-MIN_RANGE = (0.0, 3.0)
-MAX_PRICE_AGE_DAYS = 365
-POLAND_LAT = (49.0, 54.9)
-POLAND_LON = (14.1, 24.2)
-SEPARATE_STATION_M = 200
-
-# EIPA connector_interface id -> site-data connector type (D-016).
-INTERFACE_TYPE = {29: "CCS2", 30: "CCS1", 11: "CHAdeMO", 10: "Type2", 17: "Type2", 19: "Type1", 20: "Type1",
-                  25: "Tesla", 21: "IEC309", 22: "IEC309", 35: "IEC309", 36: "MCS"}
-INTERFACE_TYPE.update({i: "Domestic" for i in (1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14)})
+# Interfaces for which the synthetic `charging_solutions` get a DC mode.
 DC_INTERFACES = {29, 30, 11, 35, 36}
 
 FULL_WEEK = [{"weekday": d, "from_time": "00:00", "to_time": "23:59"} for d in range(1, 8)]
@@ -336,202 +319,6 @@ def eipa_files():
 
 
 # --------------------------------------------------------------------------
-# reference transform -> site-data (§4.2, §4.3, meta, network_stats, quality)
-# --------------------------------------------------------------------------
-
-def haversine_m(lat1, lon1, lat2, lon2):
-    r = 6371000.0
-    p1, p2 = math.radians(lat1), math.radians(lat2)
-    dp, dl = p2 - p1, math.radians(lon2 - lon1)
-    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
-    return 2 * r * math.asin(math.sqrt(a))
-
-
-def location_suspect(lat, lon):
-    return not (POLAND_LAT[0] <= lat <= POLAND_LAT[1] and POLAND_LON[0] <= lon <= POLAND_LON[1])
-
-
-def point_out(point, modes):
-    """EIPA point -> §4.2 point (None when it has no electric connector)."""
-    connectors = point.get("connectors") or []
-    if not connectors:
-        return None
-    mode_currents = {("DC" if "DC" in modes[s["mode"]] else "AC") for s in point.get("charging_solutions") or [] if s["mode"] in modes}
-    out = []
-    for c in connectors:
-        iface = c["interfaces"][0]
-        if len(mode_currents) == 1:
-            current = next(iter(mode_currents))
-        elif iface in DC_INTERFACES or (not mode_currents and INTERFACE_TYPE.get(iface) == "Type2" and (c.get("power") or 0) > 43):
-            current = "DC"
-        else:
-            current = "AC"
-        out.append({"type": INTERFACE_TYPE.get(iface, "Other"), "current": current, "power_kw": c.get("power"),
-                    "cable_attached": c.get("cable_attached")})
-    currents = sorted({c["current"] for c in out})
-    max_power = {cur: max((c["power_kw"] for c in out if c["current"] == cur and c["power_kw"] is not None), default=None) for cur in currents}
-    return {"id": point["id"], "currents": currents, "max_power_kw": max_power, "connectors": out}
-
-
-def adhoc_out(prices, interp, network_id, operator_id, now, counters):
-    lit_rules = interp["literal_rules"]
-    effects = {r["id"]: r["effect"]["type"] for r in lit_rules}
-    usable = []
-    for entry in prices:
-        if entry.get("price") is None:
-            counters["prices_null"] += 1
-        elif entry.get("unit") not in ("kWh", "min", None):
-            counters["prices_other_unit"] += 1
-        else:
-            usable.append(entry)
-    mode, window = adhoc.current_price_settings(interp, network_id, operator_id)
-    current = adhoc.select_current_prices(usable, mode, window)
-    counters["prices_history_dropped"] += len(usable) - len(current)
-    out = []
-    for entry in current:
-        value = float(entry["price"])
-        unit = entry.get("unit")
-        literal = adhoc.normalize_literal(entry.get("literal"))
-        rule_id, params = adhoc.match_literal(lit_rules, literal, unit, network_id, operator_id)
-        ts = adhoc.parse_eipa_ts(entry["ts"])
-        suspect = (now - ts).days > MAX_PRICE_AGE_DAYS
-        role = effects.get(rule_id)
-        if role not in ("session_fee", "min_session_cost", "ignore"):
-            low, high = KWH_RANGE if unit == "kWh" else MIN_RANGE
-            if unit in ("kWh", "min") and not low <= value <= high:
-                suspect = True
-        item = {"price": value, "unit": unit, "literal": literal, "ts": adhoc.to_utc_z(entry["ts"]), "suspect": suspect}
-        if rule_id is not None:
-            item["lit_rule"] = rule_id
-            item["params"] = params
-        out.append(item)
-        counters["suspect_prices"] += suspect
-    return out
-
-
-def site_data(files, networks, interp):
-    modes = {m["id"]: m["name"] for m in files["dictionary"]["charging_mode"]}
-    ops = {o["id"]: o for o in files["operator"]["data"]}
-    pools = {p["id"]: p for p in files["pool"]["data"]}
-    stations_by_pool = {}
-    for s in files["station"]["data"]:
-        stations_by_pool.setdefault(s["pool_id"], []).append(s)
-    points_by_station = {}
-    for p in files["point"]["data"]:
-        points_by_station.setdefault(p["station_id"], []).append(p)
-    dyn = {d["point_id"]: d for d in files["dynamic"]["data"]}
-    point_ids_all = {p["id"] for p in files["point"]["data"]}
-    now = adhoc.parse_eipa_ts(files["dynamic"]["generated"])
-    counters = {"prices_null": 0, "prices_other_unit": 0, "prices_history_dropped": 0, "suspect_prices": 0,
-                "non_electric_stations": 0, "points_without_electric_connector": 0,
-                "orphans": sum(1 for d in files["dynamic"]["data"] if d["point_id"] not in point_ids_all)}
-    features, dyn_out = [], {}
-    pool_count = station_count = 0
-    op_points = {}
-
-    for pool in files["pool"]["data"]:
-        op = ops.get(pool["operator_id"], {})
-        network_id = match_operator(networks, pool["operator_id"], op.get("name"))
-        groups = {"pool": []}
-        for s in stations_by_pool.get(pool["id"], []):
-            if s["type"] != "E":
-                counters["non_electric_stations"] += 1
-                continue
-            far = haversine_m(pool["latitude"], pool["longitude"], s["latitude"], s["longitude"]) > SEPARATE_STATION_M
-            groups.setdefault(("station", s["id"]) if far else "pool", []).append(s)
-        used_pool = False
-        for key, sts in groups.items():
-            pts = []
-            for s in sts:
-                for p in points_by_station.get(s["id"], []):
-                    out = point_out(p, modes)
-                    if out is None:
-                        counters["points_without_electric_connector"] += 1
-                        continue
-                    pts.append(out)
-                    d = dyn.get(p["id"], {})
-                    status = d.get("status")
-                    dyn_out[str(p["id"])] = {
-                        "availability": status["availability"] if status else None,
-                        "status": status["status"] if status else None,
-                        "status_ts": adhoc.to_utc_z(status["ts"]) if status else None,
-                        "adhoc": adhoc_out(d.get("prices") or [], interp, network_id, pool["operator_id"], now, counters),
-                    }
-            if not pts:
-                continue
-            used_pool = True
-            station_count += len(sts)
-            op_points[pool["operator_id"]] = op_points.get(pool["operator_id"], 0) + len(pts)
-            if key == "pool":
-                fid, kind, lat, lon = pool["id"], "pool", pool["latitude"], pool["longitude"]
-            else:
-                fid, kind, lat, lon = key[1], "station", sts[0]["latitude"], sts[0]["longitude"]
-            house = pool.get("house_number") or ""
-            address = f"{pool.get('street') or ''} {house}{pool.get('house_number_addition') or ''}".strip()
-            address = f"{address}, {pool.get('postal_code') or ''} {pool.get('city') or ''}".strip(", ")
-            features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [lon, lat]}, "properties": {
-                "id": fid, "kind": kind, "pool_id": pool["id"], "station_ids": [s["id"] for s in sts], "name": pool["name"],
-                "address": address or None, "city": pool.get("city"), "province": sts[0]["location"].get("province"),
-                "operator_id": pool["operator_id"], "operator_name": pool.get("operator_name") or op.get("name"),
-                "network_id": network_id, "directions": pool.get("accessibility"),
-                "opening_hours": [{"weekday": h["weekday"], "from": h["from_time"], "to": h["to_time"]} for h in pool["operating_hours"]],
-                "closed_until": None, "suspect": location_suspect(lat, lon), "points": pts}})
-        pool_count += used_pool
-
-    stations = {"type": "FeatureCollection", "features": features}
-    dynamic = {"points": dyn_out}
-    meta = {"stations_generated_at": IMPORT_AT, "dynamic_generated_at": IMPORT_AT, "source": "EIPA (UDT)",
-            "eipa_generated": {name: files[name]["generated"] for name in ("operator", "pool", "station", "point", "dynamic")}}
-
-    # network_stats: one unambiguous, non-suspect EIPA energy price per point and current.
-    stats = {}
-    for net in networks["networks"]:
-        stats[net["id"]] = {cur: {"samples": [], "total": 0} for cur in ("AC", "DC")}
-    for f in features:
-        props = f["properties"]
-        if props["network_id"] is None:
-            continue
-        ctx = {"pool_id": props["pool_id"], "network_id": props["network_id"], "operator_id": props["operator_id"]}
-        for p in props["points"]:
-            ctx["currents"] = p["currents"]
-            for cur in p["currents"]:
-                bucket = stats[props["network_id"]][cur]
-                bucket["total"] += 1
-                res = ref.resolve_eipa_adhoc(ctx, cur, dyn_out[str(p["id"])]["adhoc"], interp)
-                if res["per_kwh"] is not None and ref.W_SUSPECT not in res["w_energy"]:
-                    bucket["samples"].append(res["per_kwh"])
-    network_stats = {"generated_at": IMPORT_AT, "networks": {
-        net: {cur: {"median_per_kwh": statistics.median(b["samples"]) if b["samples"] else None,
-                    "n_points": len(b["samples"]), "n_points_total": b["total"]} for cur, b in curs.items()}
-        for net, curs in stats.items()}}
-
-    n_points = len(dyn_out)
-    with_price = sum(1 for v in dyn_out.values() if any(e["unit"] == "kWh" for e in v["adhoc"]))
-    with_status = sum(1 for v in dyn_out.values() if v["status"] is not None)
-    mapped_points = sum(len(f["properties"]["points"]) for f in features if f["properties"]["network_id"])
-    operators = sorted(op_points)
-    mapped_ops = [o for o in operators if match_operator(networks, o, ops.get(o, {}).get("name"))]
-    unmapped = sorted((o for o in operators if o not in mapped_ops), key=lambda o: (-op_points[o], o))
-    pct = lambda a, b: round(100 * a / b, 2) if b else None  # noqa: E731
-    quality = {
-        "generated_at": IMPORT_AT, "ok": True, "force_publish": False,
-        "counts": {"features": len(features), "pools": pool_count, "stations": station_count, "points": n_points,
-                   "points_with_adhoc_price": with_price, "points_with_status": with_status,
-                   "operators": len(operators), "operators_mapped": len(mapped_ops)},
-        "filtered": {k: counters[k] for k in ("non_electric_stations", "points_without_electric_connector", "prices_null",
-                                              "prices_other_unit", "prices_history_dropped", "orphans")},
-        "suspect": {"locations": sum(f["properties"]["suspect"] for f in features), "prices": counters["suspect_prices"]},
-        "shares_pct": {"points_with_adhoc_price": pct(with_price, n_points), "points_with_status": pct(with_status, n_points),
-                       "points_mapped": pct(mapped_points, n_points), "operators_mapped": pct(len(mapped_ops), len(operators))},
-        "previous": None,
-        "blockers": [],
-        "warnings": [{"code": "no_previous", "message": "Brak poprzedniej publikacji (--previous-dir) — porównanie liczby lokalizacji pominięte."}],
-        "unmapped_operators_top": [{"operator_id": o, "name": ops.get(o, {}).get("name"), "points": op_points[o]} for o in unmapped[:30]],
-    }
-    return {"stations": stations, "dynamic": dynamic, "meta": meta, "network_stats": network_stats, "quality": quality}
-
-
-# --------------------------------------------------------------------------
 # main
 # --------------------------------------------------------------------------
 
@@ -548,7 +335,7 @@ def build():
         interp = json.load(handle)
     files = eipa_files()
     outputs = {os.path.join(EIPA_DIR, f"{name}.json"): render(name, data) for name, data in files.items()}
-    for name, data in site_data(files, networks, interp).items():
+    for name, data in importer_main.run_full(files, networks, interp, IMPORT_AT).items():
         outputs[os.path.join(SITE_DIR, f"{name}.json")] = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
     return outputs
 

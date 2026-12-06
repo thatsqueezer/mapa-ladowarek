@@ -250,12 +250,16 @@ def resolve_eipa_adhoc(ctx, current, entries, interpretation):
         fee = item["fee"]
         if fee == "rules":
             fee = min_rule_fee(ctx, current, item["price"], interpretation)
-        if fee is None:
+        if fee is None or fee["per_min"] is None:
             unknown = True
             continue
         fees.append(fee)
         if item["suspect"]:
             w_fees.add(W_SUSPECT)
+    # Defensive: a time fee pinned to a kWh price without a rate (validate.py rejects such rules).
+    if any(fee["per_min"] is None for fee in fees):
+        fees = [fee for fee in fees if fee["per_min"] is not None]
+        unknown = True
 
     my_sessions = [s for s in sessions if s["current"] in (None, current)]
     my_minimums = [m for m in minimums if m["current"] in (None, current)]
@@ -342,8 +346,6 @@ def price_for_point(ctx, current, connector, entries, tariff_id, opts, _stack=()
         }
 
     tariff = opts["tariffs_by_id"][tariff_id]
-    if tariff_id in _stack:
-        raise ValueError(f"cykl percent_of_tariff: {' → '.join(_stack + (tariff_id,))}")
     if not tariff_valid(tariff, opts["now"]):
         return unavailable(R_NOT_VALID)
     rule, tie = select_rule(tariff, ctx, current, connector, opts["networks_by_id"])
@@ -380,7 +382,12 @@ def price_for_point(ctx, current, connector, entries, tariff_id, opts, _stack=()
             rng = {"min": transform(base["per_kwh_range"]["min"]), "max": transform(base["per_kwh_range"]["max"])}
         warnings |= base["w_energy"]
     elif etype == "percent_of_tariff":
-        sub = price_for_point(ctx, current, connector, entries, energy["base_tariff"], opts, _stack + (tariff_id,))
+        base_id = energy["base_tariff"]
+        # A cycle (validation error, WP1) or a missing base tariff makes the
+        # tariff unavailable instead of raising (D-023).
+        if base_id in _stack + (tariff_id,) or (base_id != "adhoc" and base_id not in opts["tariffs_by_id"]):
+            return unavailable(R_BASE, rule["id"])
+        sub = price_for_point(ctx, current, connector, entries, base_id, opts, _stack + (tariff_id,))
         if not sub["available"]:
             return unavailable(R_BASE, rule["id"])
         factor = 1 + energy["value"] / 100
@@ -416,27 +423,47 @@ def estimate_minutes(kwh, connector_power_kw, car_power_kw, current, k=None):
 
 
 def _parse_local(text):
-    return dt.datetime.fromisoformat(text)
+    value = dt.datetime.fromisoformat(text)
+    if value.tzinfo is not None:
+        raise ValueError(f"start_local musi być czasem lokalnym bez strefy: {text!r}")
+    return value
+
+
+def _local_to_epoch_min(naive):
+    """Warsaw wall clock -> real time in epoch minutes (fold=0: an ambiguous
+    autumn time is its first occurrence, a non-existent spring time uses the
+    offset from before the change)."""
+    return naive.replace(tzinfo=WARSAW).timestamp() / 60
+
+
+def _epoch_min_to_local_date(minutes):
+    return dt.datetime.fromtimestamp(minutes * 60, WARSAW).date()
 
 
 def _minutes_in_windows(start_local, offset_from, offset_to, windows):
-    """Minutes of [start+offset_from, start+offset_to) whose wall-clock time
-    falls into any window. Windows are HH:MM-HH:MM, may cross midnight."""
+    """Real minutes of [start+offset_from, start+offset_to) whose Warsaw
+    wall-clock time falls into any window. Windows are HH:MM-HH:MM, may cross
+    midnight; minutes are real elapsed time, so DST changes count (D-023)."""
     if offset_to <= offset_from or not windows:
         return 0.0
-    abs_from = start_local + dt.timedelta(minutes=offset_from)
-    abs_to = start_local + dt.timedelta(minutes=offset_to)
-    day = abs_from.replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=1)
+    start = _local_to_epoch_min(start_local)
+    abs_from = start + offset_from
+    abs_to = start + offset_to
+    day = _epoch_min_to_local_date(abs_from) - dt.timedelta(days=1)
+    last_day = _epoch_min_to_local_date(abs_to)
     intervals = []
-    while day <= abs_to:
+    while day <= last_day:
+        midnight = dt.datetime.combine(day, dt.time())
         for window in windows:
             h1, m1 = map(int, window["from"].split(":"))
             h2, m2 = map(int, window["to"].split(":"))
-            w_start = day + dt.timedelta(hours=h1, minutes=m1)
-            w_end = day + dt.timedelta(hours=h2, minutes=m2)
+            w_start = midnight + dt.timedelta(hours=h1, minutes=m1)
+            w_end = midnight + dt.timedelta(hours=h2, minutes=m2)
             if w_end <= w_start:
                 w_end += dt.timedelta(days=1)
-            intervals.append((w_start, w_end))
+            a, b = _local_to_epoch_min(w_start), _local_to_epoch_min(w_end)
+            if b > a:
+                intervals.append((a, b))
         day += dt.timedelta(days=1)
     intervals.sort()
     merged = []
@@ -449,7 +476,7 @@ def _minutes_in_windows(start_local, offset_from, offset_to, windows):
     for a, b in merged:
         lo, hi = max(a, abs_from), min(b, abs_to)
         if hi > lo:
-            total += (hi - lo).total_seconds() / 60
+            total += hi - lo
     return total
 
 
@@ -491,7 +518,10 @@ def break_even(subscription_id, baseline_id, context, opts):
         ctx = {"virtual": True, "network_id": med["network_id"], "operator_id": None, "pool_id": None,
                "currents": [med["current"]]}
         entries = [{"price": med["median_per_kwh"], "unit": "kWh", "literal": None, "ts": "1970-01-01T00:00:00Z", "suspect": False}]
-        base_price = med["median_per_kwh"]
+        if baseline_id == "adhoc":
+            base_price = med["median_per_kwh"]
+        else:  # another tariff as the baseline: priced on the same virtual point (D-023)
+            base_price = price_for_point(ctx, med["current"], None, entries, baseline_id, opts)["per_kwh"]
         sub_price = price_for_point(ctx, med["current"], None, entries, subscription_id, opts)["per_kwh"]
     else:
         ctx, current, connector, entries = context["ctx"], context["current"], context["connector"], context["adhoc"]
@@ -590,3 +620,20 @@ def diff(expected, actual, path="expected", tol=1e-9):
     if expected != actual:
         out.append(f"{path}: oczekiwano {expected!r}, wyliczono {actual!r}")
     return out
+
+
+def main(argv=None):
+    """CLI for the JS parity test (web/tests/pricing-parity.test.js):
+    reads {"shared": ..., "cases": [...]} (pricing-cases format, without
+    "expected") from stdin and prints the list of run_case results as JSON."""
+    import json
+    import sys
+
+    doc = json.load(sys.stdin)
+    results = [run_case(doc["shared"], case) for case in doc["cases"]]
+    json.dump(results, sys.stdout)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

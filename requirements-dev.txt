@@ -12,3 +12,6 @@ jsonschema-specifications==2025.9.1
 referencing==0.37.0
 rpds-py==2026.6.3
 typing-extensions==4.16.0 ; python_version < "3.13"
+# WP6: YAML parser for the workflow tests (tools/tests/test_workflows.py); no dependencies.
+# Version = the one available locally (2026-12-06), not checked against PyPI (D-045).
+PyYAML==6.0.3
