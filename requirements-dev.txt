@@ -1,0 +1,5 @@
+# CI/test tools only — never needed by the importer at runtime (docs/PLAN.md §2).
+# Not installed in WP0 (nothing uses it yet). WP1 adds --hash=sha256:... entries
+# for this package and all transitive dependencies, and CI installs it with
+# `pip install --require-hashes -r requirements-dev.txt`.
+jsonschema==4.26.0
