@@ -1,0 +1,79 @@
+# F0: jednorazowe pobranie danych EIPA, raport struktury i prawdziwy wycinek do fixtures.
+# Uruchamia się po pushu na gałąź f0-eipa-snapshot (zmiana skryptu lub tego pliku) albo ręcznie.
+# Zużywa 5 z 10 godzinowych pobrań danych statycznych EIPA — nie uruchamiać częściej niż raz na godzinę.
+name: EIPA snapshot
+
+on:
+  push:
+    branches:
+      - f0-eipa-snapshot
+    paths:
+      - tools/eipa_snapshot.py
+      - .github/workflows/eipa-snapshot.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eipa-download
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Download EIPA and build sample
+        env:
+          EIPA_HASH: ${{ secrets.EIPA_HASH }}
+        run: python3 tools/eipa_snapshot.py --out out
+
+      - name: Summary
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("out/report.json")
+          if not p.exists():
+              print("Brak raportu"); raise SystemExit
+          r = json.loads(p.read_text())
+          print("## Pobieranie")
+          print("| plik | status | MB | Content-Encoding | błąd |"); print("|---|---|---|---|---|")
+          for f in r["fetch"]:
+              mb = round((f.get("bytes_decoded") or 0) / 1e6, 2)
+              enc = (f.get("headers") or {}).get("Content-Encoding", "")
+              print(f"| {f['resource']} | {f.get('status')} | {mb} | {enc} | {str(f.get('error',''))[:80]} |")
+          for k in ("link_keys_detected", "station_type_counts", "sample_pool_count"):
+              print(f"\n**{k}:** `{json.dumps(r.get(k), ensure_ascii=False)}`")
+          EOF
+
+      - name: Upload raw files (7 days)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eipa-raw
+          path: out/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Commit report and sample
+        if: github.ref != 'refs/heads/main'
+        run: |
+          mkdir -p fixtures/eipa/real-sample docs/eipa-snapshot
+          cp out/report.json docs/eipa-snapshot/report.json
+          if [ -d out/real-sample ]; then cp out/real-sample/*.json fixtures/eipa/real-sample/; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/eipa-snapshot fixtures/eipa/real-sample
+          if git diff --cached --quiet; then echo "Brak zmian"; exit 0; fi
+          git commit -m "data: EIPA snapshot report and real sample (automated)"
+          git push
