@@ -4,8 +4,8 @@
   "greenway": {
    "AC": {
     "median_per_kwh": 1.9,
-    "n_points": 7,
-    "n_points_total": 7
+    "n_points": 6,
+    "n_points_total": 6
    },
    "DC": {
     "median_per_kwh": 3.25,

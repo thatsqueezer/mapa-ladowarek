@@ -2,7 +2,7 @@
 
 Mapa publicznych ładowarek do samochodów elektrycznych w Polsce, która pokazuje, ile kierowca zapłaci na danej ładowarce w zależności od posiadanych abonamentów, pakietów i aplikacji, a nie tylko w cenie „ad hoc”. Lokalizacje, złącza i ceny ad hoc pochodzą z EIPA (UDT) i są odświeżane automatycznie raz na dobę. Ceny pakietowe wylicza przeglądarka na podstawie ręcznie weryfikowanych taryf. Strona podpowiada też, od jakiego miesięcznego zużycia abonament się opłaca.
 
-**Stan:** szkielet repozytorium (WP0) i kontrakty danych (WP1: schematy, walidacja, fixtures, przypadki testowe silnika cen). Pełny plan, kontrakty danych i pakiety pracy: [docs/PLAN.md](docs/PLAN.md).
+**Stan:** szkielet repozytorium (WP0), kontrakty danych (WP1: schematy, walidacja, fixtures, przypadki testowe silnika cen) i importer EIPA (WP2, opis: [importer/README.md](importer/README.md)). Pełny plan, kontrakty danych i pakiety pracy: [docs/PLAN.md](docs/PLAN.md).
 
 ## Uruchomienie lokalne
 

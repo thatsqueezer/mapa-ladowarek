@@ -18,7 +18,7 @@ JS_TEST_GLOB := web/tests/**/*.test.js
 
 EIPA_OPERATORS := fixtures/eipa/real-sample/operator.json fixtures/eipa/synthetic/operator.json
 
-.PHONY: test test-python test-js validate-data fixtures fixtures-check perf-fixtures
+.PHONY: test test-python test-js validate-data fixtures fixtures-check perf-fixtures perf import-sample
 
 test: test-python test-js validate-data
 	@echo "== make test: OK"
@@ -49,7 +49,8 @@ validate-data:
 	  --pricing-cases fixtures/pricing-cases.json $(foreach f,$(EIPA_OPERATORS),--operators $(f))
 
 # Regenerate fixtures/eipa/synthetic/*.json and fixtures/site-data/*.json
-# (needed after changing data/networks.json or data/adhoc_interpretation.json).
+# (needed after changing data/networks.json, data/adhoc_interpretation.json
+# or the importer: site-data is the importer output for the synthetic EIPA files).
 fixtures:
 	@$(PYTHON) fixtures/eipa/synthetic/generate.py
 
@@ -59,3 +60,14 @@ fixtures-check:
 # Large dataset for performance tests -> fixtures/eipa/perf/out/ (git-ignored).
 perf-fixtures:
 	@$(PYTHON) fixtures/eipa/perf/generate.py
+
+# WP2: importer on the perf dataset (time + output sizes) -> fixtures/eipa/perf/out/site-data/
+# (git-ignored; also the `perf` data set for the frontend, WP5).
+perf: perf-fixtures
+	@$(PYTHON) -m importer.main --fixtures fixtures/eipa/perf/out --out fixtures/eipa/perf/out/site-data
+	@ls -l fixtures/eipa/perf/out/site-data/*.json
+
+# WP2: importer on the real EIPA sample -> /tmp/mapa-ladowarek-real-sample (+ schema check).
+import-sample:
+	@$(PYTHON) -m importer.main --fixtures fixtures/eipa/real-sample --out /tmp/mapa-ladowarek-real-sample
+	@$(PYTHON) tools/check_schemas.py --site-data /tmp/mapa-ladowarek-real-sample $(if $(filter 1,$(REQUIRE_JSONSCHEMA)),--require)

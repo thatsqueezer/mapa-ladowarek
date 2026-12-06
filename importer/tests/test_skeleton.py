@@ -1,7 +1,5 @@
-"""WP0 placeholder tests: the importer skeleton modules are importable.
-
-Real tests arrive with WP1 (validate) and WP2 (importer), run on fixtures.
-"""
+"""All importer modules are importable and documented (WP0); the CLI rejects
+a call without arguments (WP2: --out is required)."""
 
 import contextlib
 import importlib
@@ -27,12 +25,12 @@ class SkeletonImportTest(unittest.TestCase):
                 module = importlib.import_module(name)
                 self.assertTrue(module.__doc__, f"{name} has no docstring")
 
-    def test_main_placeholder_returns_nonzero(self):
+    def test_main_without_arguments_is_usage_error(self):
         from importer import main as cli
 
         with contextlib.redirect_stderr(io.StringIO()):
             code = cli.main([])
-        self.assertNotEqual(code, 0)
+        self.assertEqual(code, cli.EXIT_USAGE)
 
 
 if __name__ == "__main__":
