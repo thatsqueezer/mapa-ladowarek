@@ -179,7 +179,7 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 
 **Powód:** spójność fixtures z kontraktem bez ręcznego utrzymywania kilku kopii.
 
-## D-023 · 2026-12-06 · WP2 · Prąd złącza: korekta D-016 na real-sample (WP2, do potwierdzenia)
+## D-027 · 2026-12-06 · WP2 · Prąd złącza: korekta D-016 na real-sample (WP2, do potwierdzenia)
 
 **Decyzja (do potwierdzenia):** prąd złącza w `stations.json` ustalamy w trzech krokach:
 1. złącza fizycznie jednoprądowe decydują same — DC: CCS2 (29), CCS1 (30), CHAdeMO (11), GB/T DC (32), IEC 309 DC (35), MCS (36); AC: gniazdo Type 2 (10), Type 1 (19, 20), Type 3 (18, 23), domowe (1–9, 12–14), IEC 309 1f/3f (21, 22), NEMA (24), GB/T AC (31);
@@ -190,7 +190,7 @@ Słownik typów złącza z D-016 bez zmian (nieznane `connector_interface` = `Ot
 
 **Powód:** reguła D-016 „jeden prąd w `charging_solutions` ⇒ ten prąd dla wszystkich złączy” daje na `real-sample` błędne wyniki: punkt EKOEN 300506 (CCS 180 kW + gniazdo Type 2 22 kW, `charging_solutions` tylko `Mode4-DC`) dostałby gniazdo Type 2 jako DC 22 kW, a punkt byłby „tylko DC”. `charging_solutions` są per punkt, nie per złącze, i bywają niepełne. Gniazda Type 2/Type 1/domowe nie przenoszą DC, a CCS/CHAdeMO — AC. Potwierdzone na `real-sample` (174 punkty E): 118 punktów z jednym prądem w `charging_solutions`, 4 z dwoma, 52 bez (47 punktów Tesli bez złączy, Tesla 317312, Power Dot 312620, IONITY 322031, punkty 263055/263056 z Type 2 22 kW); sprzeczności 2 (300506 i Kaufland 319906 — gniazdo Type 2 43 kW z `cable_attached: true` i `Mode4-DC 50`, przyjęte jako AC 43 kW). Tesla 317312: CCS 250/150 kW = DC, Type 2 150 kW = DC (krok 3), zgodnie z D-016. Na danych syntetycznych wynik jest identyczny z generatorem WP1. PLAN §4.2 („`current` … ze słownika `charging_mode` …, nie z mocy”) zaktualizowany odpowiednio.
 
-## D-024 · 2026-12-06 · WP2 · Reguły transformacji z D-017 na real-sample (WP2, częściowo do potwierdzenia)
+## D-028 · 2026-12-06 · WP2 · Reguły transformacji z D-017 na real-sample (WP2, częściowo do potwierdzenia)
 
 **Decyzja:**
 - **Potwierdzone bez zmian:** ceny `null` i jednostki spoza `kWh`/`min`/`null` odrzucane przed wyborem ceny bieżącej; `suspect` ceny (wiek > 365 dni względem `generated` pliku `dynamic`, zakresy kWh/min z pominięciem efektów `session_fee`/`min_session_cost`/`ignore`); `suspect` lokalizacji; `operator_name` z `pool.operator_name`, inaczej `operator.name`; adres „ulica numer, kod miasto”; `province` z `station.location`.
@@ -202,13 +202,13 @@ Słownik typów złącza z D-016 bez zmian (nieznane `connector_interface` = `Ot
 
 **Powód:** PLAN §4.0–4.3 i wyniki na `real-sample`; pominięcie stacji zawieszonych to najprostszy wariant zgodny z kontraktem.
 
-## D-025 · 2026-12-06 · WP2 · Blokada „niezgodność ze schematem” bez jsonschema w runtime (WP2, decyzja koordynatora)
+## D-029 · 2026-12-06 · WP2 · Blokada „niezgodność ze schematem” bez jsonschema w runtime (WP2, decyzja koordynatora)
 
 **Decyzja:** importer w runtime sprawdza na bibliotece standardowej kluczowe niezmienniki plików wyjściowych (`importer/quality.py` → `check_invariants`: wymagane i nadmiarowe pola, typy, zakresy, słowniki, spójność złączy z `currents`/`max_power_kw`, unikalność, powiązania `dynamic` ⇔ `stations`, istnienie `network_id`/`lit_rule`) i przy naruszeniu zgłasza blokadę `schema_invariant` (kod wyjścia 1). Pełna walidacja JSON Schema (`tools/check_schemas.py --require --site-data site/data`) jest osobnym krokiem workflow publikacji w WP6, przed deployem. W CI testy importera sprawdzają wynik na `synthetic` i `real-sample` pełnymi schematami.
 
 **Powód:** PLAN §2 (stdlib w runtime) i §6 WP2 („plik nie przechodzi schematu” = blokada) — decyzja koordynatora z 2026-12-06. Kontrola niezmienników łapie błędy, które realnie mogą wynikać ze zmiany danych EIPA; dwa poziomy kontroli nie wymagają instalowania pakietów w kroku z sekretem.
 
-## D-026 · 2026-12-06 · WP2 · Klient EIPA i kody wyjścia importera (WP2, do potwierdzenia)
+## D-030 · 2026-12-06 · WP2 · Klient EIPA i kody wyjścia importera (WP2, do potwierdzenia)
 
 **Decyzja (do potwierdzenia):**
 - Blokada limitu = HTTP 429 albo odpowiedź błędu, nie-JSON lub JSON bez `data`, której treść zawiera „limit”, „przekrocz…”, „too many requests”, „zablokowan…”, „blokad…”. Format prawdziwej odpowiedzi jest nieznany (EIPA_ACCESS.md) — heurystykę trzeba potwierdzić przy pierwszej blokadzie.
@@ -218,16 +218,16 @@ Słownik typów złącza z D-016 bez zmian (nieznane `connector_interface` = `Ot
 
 **Powód:** PLAN §6 WP2 i §2 („ostatnia dobra wersja”); WP6 potrzebuje rozróżnić blokadę limitu (nie ponawiać w tej godzinie) od innych błędów.
 
-## D-027 · 2026-12-06 · WP2 · Rozmiar dynamic.json — bez podziału (WP2, do potwierdzenia)
+## D-031 · 2026-12-06 · WP2 · Rozmiar dynamic.json — bez podziału (WP2, do potwierdzenia)
 
 **Decyzja (do potwierdzenia):** w MVP `dynamic.json` zostaje jednym plikiem. Pomiar na zbiorze `perf` (15 160 punktów na mapie): `dynamic.json` 3,22 MB (gzip 0,10 MB), `stations.json` 6,66 MB (gzip 0,34 MB), import 1,1 s. Gdyby `dynamic.json` przekroczył 5 MB (PLAN §4.3), proponowany podział: `status.json` (`availability`/`status`/`status_ts`, odświeżany co ~15 min w MVP+) i `adhoc.json` (ceny, raz na dobę) — oba z tym samym kluczem punktu; wymaga zmiany kontraktu §4.3 i frontendu. Na później (zmiana kontraktu, poza WP2): skrócenie `stations.json` przez pominięcie `opening_hours` dla lokalizacji czynnych całą dobę (dziś ok. 1,7 MB z 6,66 MB).
 
 **Powód:** PLAN §4.3 wymaga propozycji tylko powyżej 5 MB; GitHub Pages kompresuje JSON (gzip), więc realny transfer to ułamek rozmiaru pliku.
 
-## D-028 · 2026-12-06 · WP2 · Site-data z importera, --only dynamic, network_stats (WP2)
+## D-032 · 2026-12-06 · WP2 · Site-data z importera, --only dynamic, network_stats (WP2)
 
 **Decyzja:**
-- `fixtures/site-data/` generuje teraz importer (`fixtures/eipa/synthetic/generate.py` woła `importer.main.run_full` ze stałym czasem importu) — jedno źródło prawdy; uproszczona transformacja referencyjna z WP1 usunięta. Poza stacjami zawieszonymi (D-024) wynik jest identyczny z generatorem WP1.
+- `fixtures/site-data/` generuje teraz importer (`fixtures/eipa/synthetic/generate.py` woła `importer.main.run_full` ze stałym czasem importu) — jedno źródło prawdy; uproszczona transformacja referencyjna z WP1 usunięta. Poza stacjami zawieszonymi (D-028) wynik jest identyczny z generatorem WP1.
 - `--only dynamic` wymaga `--previous-dir` ze `stations.json` poprzedniej publikacji; kopiuje go do `--out`, a `filtered.non_electric_stations`/`points_without_electric_connector` przepisuje z poprzedniego `quality.json`.
 - `network_stats.json` liczy funkcja importera `transform.eipa_energy_price` (część energetyczna semantyki z `fixtures/pricing-cases.json`); test porównuje ją z `tools/pricing_reference.resolve_eipa_adhoc` na wszystkich punktach `synthetic`, `real-sample` i próbki `perf`. Importer nie importuje `tools/` w runtime.
 

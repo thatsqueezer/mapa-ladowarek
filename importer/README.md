@@ -53,7 +53,7 @@ Cele `make`: `make test` (wszystkie testy), `make fixtures` (regeneracja `fixtur
 
 ## Reguły transformacji
 
-**Filtry.** Tylko stacje `type == "E"`. Stacje zawieszone (`suspended: true`) są pomijane (ostrzeżenie `suspended_stations`). Punkty bez złączy są pomijane (`filtered.points_without_electric_connector` i ostrzeżenie `points_without_connectors` z operatorami; w `real-sample` dotyczy to 47 z 48 punktów Tesli — sprawa otwarta, D-024). Rekordy `dynamic` punktów nieistniejących w `point.json` = `filtered.orphans`. Baza bez poprawnych współrzędnych jest pomijana (ostrzeżenie).
+**Filtry.** Tylko stacje `type == "E"`. Stacje zawieszone (`suspended: true`) są pomijane (ostrzeżenie `suspended_stations`). Punkty bez złączy są pomijane (`filtered.points_without_electric_connector` i ostrzeżenie `points_without_connectors` z operatorami; w `real-sample` dotyczy to 47 z 48 punktów Tesli — sprawa otwarta, D-028). Rekordy `dynamic` punktów nieistniejących w `point.json` = `filtered.orphans`. Baza bez poprawnych współrzędnych jest pomijana (ostrzeżenie).
 
 **Feature.** Jedna Feature na bazę (`kind: "pool"`, współrzędne bazy). Stacja, której własne współrzędne są dalej niż 200 m od bazy, staje się osobną Feature (`kind: "station"`, `id` = id stacji, `pool_id` = id bazy). Kolejność: baza, potem jej odległe stacje, w kolejności plików EIPA.
 
@@ -87,9 +87,9 @@ Blokady (kod 1, publikacja wstrzymana, chyba że `--force-publish`):
 
 Progi można nadpisać zmiennymi środowiskowymi o tych nazwach. Brak `--previous-dir` (albo `stations.json` w nim) = ostrzeżenie `no_previous` bez blokady.
 
-**Zgodność ze schematem w runtime (decyzja koordynatora, D-025).** `jsonschema` nie jest zależnością runtime, więc importer sprawdza na bibliotece standardowej kluczowe niezmienniki wszystkich plików wyjściowych (`quality.check_invariants`): wymagane i nadmiarowe pola, typy, zakresy (współrzędne, ceny ≥ 0, statusy 0/1/null, godziny `HH:MM`, czasy UTC, słownik typów złącza), spójność `currents`/`max_power_kw` ze złączami, unikalność Feature i punktów, punkty `dynamic.json` ⇔ `stations.json`, istnienie `network_id` i `lit_rule`. Naruszenie = blokada `schema_invariant`. Pełna walidacja JSON Schema (`python3 tools/check_schemas.py --require --site-data site/data`) to **osobny krok workflow publikacji (WP6)** przed deployem; w CI te same schematy sprawdzają testy na `synthetic` i `real-sample`.
+**Zgodność ze schematem w runtime (decyzja koordynatora, D-029).** `jsonschema` nie jest zależnością runtime, więc importer sprawdza na bibliotece standardowej kluczowe niezmienniki wszystkich plików wyjściowych (`quality.check_invariants`): wymagane i nadmiarowe pola, typy, zakresy (współrzędne, ceny ≥ 0, statusy 0/1/null, godziny `HH:MM`, czasy UTC, słownik typów złącza), spójność `currents`/`max_power_kw` ze złączami, unikalność Feature i punktów, punkty `dynamic.json` ⇔ `stations.json`, istnienie `network_id` i `lit_rule`. Naruszenie = blokada `schema_invariant`. Pełna walidacja JSON Schema (`python3 tools/check_schemas.py --require --site-data site/data`) to **osobny krok workflow publikacji (WP6)** przed deployem; w CI te same schematy sprawdzają testy na `synthetic` i `real-sample`.
 
-Ostrzeżenia (bez blokady): `no_previous`, `no_previous_status`, `suspended_stations`, `points_without_connectors` (z operatorami — w `real-sample` 47 punktów Tesli, D-024), `closing_hours_present`, `connector_current_conflict`, `pools_without_coordinates`, `opening_hours_invalid`, `invalid_records`, `texts_truncated`, `force_publish`.
+Ostrzeżenia (bez blokady): `no_previous`, `no_previous_status`, `suspended_stations`, `points_without_connectors` (z operatorami — w `real-sample` 47 punktów Tesli, D-028), `closing_hours_present`, `connector_current_conflict`, `pools_without_coordinates`, `opening_hours_invalid`, `invalid_records`, `texts_truncated`, `force_publish`.
 
 `quality.json` (D-018): liczności, odfiltrowane rekordy, podejrzane lokalizacje i ceny, udziały procentowe, porównanie z poprzednią publikacją, blokady/ostrzeżenia, 30 największych niezmapowanych operatorów (wg punktów na mapie).
 
@@ -107,7 +107,7 @@ Liczy punkty tak jak importer (te same filtry), więc wynik zgadza się z `quali
 
 ## Wydajność (2026-12-06, Python 3.13, `make perf`)
 
-Zbiór `perf` (6 100 baz, 7 474 stacji, 15 353 punktów, `dynamic` EIPA 7,4 MB z historiami do 7 657 wpisów): import **≈ 1,1 s**. Wynik: 6 026 lokalizacji, 15 160 punktów; `stations.json` 6,66 MB (gzip 0,34 MB), `dynamic.json` 3,22 MB (gzip 0,10 MB), pozostałe < 5 kB. `dynamic.json` < 5 MB — podział niepotrzebny (propozycja na przyszłość: D-027). Test `PerformanceTest` pilnuje progu 60 s i 5 MB.
+Zbiór `perf` (6 100 baz, 7 474 stacji, 15 353 punktów, `dynamic` EIPA 7,4 MB z historiami do 7 657 wpisów): import **≈ 1,1 s**. Wynik: 6 026 lokalizacji, 15 160 punktów; `stations.json` 6,66 MB (gzip 0,34 MB), `dynamic.json` 3,22 MB (gzip 0,10 MB), pozostałe < 5 kB. `dynamic.json` < 5 MB — podział niepotrzebny (propozycja na przyszłość: D-031). Test `PerformanceTest` pilnuje progu 60 s i 5 MB.
 
 ## Checklista pierwszego prawdziwego uruchomienia
 
@@ -116,9 +116,9 @@ Zbiór `perf` (6 100 baz, 7 474 stacji, 15 353 punktów, `dynamic` EIPA 7,4 MB z
 3. [ ] Pierwsze uruchomienie ręczne (`workflow_dispatch`) z `--save-raw eipa_raw` i artefaktem z surowymi plikami (krótka retencja, np. 7 dni); bez `--previous-dir` — oczekiwane ostrzeżenie `no_previous`.
 4. [ ] Log: brak klucza (adresy wyłącznie w postaci `…/export-data/<zasób>/***`), sześć wierszy „EIPA: pobrano …”, kod wyjścia 0.
 5. [ ] Przy kodzie 4 (blokada limitu): nie ponawiać w tej godzinie; z logu przepisać status i treść odpowiedzi do `docs/EIPA_ACCESS.md` („Odpowiedź przy przekroczeniu limitu”) i w razie potrzeby poprawić wykrywanie w `eipa_client.py`.
-6. [ ] `quality.json`: liczby zbliżone do F0 (`docs/eipa-snapshot/report.json`: ~6 000 baz, ~15 000 punktów, ~99% ze statusem); przejrzeć ostrzeżenia — zwłaszcza `points_without_connectors` (ile lokalizacji Tesli i innych operatorów znika z mapy — D-024), `closing_hours_present` (pojawił się format `closing_hours` → uzupełnić `closed_until`), `connector_current_conflict` (ile złączy i których operatorów), `suspended_stations`, `texts_truncated`.
+6. [ ] `quality.json`: liczby zbliżone do F0 (`docs/eipa-snapshot/report.json`: ~6 000 baz, ~15 000 punktów, ~99% ze statusem); przejrzeć ostrzeżenia — zwłaszcza `points_without_connectors` (ile lokalizacji Tesli i innych operatorów znika z mapy — D-028), `closing_hours_present` (pojawił się format `closing_hours` → uzupełnić `closed_until`), `connector_current_conflict` (ile złączy i których operatorów), `suspended_stations`, `texts_truncated`.
 7. [ ] Pełna walidacja: `python3 tools/check_schemas.py --require --site-data site/data` oraz `python3 -m importer.validate data/ --site-data site/data` — bez błędów.
-8. [ ] Rozmiary `stations.json` i `dynamic.json` (oczekiwane ok. 5–7 MB i 3–4 MB bez kompresji); `dynamic.json` > 5 MB ⇒ wrócić do D-027. Czas importu z logu.
+8. [ ] Rozmiary `stations.json` i `dynamic.json` (oczekiwane ok. 5–7 MB i 3–4 MB bez kompresji); `dynamic.json` > 5 MB ⇒ wrócić do D-031. Czas importu z logu.
 9. [ ] `python3 -m importer.list_operators --eipa-dir eipa_raw --format csv --limit 60` → materiał do WP3 (mapowanie 30 największych operatorów).
 10. [ ] Kontrola wyrywkowa 3–5 lokalizacji z mapy z danymi EIPA: Tesla (prąd złączy Type 2 150 kW = DC), Power Dot (AC+DC na jednym punkcie, opłata postojowa w `lit_rule`), GreenWay partnerski (1850), stacja > 200 m od bazy.
 11. [ ] Ceny `suspect` (`quality.json` → `suspect.prices`) — przejrzeć największych operatorów; rozważyć reguły w `data/adhoc_interpretation.json` (WP8) albo `adhoc_override`.

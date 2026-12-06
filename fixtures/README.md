@@ -19,7 +19,7 @@ make fixtures          # = python3 fixtures/eipa/synthetic/generate.py
 make fixtures-check    # sprawdza, czy pliki w repozytorium są aktualne (robi to też make test)
 ```
 
-Model danych jest w kodzie generatora (`POOLS`, `OPERATORS`). Site-data to wynik **importera** (`importer.main.run_full`, WP2) dla plików syntetycznych, z użyciem `data/networks.json` i `data/adhoc_interpretation.json` i ze stałym czasem importu — jedno źródło prawdy (D-028). **Po zmianie importera albo tych dwóch plików uruchom `make fixtures`** i zacommituj wynik. Reguły transformacji: [importer/README.md](../importer/README.md), `docs/DECISIONS.md` D-016, D-017, D-023, D-024.
+Model danych jest w kodzie generatora (`POOLS`, `OPERATORS`). Site-data to wynik **importera** (`importer.main.run_full`, WP2) dla plików syntetycznych, z użyciem `data/networks.json` i `data/adhoc_interpretation.json` i ze stałym czasem importu — jedno źródło prawdy (D-032). **Po zmianie importera albo tych dwóch plików uruchom `make fixtures`** i zacommituj wynik. Reguły transformacji: [importer/README.md](../importer/README.md), `docs/DECISIONS.md` D-016, D-017, D-027, D-028.
 
 Co jest w danych syntetycznych (33 bazy, 50 punktów; po imporcie 30 lokalizacji i 45 punktów na mapie):
 - sieci GreenWay (operatorzy 5, 1834, 1850 — w tym stacja partnerska i stacja > 200 m od bazy jako osobna Feature), Power Dot (233), Orlen (44) oraz kilkunastu innych operatorów bez sieci;

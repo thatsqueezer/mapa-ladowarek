@@ -1,7 +1,7 @@
 # Mapa cen ładowarek EV w Polsce — plan projektu
 
 Wersja: 0.3.2 · Data: 2026-12-06
-Historia: 0.1 (szkic) → 0.2 (recenzja `docs/REVIEW-plan-v0.1.md`, Z1–Z16) → 0.3 (dostęp i dane EIPA, decyzje §9 pkt 1–3, `pool_ids`/`connector_types` w regułach) → 0.3.1 (WP1: §4.5 w wersji 2 — cena bieżąca, reguły `literal`, warianty kWh; uzupełnienia §4.2, §4.3, §5; `docs/DECISIONS.md` D-012, D-013) → 0.3.2 (WP2: prąd złącza i stacje zawieszone w §4.0/§4.2 wg real-sample, D-023, D-024).
+Historia: 0.1 (szkic) → 0.2 (recenzja `docs/REVIEW-plan-v0.1.md`, Z1–Z16) → 0.3 (dostęp i dane EIPA, decyzje §9 pkt 1–3, `pool_ids`/`connector_types` w regułach) → 0.3.1 (WP1: §4.5 w wersji 2 — cena bieżąca, reguły `literal`, warianty kWh; uzupełnienia §4.2, §4.3, §5; `docs/DECISIONS.md` D-012, D-013) → 0.3.2 (WP2: prąd złącza i stacje zawieszone w §4.0/§4.2 wg real-sample, D-027, D-028).
 
 Ten dokument jest jedynym źródłem prawdy dla projektu. Każda sesja agenta zaczyna pracę od przeczytania go w całości, potem swojego pakietu pracy (sekcja 6) i kontraktów danych (sekcja 4).
 
@@ -118,7 +118,7 @@ Kontrakty są wiążące. Zmiana kontraktu = osobny PR aktualizujący schemat, t
 - UTF-8, JSON. Czas danych w ISO 8601, UTC. Okna czasowe w taryfach (godziny) w czasie lokalnym **Europe/Warsaw** (z uwzględnieniem DST).
 - Ceny w PLN **brutto**, jako liczby. Jeśli źródło podaje netto, przelicza człowiek przy wpisie (`prices_include_vat` musi być `true`). Czy ceny w EIPA są brutto — do potwierdzenia w F0.
 - Moc w kW. Identyfikatory EIPA jako liczby całkowite; jako klucze słowników JSON — stringi dziesiętne.
-- Tylko stacje elektryczne (`station.type == "E"`), bez stacji zawieszonych (`suspended: true`, D-024); punkty bez złącza elektrycznego są pomijane i liczone w raporcie jakości.
+- Tylko stacje elektryczne (`station.type == "E"`), bez stacji zawieszonych (`suspended: true`, D-028); punkty bez złącza elektrycznego są pomijane i liczone w raporcie jakości.
 - **Wszystkie teksty z EIPA i plików ręcznych są niezaufane** — renderowane wyłącznie jako tekst, URL-e tylko `https:`.
 
 ### 4.1 Wejście: EIPA
@@ -184,7 +184,7 @@ GeoJSON `FeatureCollection`. Jedna `Feature` = jedna **baza (`pool`)**, współr
 - `network_id`: wg §4.4; `null`, gdy operator niezmapowany.
 - `pool_id`: id bazy EIPA (dla `kind: "pool"` równe `id`) — potrzebne do `match.pool_ids` taryf także dla Feature `kind: "station"`.
 - `suspect`: wynik kontroli sensowności lokalizacji (współrzędne poza Polską lub zamienione, §6 WP2); UI pokazuje ostrzeżenie.
-- `current` złącza: złącza jednoprądowe (CCS, CHAdeMO, gniazdo Type 2, Type 1, domowe…) decydują same; pozostałe (Type 2 z kablem, Tesla…) wg słownika `charging_mode` punktu (nazwa zawiera „AC”/„DC”), gdy wskazuje jeden prąd, inaczej moc > 43 kW = DC (D-023). Reguła opisana w README importera.
+- `current` złącza: złącza jednoprądowe (CCS, CHAdeMO, gniazdo Type 2, Type 1, domowe…) decydują same; pozostałe (Type 2 z kablem, Tesla…) wg słownika `charging_mode` punktu (nazwa zawiera „AC”/„DC”), gdy wskazuje jeden prąd, inaczej moc > 43 kW = DC (D-027). Reguła opisana w README importera.
 - `connectors[].type`: słownik `CCS2`, `CCS1`, `CHAdeMO`, `Type2`, `Type1`, `Tesla`, `Domestic`, `IEC309`, `MCS`, `Other` (mapowanie z `connector_interface` EIPA: `docs/DECISIONS.md` D-016).
 - Schematy JSON wszystkich plików z §4.2–4.6 oraz `meta.json`, `network_stats.json`, `quality.json`: `schemas/*.schema.json`.
 - Metadane w osobnym `site/data/meta.json`: `{"stations_generated_at", "dynamic_generated_at", "source": "EIPA (UDT)", "eipa_generated": {...}}`.
