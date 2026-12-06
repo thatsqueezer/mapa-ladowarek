@@ -1,1 +1,56 @@
-# mapa-ladowarek
+# Mapa cen ładowarek EV w Polsce
+
+Mapa publicznych ładowarek do samochodów elektrycznych w Polsce, która pokazuje, ile kierowca zapłaci na danej ładowarce w zależności od posiadanych abonamentów, pakietów i aplikacji, a nie tylko w cenie „ad hoc”. Lokalizacje, złącza i ceny ad hoc pochodzą z EIPA (UDT) i są odświeżane automatycznie raz na dobę. Ceny pakietowe wylicza przeglądarka na podstawie ręcznie weryfikowanych taryf. Strona podpowiada też, od jakiego miesięcznego zużycia abonament się opłaca.
+
+**Stan:** szkielet repozytorium (pakiet pracy WP0). Pełny plan, kontrakty danych i pakiety pracy: [docs/PLAN.md](docs/PLAN.md).
+
+## Uruchomienie lokalne
+
+Wymagania: Python 3.12+ i Node.js 22. Nie trzeba niczego instalować (`pip`/`npm` nie są potrzebne).
+
+Podgląd strony (statyczne pliki z katalogu `web/`):
+
+```sh
+python3 -m http.server -d web
+```
+
+Potem otwórz <http://localhost:8000/>.
+
+## Testy
+
+```sh
+make test
+```
+
+Jedna komenda uruchamia:
+
+- testy Pythona (`python3 -m unittest discover`) dla `importer/` (oraz `radar/`, jeśli kiedyś powstanie),
+- testy JavaScript (`node --test` dla plików `web/tests/**/*.test.js`),
+- sprawdzenie, czy pliki `data/*.json` są poprawnym JSON-em (pełna walidacja schematami przyjdzie w WP1).
+
+Te same testy uruchamia CI (`.github/workflows/ci.yml`) przy każdym pull requeście i pushu do `main`.
+
+## Struktura katalogów
+
+```
+README.md, Makefile, .editorconfig, requirements-dev.txt
+docs/           plan, recenzja, dziennik decyzji, dostęp do EIPA, instrukcja taryf
+schemas/        JSON Schema kontraktów danych (WP1)
+data/           dane utrzymywane ręcznie przez PR: sieci, taryfy, interpretacja ad hoc (WP1, WP8)
+importer/       importer EIPA w Pythonie, tylko biblioteka standardowa (WP2)
+fixtures/       dane testowe: wycinek EIPA, dane syntetyczne, przykładowe wyjścia (F0, WP1)
+web/            frontend: HTML/CSS/JS bez kroku budowania, silnik cen, testy Node (WP4, WP5)
+web/vendor/     skopiowane biblioteki (Leaflet, markercluster) z licencjami (WP5)
+.github/workflows/ci.yml   testy w CI
+```
+
+Kolejne workflowy powstaną w późniejszych pakietach: `publish.yml` i `keepalive.yml` (WP6, import dobowy i publikacja na GitHub Pages) oraz `stale-tariffs.yml` (WP7, przypomnienia o nieświeżych taryfach).
+
+## Dokumentacja
+
+- [docs/PLAN.md](docs/PLAN.md): plan projektu, jedyne źródło prawdy
+- [docs/DECISIONS.md](docs/DECISIONS.md): dziennik decyzji
+- [docs/EIPA_ACCESS.md](docs/EIPA_ACCESS.md): dostęp do danych EIPA (bez sekretów)
+- [docs/TARIFFS_HOWTO.md](docs/TARIFFS_HOWTO.md): jak dodać i zweryfikować taryfę (uzupełniane w WP8)
+
+Klucz dostępu do EIPA nigdy nie trafia do repozytorium. Przechowuje się go wyłącznie jako sekret `EIPA_HASH`.

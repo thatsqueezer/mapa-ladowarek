@@ -1,0 +1,13 @@
+/* Styles for the map UI. WP5 — to do. Minimal placeholder for the WP0 page. */
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
