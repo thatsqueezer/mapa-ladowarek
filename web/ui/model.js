@@ -8,7 +8,7 @@
  */
 
 import {
-  ADHOC_TARIFF_ID, REASONS, breakEvenKwhPerMonth, defaultConnector, pointContext, priceForPoint, rankTariffs,
+  ADHOC_TARIFF_ID, REASONS, WARNINGS, breakEvenKwhPerMonth, defaultConnector, pointContext, priceForPoint, rankTariffs,
 } from '../pricing.js';
 import {
   entryCostValue, formatAmount, formatDate, formatEntryCost, formatKw, formatKwhPerMonth, formatPerKwh, formatPln,
@@ -91,6 +91,24 @@ export function networkName(networkId, networksById) {
   if (networkId == null || !networksById) return null;
   const network = networksById instanceof Map ? networksById.get(networkId) : networksById[networkId];
   return network?.name ?? null;
+}
+
+/** Fallback texts of the station panel heading. */
+export const NO_OPERATOR_TEXT = 'Inny operator';
+export const NO_NAME_TEXT = 'Lokalizacja bez nazwy';
+
+function nonEmpty(value) {
+  return typeof value === 'string' && value.trim() !== '' ? value.trim() : null;
+}
+
+/**
+ * Station panel heading: {title, subtitle}. title = network name
+ * (networks.json, by network_id), else the operator name from the data, else
+ * "Inny operator"; subtitle = location name.
+ */
+export function stationHeading(props, networksById) {
+  const title = networkName(props?.network_id, networksById) ?? nonEmpty(props?.operator_name) ?? NO_OPERATOR_TEXT;
+  return { title, subtitle: nonEmpty(props?.name) ?? NO_NAME_TEXT };
 }
 
 // ---------------------------------------------------------------------------
@@ -286,11 +304,49 @@ export function pricesDependOnConnector(pointCtx, current, adhocPrices, tariffs,
   return false;
 }
 
+/** Currents of a point in AC, DC order with their max power: [{current, label: "DC 150 kW"}]. */
+export function currentOptions(point) {
+  return CURRENTS.filter((c) => (point?.currents ?? []).includes(c))
+    .map((c) => ({ current: c, label: `${c} ${formatKw(point.max_power_kw?.[c] ?? defaultConnector(point, c)?.power_kw)}` }));
+}
+
 /** Short description of a point for a selector: "AC 22 kW · DC 150 kW — wolny". */
 export function pointLabel(point, statusText) {
-  const parts = CURRENTS.filter((c) => (point.currents ?? []).includes(c))
-    .map((c) => `${c} ${formatKw(point.max_power_kw?.[c] ?? defaultConnector(point, c)?.power_kw)}`);
+  const parts = currentOptions(point).map((o) => o.label);
   return `${parts.join(' · ')}${statusText ? ` — ${statusText}` : ''}`;
+}
+
+/**
+ * How the station panel lets the user pick a point: "none" (0–1 points),
+ * "radio" (a list of radio buttons) or "select" (from `selectFrom` points
+ * on, a long radio list would push the prices off the screen).
+ */
+export function pointChoiceMode(count, selectFrom) {
+  if (!(count > 1)) return 'none';
+  return count >= selectFrom ? 'select' : 'radio';
+}
+
+/**
+ * Choices for the point selector: [{id, label, status}], label e.g.
+ * "Punkt 1: AC 43 kW · DC 150 kW — wolny", status for the coloured dot.
+ */
+export function pointChoices(points, dynamicPoints, nowMs, maxAgeMin) {
+  return (points ?? []).map((point, i) => {
+    const st = describePointStatus(dynamicPoints?.[String(point.id)], nowMs, maxAgeMin);
+    return { id: point.id, label: `Punkt ${i + 1}: ${pointLabel(point, st.text)}`, status: st.status };
+  });
+}
+
+/**
+ * Current whose prices the panel shows for a point: the one the user chose
+ * last (`preferred`, from the preferences) when the point has it, else DC,
+ * else the point's only current; null for a point without currents.
+ */
+export function defaultCurrent(pointCurrents, preferred) {
+  const currents = CURRENTS.filter((c) => (pointCurrents ?? []).includes(c));
+  if (preferred && currents.includes(preferred)) return preferred;
+  if (currents.includes('DC')) return 'DC';
+  return currents[0] ?? null;
 }
 
 // ---------------------------------------------------------------------------
@@ -426,12 +482,54 @@ function breakEvenText(value) {
 }
 
 /**
+ * Network-wide ad hoc price the "network" break-even compares against:
+ * - {source: "network_tariff", perKwh, ruleId} when an `adhoc_override`
+ *   tariff (e.g. the Power Dot price list) has a rule for this network,
+ *   current and connector — the map shows that price as ad hoc, so the
+ *   EIPA median (often years old) would be misleading;
+ * - {source: "eipa_median", perKwh} — median ad hoc price from
+ *   network_stats.json;
+ * - null — no network or no median.
+ * The override is checked on a virtual own station of the network (no pool:
+ * a network-wide price, not a pool-specific one), with the point's connector.
+ */
+export function networkBaseline(pointCtx, current, connector, networkStats, engine) {
+  const networkId = pointCtx?.network_id ?? null;
+  if (networkId == null) return null;
+  const listed = priceForPoint(virtualStation(networkId, current, connector), current, [], ADHOC_TARIFF_ID,
+    { ...engine, connector: connector ?? null });
+  if (listed.available && listed.per_kwh != null && listed.warnings.includes(WARNINGS.ADHOC_OVERRIDDEN)) {
+    return { source: 'network_tariff', perKwh: listed.per_kwh, ruleId: listed.rule_id };
+  }
+  const median = networkStats?.networks?.[networkId]?.[current]?.median_per_kwh;
+  return typeof median === 'number' ? { source: 'eipa_median', perKwh: median } : null;
+}
+
+function virtualStation(networkId, current, connector) {
+  return {
+    virtual: true, network_id: networkId, operator_id: null, pool_id: null, currents: [current],
+    connectors: connector ? [connector] : [],
+  };
+}
+
+/** Label of the network break-even line, e.g. "Cennik sieci (ad hoc 2,47 zł/kWh)". */
+export function networkBaselineLabel(baseline) {
+  if (baseline == null) return 'Mediana sieci';
+  const price = formatPerKwh({ available: true, per_kwh: baseline.perKwh });
+  return baseline.source === 'network_tariff'
+    ? `Cennik sieci (ad hoc ${price})`
+    : `Mediana sieci (ad hoc z EIPA ${price})`;
+}
+
+/**
  * Break-even of every subscription/membership with a monthly fee that is
  * available on this point and current, against ad hoc:
- * {rows: [{tariffId, title, provider, monthlyFee, mine, grey, atPoint, atNetwork,
- *   atPointText, atNetworkText}], adhocAvailable, median}.
+ * {rows: [{tariffId, title, provider, monthlyFee, mine, atPoint, atNetwork,
+ *   atPointText, atNetworkText}], adhocAvailable, median, network, networkLabel}.
  * atPoint undefined = no unambiguous ad hoc price on the point; atNetwork
- * undefined = no median for the network. null = never pays off.
+ * undefined = no network baseline (networkBaseline). null = never pays off.
+ * median = EIPA median from network_stats.json (or null); network = the
+ * baseline actually used (network price list or EIPA median).
  */
 export function breakEvenRows(pointCtx, current, adhocPrices, tariffs, ctx) {
   const { engine, connector, networkStats, userTariffIds } = ctx;
@@ -441,6 +539,15 @@ export function breakEvenRows(pointCtx, current, adhocPrices, tariffs, ctx) {
   const adhocAvailable = adhoc.available && adhoc.per_kwh != null;
   const stat = pointCtx.network_id != null ? networkStats?.networks?.[pointCtx.network_id]?.[current] : null;
   const median = typeof stat?.median_per_kwh === 'number' ? stat.median_per_kwh : null;
+  const network = networkBaseline(pointCtx, current, connector, networkStats, engine);
+  let networkContext = null;
+  if (network?.source === 'network_tariff') {
+    networkContext = {
+      ...engine, point: virtualStation(pointCtx.network_id, current, connector), current, connector: connector ?? null, adhocPrices: [],
+    };
+  } else if (network) {
+    networkContext = { ...engine, network_median: { network_id: pointCtx.network_id, current, median_per_kwh: network.perKwh } };
+  }
   const rows = [];
   for (const tariff of tariffs ?? []) {
     if ((tariff.kind !== 'subscription' && tariff.kind !== 'membership') || !(tariff.monthly_fee > 0)) continue;
@@ -449,11 +556,7 @@ export function breakEvenRows(pointCtx, current, adhocPrices, tariffs, ctx) {
     const atPoint = adhocAvailable
       ? breakEvenKwhPerMonth(tariff, ADHOC_TARIFF_ID, { ...opts, point: pointCtx, current, adhocPrices })
       : undefined;
-    const atNetwork = median != null
-      ? breakEvenKwhPerMonth(tariff, ADHOC_TARIFF_ID, {
-        ...engine, network_median: { network_id: pointCtx.network_id, current, median_per_kwh: median },
-      })
-      : undefined;
+    const atNetwork = networkContext ? breakEvenKwhPerMonth(tariff, ADHOC_TARIFF_ID, networkContext) : undefined;
     rows.push({
       tariffId: tariff.id,
       title: tariff.name,
@@ -467,7 +570,7 @@ export function breakEvenRows(pointCtx, current, adhocPrices, tariffs, ctx) {
     });
   }
   rows.sort((a, b) => (b.mine - a.mine) || ((a.atPoint ?? Infinity) - (b.atPoint ?? Infinity)));
-  return { rows, adhocAvailable, median };
+  return { rows, adhocAvailable, median, network, networkLabel: networkBaselineLabel(network) };
 }
 
 // ---------------------------------------------------------------------------

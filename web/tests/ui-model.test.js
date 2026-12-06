@@ -221,3 +221,108 @@ test('qualityNotes, resolveNow, stationsStaleHours', () => {
   assert.equal(model.stationsStaleHours(meta, Date.parse('2026-12-08T01:00:00Z'), 48), 49);
   assert.equal(model.stationsStaleHours({}, clock, 48), null);
 });
+
+test('stationHeading: network name, else operator, else "Inny operator"; location name below', () => {
+  const nets = engine.networksById;
+  assert.deepEqual(model.stationHeading(find('pool:1015').props, nets), { title: 'Power Dot', subtitle: 'Stokrotka Syntetyczna Opole' });
+  assert.deepEqual(model.stationHeading(find('pool:1040').props, nets), { title: 'IONITY GmbH Sp. z o.o.', subtitle: 'IONITY Syntetyczne Stryków' });
+  assert.deepEqual(model.stationHeading({ network_id: null, operator_name: '  ', name: '' }, nets),
+    { title: model.NO_OPERATOR_TEXT, subtitle: model.NO_NAME_TEXT });
+  // Unknown network id (not in networks.json) falls back to the operator.
+  assert.equal(model.stationHeading({ network_id: 'nowa', operator_name: 'Operator X', name: 'A' }, nets).title, 'Operator X');
+  // HTML in the data stays a plain string (rendered with textContent).
+  assert.equal(model.stationHeading(find('pool:1051').props, nets).title, 'Comarch <i>Sp. z o.o.</i>');
+  assert.equal(model.stationHeading(undefined, nets).title, model.NO_OPERATOR_TEXT);
+});
+
+test('pointChoiceMode: radio list below the threshold, <select> from it, nothing for one point', () => {
+  assert.equal(model.pointChoiceMode(0, 10), 'none');
+  assert.equal(model.pointChoiceMode(1, 10), 'none');
+  assert.equal(model.pointChoiceMode(2, 10), 'radio');
+  assert.equal(model.pointChoiceMode(9, 10), 'radio');
+  assert.equal(model.pointChoiceMode(10, 10), 'select');
+  assert.equal(model.pointChoiceMode(40, 10), 'select');
+});
+
+test('pointChoices: numbered labels with currents, power and status', () => {
+  const rec = find('pool:1001');
+  const choices = model.pointChoices(rec.props.points, dynamic.points, NOW_MS, 60);
+  assert.equal(choices.length, 3);
+  assert.deepEqual(choices.map((c) => c.id), rec.props.points.map((p) => p.id));
+  assert.equal(choices[0].label.replaceAll('\u00a0', ' '), 'Punkt 1: AC 43 kW · DC 150 kW — wolny');
+  assert.equal(choices[0].status, 'free');
+  assert.ok(choices.every((c) => ['free', 'occupied', 'out_of_service', 'unknown'].includes(c.status)));
+  assert.deepEqual(model.pointChoices(null, dynamic.points, NOW_MS, 60), []);
+});
+
+test('defaultCurrent: last chosen when the point has it, else DC, else AC', () => {
+  assert.equal(model.defaultCurrent(['AC', 'DC'], null), 'DC');
+  assert.equal(model.defaultCurrent(['AC', 'DC'], 'AC'), 'AC');
+  assert.equal(model.defaultCurrent(['AC', 'DC'], 'DC'), 'DC');
+  assert.equal(model.defaultCurrent(['AC'], 'DC'), 'AC');
+  assert.equal(model.defaultCurrent(['DC'], 'AC'), 'DC');
+  assert.equal(model.defaultCurrent(['DC', 'AC'], 'XX'), 'DC');
+  assert.equal(model.defaultCurrent([], 'AC'), null);
+  assert.equal(model.defaultCurrent(undefined, null), null);
+});
+
+test('currentOptions: AC then DC with max power (one switch segment each)', () => {
+  const both = model.currentOptions(find('pool:1001').props.points[0]);
+  assert.deepEqual(both.map((o) => o.current), ['AC', 'DC']);
+  assert.deepEqual(both.map((o) => o.label.replaceAll('\u00a0', ' ')), ['AC 43 kW', 'DC 150 kW']);
+  assert.deepEqual(model.currentOptions(find('pool:1001').props.points[1]).map((o) => o.current), ['DC']);
+  assert.deepEqual(model.currentOptions(null), []);
+});
+
+test('break-even for the network uses the adhoc_override price list (Power Dot), not the EIPA median', () => {
+  const opole = find('pool:1015');
+  const point = opole.props.points[0];
+  const ctx = pointContext(opole.props, point);
+  const run = (current, connector) => model.breakEvenRows(ctx, current, adhocOf(point), tariffs, {
+    engine, connector, networkStats: stats, userTariffIds: [],
+  });
+  // AC: the map shows ad hoc 2,47 (override); EIPA median 2,15 equals the 9,99 plan price ⇒ "never" before the fix.
+  const ac = run('AC', point.connectors.find((c) => c.current === 'AC'));
+  assert.equal(ac.median, 2.15);
+  assert.deepEqual(ac.network, { source: 'network_tariff', perKwh: 2.47, ruleId: 'ac' });
+  assert.equal(ac.networkLabel.replaceAll('\u00a0', ' '), 'Cennik sieci (ad hoc 2,47 zł/kWh)');
+  const sub = ac.rows.find((r) => r.tariffId === 'powerdot-sub-999');
+  assert.ok(Math.abs(sub.atNetwork - 9.99 / (2.47 - 2.15)) < 1e-9);
+  assert.equal(sub.atNetwork, sub.atPoint, 'network price list = price on this point');
+  assert.match(sub.atNetworkText, /^od 32/);
+  // DC: the baseline follows the connector (CCS2 3,11 / CHAdeMO 2,99).
+  const ccs = run('DC', point.connectors.find((c) => c.type === 'CCS2'));
+  const chademo = run('DC', point.connectors.find((c) => c.type === 'CHAdeMO'));
+  assert.equal(ccs.network.perKwh, 3.11);
+  assert.equal(chademo.network.perKwh, 2.99);
+  assert.ok(Math.abs(ccs.rows.find((r) => r.tariffId === 'powerdot-sub-999').atNetwork - 9.99 / (3.11 - 2.39)) < 1e-9);
+  assert.ok(Math.abs(chademo.rows.find((r) => r.tariffId === 'powerdot-sub-2499').atNetwork - 24.99 / (2.99 - 2.19)) < 1e-9);
+  // Without a connector the connector-specific DC rules do not match ⇒ EIPA median.
+  const noConnector = model.networkBaseline(ctx, 'DC', null, stats, engine);
+  assert.deepEqual(noConnector, { source: 'eipa_median', perKwh: 2.72 });
+});
+
+test('break-even for the network: EIPA median for networks without adhoc_override, label says so', () => {
+  const rec = find('pool:1001');
+  const point = rec.props.points[0];
+  const result = model.breakEvenRows(pointContext(rec.props, point), 'AC', adhocOf(point), tariffs, {
+    engine, connector: point.connectors.find((c) => c.current === 'AC'), networkStats: stats, userTariffIds: [],
+  });
+  assert.deepEqual(result.network, { source: 'eipa_median', perKwh: 1.9 });
+  assert.equal(result.networkLabel.replaceAll('\u00a0', ' '), 'Mediana sieci (ad hoc z EIPA 1,90 zł/kWh)');
+  // Operator without a network: no baseline, rows say so.
+  const other = find('pool:1040');
+  const op = other.props.points[0];
+  const none = model.breakEvenRows(pointContext(other.props, op), 'DC', adhocOf(op), tariffs, {
+    engine, connector: op.connectors[0], networkStats: stats, userTariffIds: [],
+  });
+  assert.equal(none.network, null);
+  assert.ok(none.rows.every((r) => r.atNetwork === undefined));
+  assert.equal(model.networkBaselineLabel(null), 'Mediana sieci');
+  // An override tariff that is not valid yet is ignored (EIPA median again).
+  const future = tariffs.map((t) => (t.kind === 'adhoc_override' ? { ...t, valid_from: '2027-01-01' } : t));
+  const futureEngine = { ...engine, tariffsById: new Map(future.map((t) => [t.id, t])) };
+  const opole = find('pool:1015');
+  assert.deepEqual(model.networkBaseline(pointContext(opole.props, opole.props.points[0]), 'AC', null, stats, futureEngine),
+    { source: 'eipa_median', perKwh: 2.15 });
+});

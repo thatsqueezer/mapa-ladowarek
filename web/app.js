@@ -39,6 +39,8 @@ const state = {
   storage: null,
   storageError: null,
   panel: { view: null, opener: null, stationKey: null, pointId: null, connectors: {} },
+  /** Key of the station shown in the panel; its marker is highlighted (marker-selected). */
+  selectedKey: null,
   pending: null,
   nearby: { geo: null, circle: null, timer: null, message: '' },
   map: null,
@@ -133,20 +135,50 @@ function clusterIcon(cluster) {
 }
 
 const iconCache = new Map();
+const MARKER_SIZE = 20;
+const SELECTED_MARKER_SIZE = 30;
+/** Selected marker above the others (riseOnHover adds 250). */
+const SELECTED_Z_OFFSET = 10000;
 
-function markerIcon(status, suspect) {
-  const key = `${status}:${suspect}`;
+function markerIcon(status, suspect, selected = false) {
+  const key = `${status}:${suspect}:${selected}`;
   if (!iconCache.has(key)) {
+    const size = selected ? SELECTED_MARKER_SIZE : MARKER_SIZE;
     iconCache.set(key, L.divIcon({
-      className: `marker marker-${status}${suspect ? ' marker-suspect' : ''}`,
-      iconSize: L.point(20, 20),
+      className: `marker marker-${status}${suspect ? ' marker-suspect' : ''}${selected ? ' marker-selected' : ''}`,
+      iconSize: L.point(size, size),
     }));
   }
   return iconCache.get(key);
 }
 
 function markerTitle(record) {
-  return `${record.props.name || 'Lokalizacja bez nazwy'} — ${STATUS_TEXT[record.status]}`;
+  const selected = state.selectedKey === record.key ? ' (wybrana)' : '';
+  return `${record.props.name || 'Lokalizacja bez nazwy'} — ${STATUS_TEXT[record.status]}${selected}`;
+}
+
+/** Re-apply icon and title (status or selection changed). DivIcon reuses the element, so focus stays. */
+function refreshMarker(record) {
+  const marker = state.markers.get(record.key);
+  if (!marker) return;
+  const selected = state.selectedKey === record.key;
+  marker.options.title = markerTitle(record);
+  marker.setIcon(markerIcon(record.status, record.props.suspect === true, selected));
+  // Leaflet sets `title` only on a new icon element; a reused DivIcon element keeps the old one.
+  const el = marker.getElement();
+  if (el) el.title = marker.options.title;
+  marker.setZIndexOffset(selected ? SELECTED_Z_OFFSET : 0);
+}
+
+/** Highlight the marker of the station in the panel (null: none); the previous one loses the highlight. */
+function selectMarker(key) {
+  const previous = state.selectedKey;
+  if (previous === key) return;
+  state.selectedKey = key;
+  for (const k of [previous, key]) {
+    const record = k == null ? null : state.recordsByKey.get(k);
+    if (record) refreshMarker(record);
+  }
 }
 
 /** Markers are created with status "unknown"; updateMarkerStatuses() recolours them when dynamic.json arrives. */
@@ -176,9 +208,7 @@ function updateMarkerStatuses() {
     const status = model.stationStatus(record, state.data.dynamic.points, nowMs, CONFIG.statusMaxAgeMin);
     if (status === record.status) continue;
     record.status = status;
-    const marker = state.markers.get(record.key);
-    marker.options.title = markerTitle(record);
-    marker.setIcon(markerIcon(status, record.props.suspect === true));
+    refreshMarker(record);
   }
 }
 
@@ -244,7 +274,7 @@ function openFromHash() {
   const record = match ? state.recordsByKey.get(match[1]) : null;
   if (!record) return;
   openStation(record.key, null);
-  showOnMap(record);
+  revealOnMap(record);
 }
 
 /** Pixel offset of the map area not covered by the panel: {dx, dy} (half the panel size). */
@@ -271,6 +301,22 @@ function showOnMap(record) {
   map.setView(map.unproject(target, zoom), zoom);
 }
 
+/**
+ * Make the station's marker visible: when it is inside a cluster, zoom in
+ * (or spiderfy at max zoom) with markercluster's zoomToShowLayer, then centre
+ * it next to the panel. Zooming in never re-clusters a marker, so showOnMap
+ * (zoom >= focusZoom) keeps it visible.
+ */
+function revealOnMap(record) {
+  const marker = state.markers.get(record.key);
+  // __parent is set once markercluster has placed the marker (chunkedLoading may still be running).
+  if (marker && state.clusters.hasLayer(marker) && marker.__parent) {
+    state.clusters.zoomToShowLayer(marker, () => showOnMap(record));
+  } else {
+    showOnMap(record);
+  }
+}
+
 /** Centre of the visible (not covered) part of the map. */
 function visibleCenter() {
   const size = state.map.getSize();
@@ -279,16 +325,31 @@ function visibleCenter() {
   return state.map.containerPointToLatLng(point);
 }
 
+/** Panel heading: a string, or {title, subtitle} (station: network, then location name in smaller type). */
+function setPanelTitle(heading) {
+  const el = $('panel-title');
+  if (typeof heading === 'string') {
+    el.textContent = heading;
+    return;
+  }
+  clear(el);
+  append(el, [
+    h('span', { className: 'panel-title-main' }, heading.title),
+    heading.subtitle ? [h('span', { className: 'sr-only' }, ', '), h('span', { className: 'panel-subtitle' }, heading.subtitle)] : null,
+  ]);
+}
+
 function openPanel(view, title, opener) {
   if (view !== 'station' && state.panel.stationKey) {
     setHash('');
     state.panel.stationKey = null;
+    selectMarker(null);
   }
   const panel = $('panel');
   if (state.panel.view === 'nearby' && view !== 'nearby') removeNearbyCircle();
   state.panel.view = view;
   if (opener !== undefined) state.panel.opener = opener;
-  $('panel-title').textContent = title;
+  setPanelTitle(title);
   clear($('panel-body'));
   panel.hidden = false;
   panel.dataset.view = view;
@@ -309,6 +370,7 @@ function closePanel() {
   state.panel.view = null;
   if (state.panel.stationKey) setHash('');
   state.panel.stationKey = null;
+  selectMarker(null);
   setExpanded(null);
   const opener = state.panel.opener;
   state.panel.opener = null;
@@ -383,56 +445,79 @@ function openStation(key, opener, pointId = null) {
     state.panel.pointId = pointId;
     state.panel.connectors = {};
   }
-  const body = openPanel('station', record.props.name || 'Lokalizacja bez nazwy', opener);
+  const body = openPanel('station', model.stationHeading(record.props, state.engine.networksById), opener);
   state.panel.stationKey = key;
+  selectMarker(key);
   setHash(`#${HASH_PREFIX}${key}`);
   renderStation(body, record);
   focusPanelTitle();
 }
 
+/** Address as an accordion header (collapsed); details: network, operator, directions, opening hours. */
+function stationDetails(p) {
+  const network = model.networkName(p.network_id, state.engine.networksById);
+  const hours = formatOpeningHours(p.opening_hours);
+  return h('details', { className: 'station-info' },
+    h('summary', { className: 'station-address' },
+      p.address || p.city || 'Adres nieznany',
+      h('span', { className: 'sr-only' }, ' — szczegóły lokalizacji')),
+    h('div', { className: 'station-meta' },
+      h('p', null, network ? `Sieć: ${network}` : 'Operator spoza obsługiwanych sieci'),
+      h('p', null, `Operator: ${p.operator_name || 'brak danych'}`),
+      p.directions ? h('p', { className: 'station-directions' }, `Dojazd: ${p.directions}`) : null,
+      hours.length === 1
+        ? h('p', null, `Godziny otwarcia: ${hours[0]}`)
+        : [h('p', null, 'Godziny otwarcia:'), h('ul', { className: 'hours' }, hours.map((line) => h('li', null, line)))]));
+}
+
+/** Radio list of points (fewer than CONFIG.pointSelectFrom); arrows move between them natively. */
+function pointRadios(choices, selectedId, onChange) {
+  return h('fieldset', { className: 'point-choice' },
+    h('legend', null, `Punkt ładowania (${choices.length})`),
+    choices.map((choice) => {
+      const id = `point-${choice.id}`;
+      const input = h('input', { type: 'radio', name: 'point', id, value: String(choice.id), checked: choice.id === selectedId });
+      input.addEventListener('change', () => {
+        if (input.checked) onChange(choice.id);
+      });
+      return h('div', { className: 'radio' }, input,
+        h('label', { for: id }, h('span', { className: `dot dot-${choice.status}`, 'aria-hidden': 'true' }), choice.label));
+    }));
+}
+
 function renderStation(body, record) {
   const p = record.props;
-  const network = model.networkName(p.network_id, state.engine.networksById);
-  append(body, [
-    h('p', { className: 'station-address' }, p.address || p.city || ''),
-    h('p', { className: 'station-meta' },
-      network ? `Sieć: ${network}` : 'Operator spoza obsługiwanych sieci',
-      h('br'), `Operator: ${p.operator_name || 'brak danych'}`),
-  ]);
+  body.append(stationDetails(p));
   if (p.suspect) {
     body.append(h('p', { className: 'warn', role: 'note' },
       'Uwaga: położenie tej lokalizacji w EIPA wygląda na błędne (współrzędne poza Polską lub zamienione).'));
   }
   if (p.closed_until) body.append(h('p', { className: 'warn' }, `Zamknięte do ${formatDateTime(p.closed_until)}.`));
-  if (p.directions) body.append(h('p', { className: 'station-directions' }, `Dojazd: ${p.directions}`));
-  const hours = formatOpeningHours(p.opening_hours);
-  body.append(hours.length === 1
-    ? h('p', null, `Godziny otwarcia: ${hours[0]}`)
-    : h('details', { className: 'hours' }, h('summary', null, 'Godziny otwarcia'), h('ul', null, hours.map((line) => h('li', null, line)))));
 
   const points = p.points ?? [];
   if (state.panel.pointId == null || !points.some((pt) => pt.id === state.panel.pointId)) {
     state.panel.pointId = points[0]?.id ?? null;
   }
-  const dynPoints = state.data.dynamic.points;
-  if (points.length > 1) {
-    const options = points.map((pt, i) => {
-      const st = model.describePointStatus(dynPoints[String(pt.id)], state.now.nowMs, CONFIG.statusMaxAgeMin);
-      return [pt.id, `Punkt ${i + 1}: ${model.pointLabel(pt, st.text)}`];
-    });
-    body.append(select('point-select', `Punkt ładowania (${points.length})`, options, state.panel.pointId, (value) => {
-      state.panel.pointId = Number(value);
-      state.panel.connectors = {};
-      rerender(pointBox, renderPoint);
-    }));
-  }
-  body.append(kwhControl('station-kwh', () => rerender(pointBox, renderPoint)));
   const pointBox = h('div', { className: 'point-box' });
-  body.append(pointBox);
   const renderPoint = (box) => {
     const point = points.find((pt) => pt.id === state.panel.pointId);
     if (point) renderPointPrices(box, record, point);
   };
+  const choosePoint = (id) => {
+    state.panel.pointId = id;
+    state.panel.connectors = {};
+    rerender(pointBox, renderPoint);
+  };
+  const mode = model.pointChoiceMode(points.length, CONFIG.pointSelectFrom);
+  if (mode !== 'none') {
+    const choices = model.pointChoices(points, state.data.dynamic.points, state.now.nowMs, CONFIG.statusMaxAgeMin);
+    body.append(mode === 'radio'
+      ? pointRadios(choices, state.panel.pointId, choosePoint)
+      : select('point-select', `Punkt ładowania (${points.length})`, choices.map((c) => [c.id, c.label]), state.panel.pointId,
+        (value) => choosePoint(Number(value))));
+  }
+  body.append(kwhControl('station-kwh', () => rerender(pointBox, renderPoint)));
+  body.append(pointBox);
   renderPoint(pointBox);
   body.append(h('p', { className: 'disclaimer' },
     'Ceny orientacyjne, liczone z danych EIPA i ręcznie weryfikowanych cenników. Przed ładowaniem sprawdź cenę w aplikacji lub na ładowarce.'));
@@ -449,25 +534,49 @@ function renderPointPrices(box, record, point) {
       `${connectorText(c.type)} ${formatKw(c.power_kw)} ${c.current}${c.cable_attached ? ' (z kablem)' : ''}`
     )).join('; ')}`),
   ]);
-  for (const current of model.CURRENTS) {
-    if ((point.currents ?? []).includes(current)) box.append(renderCurrentSection(record, point, current, dyn?.adhoc ?? []));
-  }
+  // One price table: the current last chosen by the user when the point has it, else DC (D-048).
+  const current = model.defaultCurrent(point.currents, state.prefs.current);
+  if (current == null) return;
+  const refresh = () => rerender(box, (b) => renderPointPrices(b, record, point));
+  box.append(renderCurrentSection(record, point, current, dyn?.adhoc ?? [], refresh));
 }
 
-function renderCurrentSection(record, point, current, adhoc) {
+/** AC/DC switch: radio group styled as segments (arrows switch, the choice is remembered). */
+function currentSwitch(options, current, onChange) {
+  return h('fieldset', { className: 'segmented' },
+    h('legend', { className: 'sr-only' }, 'Rodzaj prądu'),
+    options.map((option) => {
+      const id = `current-${option.current}`;
+      const input = h('input', { type: 'radio', name: 'current', id, value: option.current, checked: option.current === current });
+      input.addEventListener('change', () => {
+        if (input.checked) onChange(option.current);
+      });
+      return [input, h('label', { for: id }, option.label)];
+    }));
+}
+
+function renderCurrentSection(record, point, current, adhoc, refresh) {
   const ctx = pointContext(record.props, point);
-  const section = h('section', { className: 'current-section', 'aria-labelledby': `cur-${current}` },
-    h('h3', { id: `cur-${current}` }, CURRENT_TEXT[current]));
-  const options = model.connectorOptions(point, current);
-  let connector = options[0]?.connector ?? null;
+  const options = model.currentOptions(point);
+  const both = options.length > 1;
+  const section = h('section', { className: 'current-section', 'aria-labelledby': 'prices-heading' },
+    h('h3', { id: 'prices-heading' }, both ? 'Ceny' : `Ceny — ${CURRENT_TEXT[current]}`));
+  if (both) {
+    section.append(currentSwitch(options, current, (value) => {
+      state.prefs.current = value;
+      persist();
+      refresh();
+    }));
+  }
+  const connectors = model.connectorOptions(point, current);
+  let connector = connectors[0]?.connector ?? null;
   if (model.pricesDependOnConnector(ctx, current, adhoc, state.tariffs, state.engine)) {
-    const chosen = options.find((o) => o.key === state.panel.connectors[current]) ?? options[0];
+    const chosen = connectors.find((o) => o.key === state.panel.connectors[current]) ?? connectors[0];
     connector = chosen.connector;
-    section.append(select(`connector-${current}`, 'Złącze (ceny zależą od złącza)', options.map((o) => [o.key, o.label]),
+    section.append(select(`connector-${current}`, 'Złącze (ceny zależą od złącza)', connectors.map((o) => [o.key, o.label]),
       chosen.key, (value) => {
         state.panel.connectors[current] = value;
-        const box = section.parentElement;
-        rerender(box, (b) => renderPointPrices(b, record, point));
+        refresh();
       }));
   }
   const ranked = rankTariffs(ctx, current, adhoc, state.tariffs, { ...engineOptions(), connector });
@@ -525,11 +634,10 @@ function renderBreakEven(ctx, current, adhoc, connector) {
     box.append(h('p', null, 'Żaden abonament z naszej listy nie obejmuje tego punktu.'));
     return box;
   }
-  const medianText = result.median != null ? ` (ad hoc ${formatPerKwh({ available: true, per_kwh: result.median })})` : '';
   box.append(h('ul', null, result.rows.map((row) => h('li', { className: row.mine ? 'mine' : null },
     h('strong', null, row.title), ` (${row.provider}, ${row.monthlyFee}/mies.${row.mine ? ', moja' : ''})`,
     h('br'), `Na tym punkcie: ${row.atPointText}`,
-    h('br'), `Mediana sieci${medianText}: ${row.atNetworkText}`))));
+    h('br'), `${result.networkLabel}: ${row.atNetworkText}`))));
   return box;
 }
 
@@ -738,7 +846,7 @@ function fillNearbyResults(container) {
     const button = h('button', { type: 'button', className: 'linklike nearby-name' }, item.record.props.name || 'Lokalizacja bez nazwy');
     button.addEventListener('click', () => {
       openStation(item.record.key, $('toolbar').querySelector('[data-view="nearby"]'), item.point.id);
-      showOnMap(item.record);
+      revealOnMap(item.record);
     });
     const asterisk = item.entry.price.reason === 'adhoc_time_fee_uninterpreted' ? '*' : '';
     return h('li', null, button,

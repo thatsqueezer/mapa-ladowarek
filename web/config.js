@@ -42,6 +42,12 @@ export const CONFIG = Object.freeze({
   defaultRadiusKm: 25,
   nearbyLimit: 10,
 
+  /**
+   * Station panel: points are listed as radio buttons; from this many points
+   * on, a <select> is used instead (a long list would push the prices down).
+   */
+  pointSelectFrom: 10,
+
   /** Session energy slider. */
   kwh: Object.freeze({ min: 5, max: 100, step: 5, default: 30 }),
 

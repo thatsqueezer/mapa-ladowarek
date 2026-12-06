@@ -73,3 +73,15 @@ test('sanitizePrefs drops unknown tariffs and clamps numbers', () => {
   assert.deepEqual(sanitizePrefs([1, 2], CONFIG), defaultPrefs(CONFIG));
   assert.deepEqual(sanitizePrefs('x', CONFIG), defaultPrefs(CONFIG));
 });
+
+test('current last chosen in the station panel: AC/DC kept, anything else → null', () => {
+  assert.equal(defaultPrefs(CONFIG).current, null);
+  for (const value of ['AC', 'DC']) {
+    const storage = new MemoryStorage();
+    savePrefs(storage, CONFIG, { ...defaultPrefs(CONFIG), current: value });
+    assert.equal(loadPrefs(storage, CONFIG).prefs.current, value);
+  }
+  for (const bad of ['ac', 'XX', 1, true, null, undefined, ['DC'], { DC: 1 }]) {
+    assert.equal(sanitizePrefs({ current: bad }, CONFIG).current, null, String(bad));
+  }
+});
