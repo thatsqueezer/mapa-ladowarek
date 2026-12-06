@@ -178,3 +178,36 @@ Wyrażenia regularne wykonuje tylko Python (PLAN §4.4 tak samo traktuje wzorce 
 - `fixtures/pricing-cases.json` ma własną, zamrożoną kopię sieci, interpretacji i taryf (`shared`) + taryfy testowe, żeby zmiany danych w WP8 nie zmieniały oczekiwanych wyników. Ta sama kopia jest bazą dla celowo zepsutych przykładów w `importer/tests/invalid/`.
 
 **Powód:** spójność fixtures z kontraktem bez ręcznego utrzymywania kilku kopii.
+
+## D-023 · 2026-12-06 · Potwierdzenie D-019 i korekty semantyki silnika (WP4)
+
+**Decyzja:** WP4 potwierdza semantykę z D-019 (55 pierwotnych przypadków `fixtures/pricing-cases.json` bez zmian oczekiwanych wyników) z czterema korektami, wprowadzonymi jednocześnie w `tools/pricing_reference.py` i `web/pricing.js`:
+
+1. **`free_windows` a zmiana czasu.** Implementacja referencyjna liczyła okna na „gołym” czasie lokalnym (start + minuty jako godzina na zegarze), więc w noc zmiany czasu myliła się o godzinę. Teraz minuty sesji to czas rzeczywisty, a okna (godziny lokalne Europe/Warsaw) są zamieniane na chwile w czasie z uwzględnieniem DST: okno 22:00–08:00 trwa w marcu 9 h, w październiku 11 h. Godzina lokalna, która nie istnieje (wiosną 02:00–03:00), dostaje przesunięcie sprzed zmiany, a godzina podwójna (jesienią 02:00–03:00) oznacza pierwsze wystąpienie. To ta sama reguła co `zoneinfo` z `fold=0` w Pythonie. Nowe przypadki: `dst-spring-forward-window`, `dst-fall-back-window`.
+2. **Cykl `percent_of_tariff` albo brak taryfy bazowej** (dane niepoprawne, `validate.py` je odrzuca). Wcześniej był wyjątek, teraz taryfa jest niedostępna z `reason: "base_tariff_unavailable"` i `rule_id` swojej reguły. Silnik w przeglądarce nie może wywrócić całej mapy przez jeden błędny wpis. Nowy przypadek: `percent-of-tariff-cycle` (`data_valid: false`).
+3. **Break-even dla mediany sieci z baseline innym niż `adhoc`.** Implementacja referencyjna ignorowała `baseline_id` i zawsze porównywała z medianą ad hoc, więc np. „MAX vs STANDARD” dawało wynik „MAX vs ad hoc”. Teraz baseline `adhoc` = mediana (bez zmian), a inna taryfa jest liczona na tym samym punkcie wirtualnym co abonament. Nowy przypadek: `break-even-network-median-vs-tariff`.
+4. **Opłata czasowa bez stawki** (efekt `time_fee` na wpisie kWh bez `params.per_min`, co `validate.py` odrzuca) jest traktowana jak opłata nieinterpretowana (`reason: "adhoc_time_fee_uninterpreted"`), a nie jako błąd albo `NaN`.
+
+Opis w `conventions` (`session_cost`, `break_even`, `tariffs`) zaktualizowany. `pricing_reference.py` dostał CLI (`python3 tools/pricing_reference.py < partia.json`), z którego korzysta test zgodności JS↔Python (`web/tests/pricing-parity.test.js`).
+
+**Powód:** PLAN §4.0 wymaga okien w czasie Europe/Warsaw z uwzględnieniem DST. PLAN §5 każe chronić rekurencję przed cyklem. Break-even ma porównywać abonament z wybranym baseline. Pierwotne przypadki tych sytuacji nie obejmowały, dlatego ich wyniki się nie zmieniły.
+
+## D-024 · 2026-12-06 · API silnika cen i rozstrzygnięcia niejednoznaczności (WP4, do potwierdzenia)
+
+**Decyzja (do potwierdzenia):** `web/pricing.js` realizuje sygnatury z PLAN §5 z tymi doprecyzowaniami (opis i przykład: `web/README.md`):
+
+- **Punkt:** `point` to obiekt `{pool_id, network_id, operator_id, currents, connectors}` łączący właściwości Feature i punkt z `stations.json` (pomocnik `pointContext`). Sam punkt z §4.2 nie ma `pool_id`, sieci ani operatora.
+- **Opcje ponad §5:** `networksById` (bez niego nie da się sprawdzić `own_stations_only`) i `connector` (D-013). `tariffsById` może być `Map` albo obiektem i musi zawierać **wszystkie** taryfy, bo służy do znalezienia `adhoc_override` i taryf bazowych. `tariff`/`subscription`/`baseline` mogą być obiektem albo `id`. `"adhoc"` oznacza taryfę syntetyczną.
+- **Czas:** `now` jest wymagany: ISO 8601 ze strefą, `Date` albo milisekundy. Brak `now` albo czas bez strefy daje `TypeError`, bo silnik nigdy nie czyta zegara. `sessionCost` wymaga liczby `minutes` (czas z kWh liczy osobno `estimateMinutes`). `start_local` albo `start` (chwila UTC) jest wymagany tylko przy opłacie z `free_windows`. Bez nich `sessionCost` rzuca błąd zamiast cicho pominąć okna.
+- **`estimateMinutes`:** brak mocy auta oznacza, że liczy się tylko moc złącza.
+- **Świeżość:** nie jest częścią wyniku `priceForPoint`, bo dotyczy taryfy, a nie ceny na punkcie, a wynik `priceForPoint` ma zostać zgodny z implementacją referencyjną. Odpowiada za nią osobna funkcja `tariffFreshness(tariff, now)`. Wiek liczony jest w dniach od `verified_at` do lokalnej daty `now`. `stale` oznacza > 45 dni (ostrzeżenie), `outdated` oznacza > 90 dni (cena szara). W `rankTariffs` taryfa `outdated` ma `rankable: false` i trafia za taryfy z aktualną weryfikacją. Taryfa `adhoc` nie ma daty weryfikacji (`freshness: null`).
+- **`rankTariffs`:** lista obejmuje taryfę `adhoc`, ale nie obejmuje taryf `adhoc_override` (D-019). Zawiera też taryfy niedostępne (na końcu, z `reason`), żeby UI mogło wyjaśnić brak ceny.
+  - Taryfa `adhoc` ma zawsze `mine: true`, bo każdy może zapłacić ad hoc.
+  - Domyślne złącze to najmocniejsze złącze danego prądu. Domyślny start sesji to `now`.
+  - Bez `minutes` czas jest liczony z kWh (`carPowerKw`: liczba albo `{AC, DC}`).
+  - Zakres ceny daje `cost_range`, liczone z krańców zakresu. W sortowaniu liczy się **dolny kraniec** zakresu (do potwierdzenia: alternatywą jest górny kraniec, czyli wariant ostrożny).
+  - Przy równym koszcie najpierw idą taryfy użytkownika, potem kolejność wejścia.
+- **Zaokrąglenia:** silnik zwraca pełną precyzję. `roundPln` (2 miejsca, połówki od zera) służy tylko do wyświetlania.
+- **Wydajność:** wynik ceny bazowej ad hoc i taryf jest zapamiętywany w obrębie jednego wywołania. Przesunięcia strefy są w pamięci podręcznej w 15-minutowych przedziałach, bo zmiany czasu wypadają o pełnych godzinach UTC. `rankTariffs` dla 15 000 punktów × 10 taryf trwa ok. 110–125 ms (Node 22, mediana z 3 przebiegów).
+
+**Powód:** PLAN §5 podaje sygnatury bez kształtu argumentów, a wymienione opcje są potrzebne do spełnienia §4.6 (stacje własne, złącze). PLAN §8 pkt 8 każe w takich miejscach wybrać najprostszy wariant zgodny z kontraktem.
