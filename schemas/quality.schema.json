@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thatsqueezer/mapa-ladowarek/schemas/quality.schema.json",
+  "title": "site/data/quality.json — raport jakości importu (PLAN §6 WP2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "generated_at", "ok", "force_publish", "counts", "filtered", "suspect", "shares_pct",
+    "previous", "blockers", "warnings", "unmapped_operators_top"
+  ],
+  "properties": {
+    "generated_at": {"$ref": "#/$defs/utc"},
+    "ok": {"type": "boolean", "description": "true = brak blokad (publikacja dozwolona)"},
+    "force_publish": {"type": "boolean"},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["features", "pools", "stations", "points", "points_with_adhoc_price", "points_with_status", "operators", "operators_mapped"],
+      "properties": {
+        "features": {"$ref": "#/$defs/count"},
+        "pools": {"$ref": "#/$defs/count"},
+        "stations": {"$ref": "#/$defs/count"},
+        "points": {"$ref": "#/$defs/count"},
+        "points_with_adhoc_price": {"$ref": "#/$defs/count"},
+        "points_with_status": {"$ref": "#/$defs/count"},
+        "operators": {"$ref": "#/$defs/count"},
+        "operators_mapped": {"$ref": "#/$defs/count"}
+      }
+    },
+    "filtered": {
+      "description": "Rekordy EIPA pominięte przy imporcie.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["non_electric_stations", "points_without_electric_connector", "prices_null", "prices_other_unit", "prices_history_dropped", "orphans"],
+      "properties": {
+        "non_electric_stations": {"$ref": "#/$defs/count"},
+        "points_without_electric_connector": {"$ref": "#/$defs/count"},
+        "prices_null": {"$ref": "#/$defs/count"},
+        "prices_other_unit": {"$ref": "#/$defs/count"},
+        "prices_history_dropped": {"$ref": "#/$defs/count"},
+        "orphans": {"$ref": "#/$defs/count"}
+      }
+    },
+    "suspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locations", "prices"],
+      "properties": {
+        "locations": {"$ref": "#/$defs/count"},
+        "prices": {"$ref": "#/$defs/count"}
+      }
+    },
+    "shares_pct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["points_with_adhoc_price", "points_with_status", "points_mapped", "operators_mapped"],
+      "properties": {
+        "points_with_adhoc_price": {"$ref": "#/$defs/pct"},
+        "points_with_status": {"$ref": "#/$defs/pct"},
+        "points_mapped": {"$ref": "#/$defs/pct"},
+        "operators_mapped": {"$ref": "#/$defs/pct"}
+      }
+    },
+    "previous": {
+      "description": "Porównanie z poprzednią publikacją (--previous-dir); null = brak poprzedniej (ostrzeżenie, bez blokady).",
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["features", "points_with_status_pct", "features_drop_pct", "status_share_drop_pp"],
+          "properties": {
+            "features": {"$ref": "#/$defs/count"},
+            "points_with_status_pct": {"$ref": "#/$defs/pct"},
+            "features_drop_pct": {"type": "number"},
+            "status_share_drop_pp": {"type": "number"}
+          }
+        }
+      ]
+    },
+    "blockers": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
+    "warnings": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
+    "unmapped_operators_top": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operator_id", "name", "points"],
+        "properties": {
+          "operator_id": {"type": "integer", "minimum": 1},
+          "name": {"type": ["string", "null"]},
+          "points": {"$ref": "#/$defs/count"}
+        }
+      }
+    }
+  },
+  "if": {"properties": {"blockers": {"maxItems": 0}}},
+  "then": {"properties": {"ok": {"const": true}}},
+  "else": {"properties": {"ok": {"const": false}}},
+  "$defs": {
+    "utc": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "format": "date-time"},
+    "count": {"type": "integer", "minimum": 0},
+    "pct": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "message": {"type": "string"}
+      }
+    }
+  }
+}

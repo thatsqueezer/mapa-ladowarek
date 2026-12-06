@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thatsqueezer/mapa-ladowarek/schemas/tariffs.schema.json",
+  "title": "data/tariffs.json — taryfy (PLAN §4.6)",
+  "description": "Ręcznie utrzymywane taryfy. Reguły ponad schemat (unikalność, odwołania, cykle, konflikty specyficzności, schedule == null) sprawdza importer/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tariffs"],
+  "properties": {
+    "notes": {"type": "string"},
+    "tariffs": {"type": "array", "items": {"$ref": "#/$defs/tariff"}}
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date"},
+    "hhmm": {"type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"},
+    "hhmm_end": {"type": "string", "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "maxLength": 60},
+    "https_url": {"type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 2000},
+    "connector_type": {
+      "enum": ["CCS2", "CCS1", "CHAdeMO", "Type2", "Type1", "Tesla", "Domestic", "IEC309", "MCS", "Other"]
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {"from": {"$ref": "#/$defs/hhmm"}, "to": {"$ref": "#/$defs/hhmm_end"}}
+    },
+    "tariff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "provider", "name", "kind", "monthly_fee", "currency", "prices_include_vat",
+        "included_kwh", "discount_cap_kwh", "trial_months", "min_commitment_months",
+        "valid_from", "valid_to", "source_url", "source_type", "verified_at", "verified_by",
+        "notes", "rules"
+      ],
+      "properties": {
+        "id": {"allOf": [{"$ref": "#/$defs/id"}, {"not": {"const": "adhoc"}}],
+               "description": "\"adhoc\" jest zarezerwowane dla syntetycznej taryfy silnika."},
+        "provider": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["payg", "subscription", "membership", "adhoc_override"]},
+        "monthly_fee": {"type": "number", "minimum": 0},
+        "currency": {"const": "PLN"},
+        "prices_include_vat": {"const": true},
+        "included_kwh": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "discount_cap_kwh": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "trial_months": {"type": "integer", "minimum": 0},
+        "min_commitment_months": {"type": "integer", "minimum": 0},
+        "valid_from": {"$ref": "#/$defs/date"},
+        "valid_to": {"oneOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+        "source_url": {"$ref": "#/$defs/https_url"},
+        "source_type": {"enum": ["website", "pdf", "press", "in_app", "user_report"]},
+        "verified_at": {"$ref": "#/$defs/date"},
+        "verified_by": {"type": "string", "minLength": 1},
+        "notes": {"type": ["string", "null"]},
+        "rules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/rule"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"enum": ["payg", "adhoc_override"]}}, "required": ["kind"]},
+          "then": {"properties": {"monthly_fee": {"const": 0}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "adhoc_override"}}, "required": ["kind"]},
+          "then": {
+            "properties": {
+              "rules": {"items": {"properties": {"energy": {"properties": {"type": {"const": "fixed_per_kwh"}}}}}}
+            }
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "match", "energy", "session_fee", "time_fees", "adhoc_time_fees"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "match": {"$ref": "#/$defs/match"},
+        "energy": {"$ref": "#/$defs/energy"},
+        "session_fee": {"type": "number", "minimum": 0},
+        "time_fees": {"type": "array", "items": {"$ref": "#/$defs/time_fee"}},
+        "adhoc_time_fees": {"enum": ["inherit", "ignore"]},
+        "notes": {"type": "string"}
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "networks", "own_stations_only", "pool_ids", "connector_types", "current",
+        "power_kw_min", "power_kw_max", "exclude_pool_ids", "schedule"
+      ],
+      "properties": {
+        "networks": {
+          "oneOf": [
+            {"const": "*"},
+            {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}
+          ]
+        },
+        "own_stations_only": {"type": "boolean"},
+        "pool_ids": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}
+          ]
+        },
+        "connector_types": {
+          "oneOf": [
+            {"type": "null"},
+            {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/connector_type"}}
+          ]
+        },
+        "current": {"enum": ["AC", "DC", "any"]},
+        "power_kw_min": {"type": ["number", "null"], "minimum": 0},
+        "power_kw_max": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "exclude_pool_ids": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "schedule": {
+          "description": "MVP: zawsze null (validate.py odrzuca inne wartości). Format na przyszłość poniżej.",
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["weekdays", "from", "to"],
+                "properties": {
+                  "weekdays": {"type": "array", "minItems": 1, "uniqueItems": true,
+                               "items": {"type": "integer", "minimum": 1, "maximum": 7}},
+                  "from": {"$ref": "#/$defs/hhmm"},
+                  "to": {"$ref": "#/$defs/hhmm_end"}
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "energy": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["fixed_per_kwh", "same_as_adhoc", "percent_of_adhoc", "adhoc_plus", "percent_of_tariff"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "fixed_per_kwh"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["type", "value"],
+            "properties": {"type": true, "value": {"type": "number", "minimum": 0}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "same_as_adhoc"}}},
+          "then": {"additionalProperties": false, "properties": {"type": true}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "percent_of_adhoc"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["type", "value"],
+            "properties": {"type": true, "value": {"type": "number", "exclusiveMinimum": -100}}
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "adhoc_plus"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["type", "value"],
+            "properties": {
+              "type": true,
+              "value": {"type": "number"},
+              "min": {"type": ["number", "null"], "minimum": 0},
+              "max": {"type": ["number", "null"], "minimum": 0}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "percent_of_tariff"}}},
+          "then": {
+            "additionalProperties": false,
+            "required": ["type", "base_tariff", "value"],
+            "properties": {
+              "type": true,
+              "base_tariff": {"$ref": "#/$defs/id"},
+              "value": {"type": "number", "exclusiveMinimum": -100}
+            }
+          }
+        }
+      ]
+    },
+    "time_fee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "per_min", "from_min", "to_min", "clock", "increment_min", "cap_pln", "free_windows"],
+      "properties": {
+        "kind": {"enum": ["idle", "time"]},
+        "per_min": {"type": "number", "minimum": 0},
+        "from_min": {"type": "number", "minimum": 0},
+        "to_min": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "clock": {"enum": ["session_start", "charging_end"]},
+        "increment_min": {"type": "number", "exclusiveMinimum": 0},
+        "cap_pln": {"type": ["number", "null"], "minimum": 0},
+        "free_windows": {"type": "array", "items": {"$ref": "#/$defs/window"}}
+      }
+    }
+  }
+}
