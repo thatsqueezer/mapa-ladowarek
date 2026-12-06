@@ -1,0 +1,6014 @@
+{
+  "version": 1,
+  "description": "Wspólne przypadki testowe silnika cen (PLAN §5) — wejście i oczekiwany wynik. Używane przez testy JS (WP4) i testy Pythona (WP1: tools/pricing_reference.py sprawdza każdy wynik). Wartości bez zaokrągleń; porównanie liczb z tolerancją 1e-9 (względną dla |x| > 1).",
+  "conventions": {
+    "call": "priceForPoint — pola expected.price odpowiadają wynikowi priceForPoint (§5) rozszerzonemu o min_session_cost; expected.session_cost = sessionCost(wynik, input.session); expected.minutes — gdy input.session.minutes = null, czas liczony z kWh (§5: kwh / min(moc złącza, car_power_kw) × 60 × k, k = 1.25 DC / 1.05 AC). breakEvenKwhPerMonth — expected.break_even_kwh (null = nigdy się nie opłaca).",
+    "input": "pool = właściwości Feature ze stations.json (pool_id, network_id, operator_id); point = punkt (currents, connectors); connector = złącze, dla którego liczymy (para prąd + złącze z §4.6); adhoc = wpisy z dynamic.json (§4.3) dla punktu; tariff_id = id taryfy z shared.tariffs + cases[].tariffs albo \"adhoc\" (taryfa syntetyczna); now = chwila (UTC), ważność taryfy liczona dla daty lokalnej Europe/Warsaw; session.start_local = czas lokalny Europe/Warsaw (bez strefy).",
+    "tariffs": "Dostępne taryfy = shared.tariffs + cases[].tariffs. cases[].data_valid = false oznacza dane celowo niepoprawne (validate.py je odrzuca) — przypadek sprawdza tylko zachowanie obronne silnika.",
+    "own_station": "Stacja własna = operator_id punktu ∈ own_operator_ids sieci network_id (shared.networks).",
+    "unavailable": "available=false ⇒ per_kwh=null, per_kwh_range=null, time_fees=[], session_fee=null, min_session_cost=null, warnings=[], rule_id = id dopasowanej reguły albo null.",
+    "time_fees": "Kolejność: opłaty z reguły taryfy (source \"tariff\"), potem opłaty ad hoc (source \"adhoc\"): najpierw przypięte do ceny energii (literal_rules time_fee na wpisie kWh), potem z wpisów unit=min w kolejności dynamic.json. Opłata \"unknown\" nie trafia do listy — ustawia reason adhoc_time_fee_uninterpreted.",
+    "session_cost": "kwh × per_kwh + session_fee + Σ opłat czasowych, potem max(·, min_session_cost). Opłata: minuty [from_min, min(minutes, to_min)) od startu sesji, minus minuty w free_windows (czas lokalny, okna mogą przechodzić przez północ), zaokrąglenie w górę do increment_min, × per_min, potem min(·, cap_pln). clock = charging_end ⇒ 0 (model: auto odjeżdża po zakończeniu ładowania). per_kwh = null (zakres lub niedostępna) ⇒ null.",
+    "warnings": "Lista posortowana alfabetycznie, bez powtórzeń. Ostrzeżenia ceny ad hoc (adhoc_multiple_kwh_prices, adhoc_suspect dla użytej ceny/opłaty startowej, adhoc_literal_uninterpreted, adhoc_literal_rule_unknown, adhoc_unknown_unit, adhoc_variant_strategy_applied, adhoc_overridden) przechodzą do taryf liczonych od ceny ad hoc (same_as_adhoc, percent_of_adhoc, adhoc_plus); ostrzeżenia opłat (adhoc_suspect dla użytej opłaty minutowej, adhoc_variant_fees_ambiguous) — do taryf z adhoc_time_fees = inherit; percent_of_tariff dziedziczy ostrzeżenia taryfy bazowej; rule_specificity_tie — remis reguł (dane niepoprawne).",
+    "adhoc": "Taryfa syntetyczna \"adhoc\": jeśli ważna taryfa kind = adhoc_override ma pasującą regułę dla (punkt, prąd, złącze) — cena z tej reguły (rule_id = id reguły, ostrzeżenie adhoc_overridden, session_fee z reguły; opłaty ad hoc z EIPA tylko przy adhoc_time_fees = inherit). Inaczej interpretacja EIPA wg adhoc_interpretation.json (§4.5). Ta sama cena bazowa ad hoc jest używana przez same_as_adhoc / percent_of_adhoc / adhoc_plus.",
+    "break_even": "fee = monthly_fee, b = cena baseline za kWh, s = cena abonamentu za kWh (ta sama para punkt/prąd/złącze). Bez limitów: fee / (b − s), gdy b > s, inaczej null. discount_cap_kwh = C: wynik jak wyżej, ale null, gdy > C. included_kwh = I: fee / b, gdy fee ≤ I × b; inaczej (fee − I × s) / (b − s), gdy b > s; inaczej null. Opłaty czasowe i startowe pomijane. Kontekst network_median: b = median_per_kwh; s liczone dla punktu wirtualnego (sieć network_id, stacja własna, bez pool_id i złącza — reguły z pool_ids, connector_types lub przedziałem mocy nie pasują; cena ad hoc = mediana)."
+  },
+  "shared": {
+    "networks": [
+      {
+        "id": "greenway",
+        "name": "GreenWay",
+        "website": "https://greenwaynetwork.com",
+        "eipa_operator_ids": [
+          1834,
+          1850
+        ],
+        "eipa_operator_name_patterns": [],
+        "own_operator_ids": [
+          1834
+        ]
+      },
+      {
+        "id": "powerdot",
+        "name": "Power Dot",
+        "website": "https://powerdot.pl",
+        "eipa_operator_ids": [
+          233
+        ],
+        "eipa_operator_name_patterns": [],
+        "own_operator_ids": [
+          233
+        ]
+      },
+      {
+        "id": "orlen",
+        "name": "Orlen Charge",
+        "website": "https://orlencharge.pl",
+        "eipa_operator_ids": [
+          44
+        ],
+        "eipa_operator_name_patterns": [],
+        "own_operator_ids": [
+          44
+        ]
+      },
+      {
+        "id": "testnet",
+        "name": "Sieć testowa",
+        "website": null,
+        "eipa_operator_ids": [
+          9001
+        ],
+        "eipa_operator_name_patterns": [],
+        "own_operator_ids": [
+          9001
+        ]
+      }
+    ],
+    "interpretation": {
+      "version": 2,
+      "notes": "Kopia data/adhoc_interpretation.json z WP1 (zamrożona dla przypadków testowych).",
+      "current_price": {
+        "mode": "latest_group",
+        "window_s": 60,
+        "overrides": [
+          {
+            "id": "qwello-per-unit",
+            "network_id": "*",
+            "operator_ids": [
+              408
+            ],
+            "mode": "latest_group_per_unit",
+            "notes": "PRZYKŁAD: Qwello zaktualizował cenę kWh w 2026 r., a opłaty minutowe mają ts z 2024 r. — przy wyborze najnowszej grupy dla całego punktu opłaty minutowe by zniknęły."
+          }
+        ]
+      },
+      "literal_rules": [
+        {
+          "id": "info-see-website",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh",
+            "min"
+          ],
+          "pattern": "^See operator's website for more information$",
+          "flags": "i",
+          "effect": {
+            "type": "info"
+          },
+          "examples": [
+            {
+              "literal": "See operator's website for more information",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "Szczegółowe ceny dla stacji dostępne na https://ekoen.pl/ceny/"
+          ],
+          "notes": "Najczęstszy literal w EIPA (GreenWay). Nie zawiera warunków."
+        },
+        {
+          "id": "info-date",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh",
+            "min"
+          ],
+          "pattern": "^\\d{2}[-.]\\d{2}[-.]\\d{4}$",
+          "flags": "",
+          "effect": {
+            "type": "info"
+          },
+          "examples": [
+            {
+              "literal": "01-10-2026",
+              "params": {}
+            },
+            {
+              "literal": "02.02.2024",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "2026-10-01 nowa cena"
+          ],
+          "notes": "Data zmiany ceny wpisana w literal."
+        },
+        {
+          "id": "info-evse-id",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^PL\\*[A-Z0-9]{3}\\*\\S+$",
+          "flags": "",
+          "effect": {
+            "type": "info"
+          },
+          "examples": [
+            {
+              "literal": "PL*EVP*EPL105*105A",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "PL"
+          ]
+        },
+        {
+          "id": "info-energy-price-text",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^Energia (?:zł)?\\d+(?:[.,]\\d+)? ?(?:PLN|zł)?/kWh$",
+          "flags": "i",
+          "effect": {
+            "type": "info"
+          },
+          "examples": [
+            {
+              "literal": "Energia 2,59 PLN/kWh",
+              "params": {}
+            },
+            {
+              "literal": "Energia zł2,96000/kWh",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "Energia 2,00 zł/kWh + Czas 0,08 zł/min"
+          ],
+          "notes": "Literal powtarza cenę energii — bez warunków."
+        },
+        {
+          "id": "idle-fee-after-min",
+          "network_id": "powerdot",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^(?P<per_min>\\d+(?:[.,]\\d+)?) ?zł/min \\(naliczany po (?P<from_min>\\d+(?:[.,]\\d+)?) min\\),?$",
+          "flags": "i",
+          "effect": {
+            "type": "time_fee",
+            "kind": "idle",
+            "clock": "session_start",
+            "increment_min": 1
+          },
+          "examples": [
+            {
+              "literal": "0.50 zł/min (naliczany po 75 min)",
+              "params": {
+                "per_min": 0.5,
+                "from_min": 75
+              }
+            },
+            {
+              "literal": "0.50 zł/min (naliczany po 180 min),",
+              "params": {
+                "per_min": 0.5,
+                "from_min": 180
+              }
+            }
+          ],
+          "counter_examples": [
+            "0.50 zł/min"
+          ],
+          "notes": "Power Dot wpisuje opłatę postojową w literal ceny kWh. Liczona od rozpoczęcia sesji (do potwierdzenia w cenniku — WP8)."
+        },
+        {
+          "id": "energy-plus-time-fee",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^Energia \\d+(?:[.,]\\d+)? ?zł/kWh \\+ Czas (?P<per_min>\\d+(?:[.,]\\d+)?) ?zł/min$",
+          "flags": "i",
+          "effect": {
+            "type": "time_fee",
+            "kind": "time",
+            "clock": "session_start",
+            "increment_min": 1,
+            "from_min": 0
+          },
+          "examples": [
+            {
+              "literal": "Energia 2,00 zł/kWh + Czas 0,08 zł/min",
+              "params": {
+                "per_min": 0.08
+              }
+            }
+          ],
+          "counter_examples": [
+            "Energia 2,59 PLN/kWh"
+          ],
+          "notes": "Opłata za czas od pierwszej minuty (kind: time)."
+        },
+        {
+          "id": "parking-per-hour-after-session",
+          "network_id": "*",
+          "operator_ids": [
+            237
+          ],
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^(?P<per_hour>\\d+(?:[.,]\\d+)?) ?zł/h parkowania \\(naliczane od (?P<from_min>\\d+(?:[.,]\\d+)?) min po zakończeni[ua] sesji\\)( \\|.*)?$",
+          "flags": "i",
+          "effect": {
+            "type": "time_fee",
+            "kind": "idle",
+            "clock": "charging_end",
+            "increment_min": 1
+          },
+          "examples": [
+            {
+              "literal": "60.00 zł/h parkowania (naliczane od 15 min po zakończenia sesji) | Szczegółowe ceny dla stacji dostępne na https://ekoen.pl/ceny/",
+              "params": {
+                "per_min": 1.0,
+                "from_min": 15
+              }
+            }
+          ],
+          "counter_examples": [
+            "30.00 zł/h ładowania (naliczane od 50 min po rozpoczęcia sesji) | 60.00 zł/h parkowania (naliczane od 15 min po zakończe"
+          ],
+          "notes": "EKOEN: stawka godzinowa przeliczana na minutową (per_hour / 60). Literał z dwiema opłatami (ładowanie + parkowanie) celowo nie pasuje — zostaje nieinterpretowany."
+        },
+        {
+          "id": "kwh-day",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "\\bDZIEŃ\\b",
+          "flags": "i",
+          "effect": {
+            "type": "energy",
+            "label": "dzień"
+          },
+          "examples": [
+            {
+              "literal": "opłata za kWh DZIEŃ",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "opłata za kWh NOC"
+          ]
+        },
+        {
+          "id": "kwh-night",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "\\bNOC\\b",
+          "flags": "i",
+          "effect": {
+            "type": "energy",
+            "label": "noc"
+          },
+          "examples": [
+            {
+              "literal": "opłata za kWh NOC",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "opłata za kWh DZIEŃ"
+          ]
+        },
+        {
+          "id": "kwh-ac",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^AC$",
+          "flags": "i",
+          "effect": {
+            "type": "energy",
+            "current": "AC"
+          },
+          "examples": [
+            {
+              "literal": "AC",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "DC"
+          ]
+        },
+        {
+          "id": "kwh-dc",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^DC$",
+          "flags": "i",
+          "effect": {
+            "type": "energy",
+            "current": "DC"
+          },
+          "examples": [
+            {
+              "literal": "DC",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "AC"
+          ]
+        },
+        {
+          "id": "kwh-mode-variant",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh"
+          ],
+          "pattern": "^(CHEAP|FAST) mode$",
+          "flags": "i",
+          "effect": {
+            "type": "energy"
+          },
+          "examples": [
+            {
+              "literal": "CHEAP mode",
+              "params": {}
+            },
+            {
+              "literal": "FAST mode",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "ECO"
+          ],
+          "notes": "Rozpoznany wariant bez przypisania prądu — silnik zwraca zakres."
+        },
+        {
+          "id": "start-fee",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh",
+            "min",
+            null
+          ],
+          "pattern": "^Opłata startowa$",
+          "flags": "i",
+          "effect": {
+            "type": "session_fee"
+          },
+          "examples": [
+            {
+              "literal": "Opłata startowa",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "Opłata parkingowa"
+          ],
+          "notes": "Kwota = price wpisu. Jednostka takich wpisów w EIPA nie jest znana — do potwierdzenia na pełnych danych."
+        },
+        {
+          "id": "min-session-amount",
+          "network_id": "*",
+          "operator_ids": null,
+          "units": [
+            "kWh",
+            "min",
+            null
+          ],
+          "pattern": "^Minimalna kwota sesji: ?(?P<amount>\\d+(?:[.,]\\d+)?) ?zł$",
+          "flags": "i",
+          "effect": {
+            "type": "min_session_cost"
+          },
+          "examples": [
+            {
+              "literal": "Minimalna kwota sesji: 2,00 zł",
+              "params": {
+                "amount": 2.0
+              }
+            }
+          ],
+          "counter_examples": [
+            "Minimalna kwota"
+          ]
+        },
+        {
+          "id": "qwello-time-day",
+          "network_id": "*",
+          "operator_ids": [
+            408
+          ],
+          "units": [
+            "min"
+          ],
+          "pattern": "^8:00-20:00$",
+          "flags": "",
+          "effect": {
+            "type": "time_fee",
+            "kind": "time",
+            "clock": "session_start",
+            "increment_min": 1,
+            "from_min": 0,
+            "free_windows": [
+              {
+                "from": "20:00",
+                "to": "08:00"
+              }
+            ]
+          },
+          "examples": [
+            {
+              "literal": "8:00-20:00",
+              "params": {}
+            }
+          ],
+          "counter_examples": [
+            "20:00-8:00 max. 16.20 zł"
+          ],
+          "notes": "PRZYKŁAD: opłata za czas w dzień (poza oknem 20:00–8:00)."
+        },
+        {
+          "id": "qwello-time-night-capped",
+          "network_id": "*",
+          "operator_ids": [
+            408
+          ],
+          "units": [
+            "min"
+          ],
+          "pattern": "^20:00-8:00 max\\. (?P<cap_pln>\\d+(?:[.,]\\d+)?) ?zł$",
+          "flags": "i",
+          "effect": {
+            "type": "time_fee",
+            "kind": "time",
+            "clock": "session_start",
+            "increment_min": 1,
+            "from_min": 0,
+            "free_windows": [
+              {
+                "from": "08:00",
+                "to": "20:00"
+              }
+            ]
+          },
+          "examples": [
+            {
+              "literal": "20:00-8:00 max. 16.20 zł",
+              "params": {
+                "cap_pln": 16.2
+              }
+            }
+          ],
+          "counter_examples": [
+            "8:00-20:00"
+          ],
+          "notes": "PRZYKŁAD: opłata za czas w nocy z limitem kwoty (cap_pln z literal)."
+        }
+      ],
+      "rules": [
+        {
+          "id": "greenway-dc-idle",
+          "network_id": "greenway",
+          "operator_ids": null,
+          "current": "DC",
+          "unit": "min",
+          "as": "idle",
+          "from_min": 60,
+          "to_min": null,
+          "clock": "session_start",
+          "increment_min": 1,
+          "cap_pln": null,
+          "free_windows": []
+        },
+        {
+          "id": "greenway-ac-idle",
+          "network_id": "greenway",
+          "operator_ids": null,
+          "current": "AC",
+          "unit": "min",
+          "as": "idle",
+          "from_min": 600,
+          "to_min": null,
+          "clock": "session_start",
+          "increment_min": 1,
+          "cap_pln": null,
+          "free_windows": [
+            {
+              "from": "21:00",
+              "to": "07:00"
+            }
+          ]
+        },
+        {
+          "id": "orlen-dc-idle",
+          "network_id": "orlen",
+          "operator_ids": null,
+          "current": "DC",
+          "unit": "min",
+          "as": "idle",
+          "from_min": 60,
+          "to_min": null,
+          "clock": "session_start",
+          "increment_min": 1,
+          "cap_pln": null,
+          "free_windows": [],
+          "source_url": "https://orlencharge.pl/en/pricing/"
+        },
+        {
+          "id": "orlen-ac-idle",
+          "network_id": "orlen",
+          "operator_ids": null,
+          "current": "AC",
+          "unit": "min",
+          "as": "idle",
+          "from_min": 720,
+          "to_min": null,
+          "clock": "session_start",
+          "increment_min": 1,
+          "cap_pln": null,
+          "free_windows": [],
+          "source_url": "https://orlencharge.pl/en/pricing/"
+        }
+      ],
+      "kwh_variants": [
+        {
+          "id": "powerdot-two-prices",
+          "network_id": "powerdot",
+          "operator_ids": null,
+          "strategy": "lower_ac_higher_dc",
+          "notes": "PRZYKŁAD: Power Dot podaje dwie ceny kWh bez opisu na punktach AC+DC (np. 2.15 / 2.72). Przypisanie niższa=AC, wyższa=DC to hipoteza — wynik niesie ostrzeżenie adhoc_variant_strategy_applied."
+        }
+      ],
+      "default": {
+        "unit": "min",
+        "as": "unknown"
+      }
+    },
+    "tariffs": [
+      {
+        "id": "powerdot-adhoc-override",
+        "provider": "Power Dot",
+        "name": "Cennik Power Dot bez umowy (zamiast EIPA)",
+        "kind": "adhoc_override",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-09-01",
+        "valid_to": null,
+        "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD: ceny EIPA Power Dot są w dużej części z 2024 r. (docs/research/tariffs-mvp.md). Brak reguły AC = dla AC zostaje cena z EIPA. Opłaty postojowe do ustalenia (WP8).",
+        "rules": [
+          {
+            "id": "dc-ccs",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": [
+                "CCS2"
+              ],
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 3.14
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc-chademo",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": [
+                "CHAdeMO"
+              ],
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 3.01
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "greenway-standard",
+        "provider": "GreenWay",
+        "name": "STANDARD",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-09-01",
+        "valid_to": null,
+        "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "greenway"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.89
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 0.4,
+                "from_min": 600,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 1,
+                "cap_pln": null,
+                "free_windows": [
+                  {
+                    "from": "21:00",
+                    "to": "07:00"
+                  }
+                ]
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "greenway"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.99
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 0.4,
+                "from_min": 60,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 1,
+                "cap_pln": null,
+                "free_windows": []
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "greenway-plus",
+        "provider": "GreenWay",
+        "name": "PLUS",
+        "kind": "subscription",
+        "monthly_fee": 4.99,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 1,
+        "valid_from": "2026-09-01",
+        "valid_to": null,
+        "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "greenway"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.75
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 0.4,
+                "from_min": 600,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 1,
+                "cap_pln": null,
+                "free_windows": [
+                  {
+                    "from": "21:00",
+                    "to": "07:00"
+                  }
+                ]
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "greenway"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.4
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 0.4,
+                "from_min": 60,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 1,
+                "cap_pln": null,
+                "free_windows": []
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "greenway-max",
+        "provider": "GreenWay",
+        "name": "MAX",
+        "kind": "subscription",
+        "monthly_fee": 39.99,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 1,
+        "valid_from": "2026-09-01",
+        "valid_to": null,
+        "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "greenway"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.6
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 0.4,
+                "from_min": 600,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 1,
+                "cap_pln": null,
+                "free_windows": [
+                  {
+                    "from": "21:00",
+                    "to": "07:00"
+                  }
+                ]
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "greenway"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.1
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 0.4,
+                "from_min": 60,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 1,
+                "cap_pln": null,
+                "free_windows": []
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "powerdot-sub-999",
+        "provider": "Power Dot",
+        "name": "Abonament 9,99 zł",
+        "kind": "subscription",
+        "monthly_fee": 9.99,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 1,
+        "min_commitment_months": 1,
+        "valid_from": "2026-11-01",
+        "valid_to": null,
+        "source_url": "https://superbiz.se.pl/firma/powerdot-tnie-ceny-ladowania-nowy-abonament-juz-w-polsce-aa-YW78-L2Yq-hCtQ.html",
+        "source_type": "press",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (XI 2026). Pierwszy miesiąc gratis.",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.15
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.39
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "powerdot-sub-2499",
+        "provider": "Power Dot",
+        "name": "Abonament 24,99 zł",
+        "kind": "subscription",
+        "monthly_fee": 24.99,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 1,
+        "min_commitment_months": 1,
+        "valid_from": "2026-11-01",
+        "valid_to": null,
+        "source_url": "https://superbiz.se.pl/firma/powerdot-tnie-ceny-ladowania-nowy-abonament-juz-w-polsce-aa-YW78-L2Yq-hCtQ.html",
+        "source_type": "press",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (XI 2026). Pierwszy miesiąc gratis.",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.99
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.19
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "orlen-charge-app",
+        "provider": "Orlen Charge",
+        "name": "Aplikacja Orlen Charge",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-04-01",
+        "valid_to": null,
+        "source_url": "https://orlencharge.pl/en/pricing/",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD: cena jak ad hoc (AC 1,95 / DC 2,69 od 1.04.2026), promocja DC −20% w aplikacji wg recenzji planu; opłaty postojowe z EIPA wg adhoc_interpretation.json.",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "orlen"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "same_as_adhoc"
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "inherit"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "orlen"
+              ],
+              "own_stations_only": true,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "percent_of_adhoc",
+              "value": -20
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "inherit"
+          }
+        ]
+      },
+      {
+        "id": "electroverse-payg",
+        "provider": "Octopus Electroverse",
+        "name": "Electroverse bez subskrypcji (Power Dot)",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-11-01",
+        "valid_to": null,
+        "source_url": "https://lovev.pl/octopus-electroverse-powerdot-ceny/",
+        "source_type": "in_app",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD: typowe ceny AC 2,26 / DC CCS2 2,85 / CHAdeMO 2,74; reguła pool_ids z ceną 3,00 to przykład stacji o innej cenie (pool_id wybrany przykładowo z real-sample). Taryfa aplikacyjna — wymaga porównania na 3–5 stacjach (PLAN §4.6).",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.26
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc-ccs",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": [
+                "CCS2"
+              ],
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.85
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc-chademo",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": [
+                "CHAdeMO"
+              ],
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.74
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc-ccs-pool-300",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": [
+                79964
+              ],
+              "connector_types": [
+                "CCS2"
+              ],
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 3.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "electroverse-powerdot-sub",
+        "provider": "Octopus Electroverse",
+        "name": "Subskrypcja Power Dot w Electroverse",
+        "kind": "subscription",
+        "monthly_fee": 9.99,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 2,
+        "min_commitment_months": 1,
+        "valid_from": "2026-11-01",
+        "valid_to": null,
+        "source_url": "https://electroverse.com/community/electroverse-features/electroverse-subscriptions-what-are-they-and-how-to-sign-up",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD: −28% od ceny stacji w Electroverse; 2 miesiące gratis.",
+        "rules": [
+          {
+            "id": "all",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "any",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "percent_of_tariff",
+              "base_tariff": "electroverse-payg",
+              "value": -28
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "elocity-payg",
+        "provider": "Elocity",
+        "name": "Elocity na stacjach Power Dot",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-11-01",
+        "valid_to": null,
+        "source_url": "https://lovev.pl/octopus-electroverse-powerdot-ceny/",
+        "source_type": "in_app",
+        "verified_at": "2026-12-06",
+        "verified_by": "PRZYKŁAD",
+        "notes": "PRZYKŁAD: hipoteza cena Elocity ≈ Electroverse × 1,09 (obserwacje właściciela 2026-12-06, docs/research/tariffs-mvp.md) — do potwierdzenia na kolejnych stacjach.",
+        "rules": [
+          {
+            "id": "all",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "any",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "percent_of_tariff",
+              "base_tariff": "electroverse-payg",
+              "value": 9
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-power-tiers",
+        "provider": "Test",
+        "name": "test-power-tiers",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "dc-lt50",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": 50,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc-50-150",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": 50,
+              "power_kw_max": 150,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.5
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "dc-ge150",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": 150,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 3.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          },
+          {
+            "id": "ac",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.5
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-expired",
+        "provider": "Test",
+        "name": "test-expired",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": "2026-11-30",
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "all",
+            "match": {
+              "networks": "*",
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "any",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-future",
+        "provider": "Test",
+        "name": "test-future",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2027-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "all",
+            "match": {
+              "networks": "*",
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "any",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 1.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-adhoc-relative",
+        "provider": "Test",
+        "name": "test-adhoc-relative",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "ac",
+            "match": {
+              "networks": "*",
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "AC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "percent_of_adhoc",
+              "value": -10
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "inherit"
+          },
+          {
+            "id": "dc",
+            "match": {
+              "networks": "*",
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "adhoc_plus",
+              "value": 0.3,
+              "min": 2.5,
+              "max": 3.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-same-as-adhoc",
+        "provider": "Test",
+        "name": "test-same-as-adhoc",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "all",
+            "match": {
+              "networks": "*",
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "any",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "same_as_adhoc"
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "inherit"
+          }
+        ]
+      },
+      {
+        "id": "test-increment",
+        "provider": "Test",
+        "name": "test-increment",
+        "kind": "payg",
+        "monthly_fee": 0,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.0
+            },
+            "session_fee": 0,
+            "time_fees": [
+              {
+                "kind": "idle",
+                "per_min": 1.0,
+                "from_min": 30,
+                "to_min": null,
+                "clock": "session_start",
+                "increment_min": 15,
+                "cap_pln": null,
+                "free_windows": []
+              }
+            ],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-included",
+        "provider": "Test",
+        "name": "test-included",
+        "kind": "subscription",
+        "monthly_fee": 50,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": 20,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "test-cap",
+        "provider": "Test",
+        "name": "test-cap",
+        "kind": "subscription",
+        "monthly_fee": 30,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": 50,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "dc",
+            "match": {
+              "networks": [
+                "testnet"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "DC",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "fixed_per_kwh",
+              "value": 2.0
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      },
+      {
+        "id": "elocity-sub-test",
+        "provider": "Test",
+        "name": "elocity-sub-test",
+        "kind": "subscription",
+        "monthly_fee": 5,
+        "currency": "PLN",
+        "prices_include_vat": true,
+        "included_kwh": null,
+        "discount_cap_kwh": null,
+        "trial_months": 0,
+        "min_commitment_months": 0,
+        "valid_from": "2026-01-01",
+        "valid_to": null,
+        "source_url": "https://example.invalid/test",
+        "source_type": "website",
+        "verified_at": "2026-12-06",
+        "verified_by": "TEST",
+        "notes": "Taryfa testowa (pricing-cases).",
+        "rules": [
+          {
+            "id": "all",
+            "match": {
+              "networks": [
+                "powerdot"
+              ],
+              "own_stations_only": false,
+              "pool_ids": null,
+              "connector_types": null,
+              "current": "any",
+              "power_kw_min": null,
+              "power_kw_max": null,
+              "exclude_pool_ids": [],
+              "schedule": null
+            },
+            "energy": {
+              "type": "percent_of_tariff",
+              "base_tariff": "elocity-payg",
+              "value": -5
+            },
+            "session_fee": 0,
+            "time_fees": [],
+            "adhoc_time_fees": "ignore"
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "power-boundary-49_9",
+      "title": "Granica mocy 49.9 kW — przedział półotwarty [min, max)",
+      "covers": [
+        "power_boundary",
+        "equal_specificity_disjoint"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 49.9,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 49.9,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-power-tiers",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 30,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.0,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-lt50",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 40.0
+      },
+      "calc": "20 kWh × 2.00 = 40.00"
+    },
+    {
+      "id": "power-boundary-50",
+      "title": "Granica mocy 50 kW — przedział półotwarty [min, max)",
+      "covers": [
+        "power_boundary",
+        "equal_specificity_disjoint"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-power-tiers",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 30,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.5,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-50-150",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 50.0
+      },
+      "calc": "20 kWh × 2.50 = 50.00"
+    },
+    {
+      "id": "power-boundary-150",
+      "title": "Granica mocy 150 kW — przedział półotwarty [min, max)",
+      "covers": [
+        "power_boundary",
+        "equal_specificity_disjoint"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 150,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-power-tiers",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 30,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 3.0,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-ge150",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 60.0
+      },
+      "calc": "20 kWh × 3.00 = 60.00"
+    },
+    {
+      "id": "equal-specificity-tie",
+      "title": "Dwie reguły o równej specyficzności i tych samych warunkach (dane niepoprawne — validate.py je odrzuca); silnik bierze pierwszą w kolejności pliku i ostrzega",
+      "covers": [
+        "equal_specificity_tie"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 100,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 100,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-tie",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.1,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "first",
+          "reason": null,
+          "warnings": [
+            "rule_specificity_tie"
+          ]
+        }
+      },
+      "tariffs": [
+        {
+          "id": "test-tie",
+          "provider": "Test",
+          "name": "test-tie",
+          "kind": "payg",
+          "monthly_fee": 0,
+          "currency": "PLN",
+          "prices_include_vat": true,
+          "included_kwh": null,
+          "discount_cap_kwh": null,
+          "trial_months": 0,
+          "min_commitment_months": 0,
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "source_url": "https://example.invalid/test",
+          "source_type": "website",
+          "verified_at": "2026-12-06",
+          "verified_by": "TEST",
+          "notes": "Taryfa testowa (pricing-cases).",
+          "rules": [
+            {
+              "id": "first",
+              "match": {
+                "networks": [
+                  "testnet"
+                ],
+                "own_stations_only": false,
+                "pool_ids": null,
+                "connector_types": null,
+                "current": "DC",
+                "power_kw_min": null,
+                "power_kw_max": null,
+                "exclude_pool_ids": [],
+                "schedule": null
+              },
+              "energy": {
+                "type": "fixed_per_kwh",
+                "value": 2.1
+              },
+              "session_fee": 0,
+              "time_fees": [],
+              "adhoc_time_fees": "ignore"
+            },
+            {
+              "id": "second",
+              "match": {
+                "networks": [
+                  "testnet"
+                ],
+                "own_stations_only": false,
+                "pool_ids": null,
+                "connector_types": null,
+                "current": "DC",
+                "power_kw_min": null,
+                "power_kw_max": null,
+                "exclude_pool_ids": [],
+                "schedule": null
+              },
+              "energy": {
+                "type": "fixed_per_kwh",
+                "value": 2.2
+              },
+              "session_fee": 0,
+              "time_fees": [],
+              "adhoc_time_fees": "ignore"
+            }
+          ]
+        }
+      ],
+      "data_valid": false
+    },
+    {
+      "id": "no-adhoc-price",
+      "title": "Brak ceny ad hoc w EIPA (adhoc: []) — taryfa adhoc niedostępna",
+      "covers": [
+        "no_adhoc_price"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 60,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": "no_adhoc_price",
+          "warnings": []
+        },
+        "session_cost": null
+      },
+      "calc": "brak ceny → null"
+    },
+    {
+      "id": "no-adhoc-price-same-as-adhoc",
+      "title": "same_as_adhoc bez ceny ad hoc — taryfa niedostępna",
+      "covers": [
+        "no_adhoc_price"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 951,
+          "network_id": null,
+          "operator_id": 41
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-same-as-adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": "no_adhoc_price",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "adhoc-time-fee-uninterpreted",
+      "title": "Opłata minutowa bez reguły interpretacji (operator bez sieci) — cena kWh + reason, opłata nie wchodzi do kosztu",
+      "covers": [
+        "uninterpreted_time_fee"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 951,
+          "network_id": null,
+          "operator_id": 41
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.95,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": 90,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.95,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": "adhoc_time_fee_uninterpreted",
+          "warnings": []
+        },
+        "session_cost": 58.5
+      },
+      "calc": "30 × 1.95 = 58.50 (0.40 zł/min pominięte — nieinterpretowane)"
+    },
+    {
+      "id": "orlen-dc-idle",
+      "title": "Orlen DC: kWh + 0.40 zł/min jako postojowa od 60. minuty (rules)",
+      "covers": [
+        "min_rule"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 301,
+          "network_id": "orlen",
+          "operator_id": 44
+        },
+        "point": {
+          "id": 3001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 150,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.69,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 40,
+          "minutes": 75,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.69,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 113.6
+      },
+      "calc": "40 × 2.69 = 107.60; (75 − 60) × 0.40 = 6.00; razem 113.60"
+    },
+    {
+      "id": "orlen-ac-idle",
+      "title": "Orlen AC: postojowa od 720. minuty",
+      "covers": [
+        "min_rule"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 301,
+          "network_id": "orlen",
+          "operator_id": 44
+        },
+        "point": {
+          "id": 3001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.95,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 800,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.95,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 720,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 71.0
+      },
+      "calc": "20 × 1.95 = 39.00; (800 − 720) × 0.40 = 32.00; razem 71.00"
+    },
+    {
+      "id": "orlen-app-percent-of-adhoc-inherit",
+      "title": "percent_of_adhoc −20% + adhoc_time_fees inherit",
+      "covers": [
+        "percent_of_adhoc",
+        "inherit"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 301,
+          "network_id": "orlen",
+          "operator_id": 44
+        },
+        "point": {
+          "id": 3001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 150,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.69,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "orlen-charge-app",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 40,
+          "minutes": 75,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.152,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 92.08
+      },
+      "calc": "2.69 × 0.80 = 2.152; 40 × 2.152 = 86.08; + 15 × 0.40 = 6.00; razem 92.08"
+    },
+    {
+      "id": "free-window-evening",
+      "title": "Okno bez opłaty 21:00–07:00 (przez północ): postój od 600. min = 18:00, koniec 21:20",
+      "covers": [
+        "free_window_midnight"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 101,
+          "network_id": "greenway",
+          "operator_id": 1834
+        },
+        "point": {
+          "id": 1001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.9,
+            "unit": "kWh",
+            "literal": "See operator's website for more information",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-see-website",
+            "params": {}
+          }
+        ],
+        "tariff_id": "greenway-plus",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": 800,
+          "start_local": "2026-12-06T08:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.75,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 600,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "21:00",
+                  "to": "07:00"
+                }
+              ],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "ac",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 124.5
+      },
+      "calc": "30 × 1.75 = 52.50; płatne 18:00–21:00 = 180 min × 0.40 = 72.00 (21:00–21:20 bez opłaty); razem 124.50"
+    },
+    {
+      "id": "free-window-overnight",
+      "title": "Okno 21:00–07:00: start 20:00, postój od 600. min = 06:00 następnego dnia, koniec 11:00",
+      "covers": [
+        "free_window_midnight"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 101,
+          "network_id": "greenway",
+          "operator_id": 1834
+        },
+        "point": {
+          "id": 1001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.9,
+            "unit": "kWh",
+            "literal": "See operator's website for more information",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-see-website",
+            "params": {}
+          }
+        ],
+        "tariff_id": "greenway-plus",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": 900,
+          "start_local": "2026-12-06T20:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.75,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 600,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "21:00",
+                  "to": "07:00"
+                }
+              ],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "ac",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 148.5
+      },
+      "calc": "30 × 1.75 = 52.50; 06:00–07:00 bez opłaty; płatne 07:00–11:00 = 240 min × 0.40 = 96.00; razem 148.50"
+    },
+    {
+      "id": "increment-min",
+      "title": "increment_min = 15: 17 płatnych minut naliczane jako 30",
+      "covers": [
+        "increment_min"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 100,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 100,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-increment",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 10,
+          "minutes": 47,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.0,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 1.0,
+              "from_min": 30,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 15,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 50.0
+      },
+      "calc": "10 × 2.00 = 20.00; 47 − 30 = 17 min → 2 × 15 = 30 min × 1.00 = 30.00; razem 50.00"
+    },
+    {
+      "id": "cap-pln-qwello",
+      "title": "Opłata za czas z literal: dzień (poza 20–8) i noc z limitem 16,20 zł (cap_pln z literal)",
+      "covers": [
+        "cap_pln",
+        "literal_rule",
+        "free_window_midnight"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 961,
+          "network_id": null,
+          "operator_id": 408
+        },
+        "point": {
+          "id": 9501,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.75,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-01-16T08:46:24Z",
+            "suspect": false
+          },
+          {
+            "price": 0.09,
+            "unit": "min",
+            "literal": "8:00-20:00",
+            "ts": "2024-07-04T08:38:07Z",
+            "suspect": true,
+            "lit_rule": "qwello-time-day",
+            "params": {}
+          },
+          {
+            "price": 0.09,
+            "unit": "min",
+            "literal": "20:00-8:00 max. 16.20 zł",
+            "ts": "2024-07-04T08:38:07Z",
+            "suspect": true,
+            "lit_rule": "qwello-time-night-capped",
+            "params": {
+              "cap_pln": 16.2
+            }
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 22,
+          "minutes": 600,
+          "start_local": "2026-12-06T18:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.75,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "time",
+              "per_min": 0.09,
+              "from_min": 0,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "20:00",
+                  "to": "08:00"
+                }
+              ],
+              "source": "adhoc"
+            },
+            {
+              "kind": "time",
+              "per_min": 0.09,
+              "from_min": 0,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": 16.2,
+              "free_windows": [
+                {
+                  "from": "08:00",
+                  "to": "20:00"
+                }
+              ],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_suspect"
+          ]
+        },
+        "session_cost": 65.5
+      },
+      "calc": "22 × 1.75 = 38.50; dzień 18:00–20:00 = 120 × 0.09 = 10.80; noc 20:00–04:00 = 480 × 0.09 = 43.20 → limit 16.20; razem 65.50"
+    },
+    {
+      "id": "tariff-expired",
+      "title": "Taryfa po valid_to",
+      "covers": [
+        "tariff_not_valid"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 100,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 100,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-expired",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 10,
+          "minutes": 20,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": "tariff_not_valid",
+          "warnings": []
+        },
+        "session_cost": null
+      }
+    },
+    {
+      "id": "tariff-not-yet-valid",
+      "title": "Taryfa przed valid_from",
+      "covers": [
+        "tariff_not_valid"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 901,
+          "network_id": "testnet",
+          "operator_id": 9001
+        },
+        "point": {
+          "id": 9001,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 100,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 100,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "test-future",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": "tariff_not_valid",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "adhoc-override-ccs",
+      "title": "Power Dot DC CCS2: adhoc_override zastępuje nieaktualne ceny EIPA",
+      "covers": [
+        "adhoc_override",
+        "connector_types"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 120,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.15,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2024-10-30T14:44:37Z",
+            "suspect": true
+          },
+          {
+            "price": 2.72,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2024-10-30T14:44:37Z",
+            "suspect": true
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 40,
+          "minutes": 40,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 3.14,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-ccs",
+          "reason": null,
+          "warnings": [
+            "adhoc_overridden"
+          ]
+        },
+        "session_cost": 125.6
+      },
+      "calc": "40 × 3.14 = 125.60"
+    },
+    {
+      "id": "adhoc-override-chademo",
+      "title": "Power Dot DC CHAdeMO: inna cena override dla innego złącza",
+      "covers": [
+        "adhoc_override",
+        "connector_types"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CHAdeMO",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.15,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2024-10-30T14:44:37Z",
+            "suspect": true
+          },
+          {
+            "price": 2.72,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2024-10-30T14:44:37Z",
+            "suspect": true
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": 45,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 3.01,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-chademo",
+          "reason": null,
+          "warnings": [
+            "adhoc_overridden"
+          ]
+        },
+        "session_cost": 90.3
+      },
+      "calc": "30 × 3.01 = 90.30"
+    },
+    {
+      "id": "adhoc-override-no-rule-ac",
+      "title": "Power Dot AC: override nie ma reguły AC → cena z EIPA; dwie ceny bez opisu → niższa=AC (kwh_variants)",
+      "covers": [
+        "adhoc_override",
+        "variant_strategy",
+        "suspect"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.15,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2024-10-30T14:44:37Z",
+            "suspect": true
+          },
+          {
+            "price": 2.72,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2024-10-30T14:44:37Z",
+            "suspect": true
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 60,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.15,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_suspect",
+            "adhoc_variant_strategy_applied"
+          ]
+        },
+        "session_cost": 43.0
+      },
+      "calc": "20 × 2.15 = 43.00"
+    },
+    {
+      "id": "literal-idle-fee-variant",
+      "title": "Opłata postojowa w literal ceny kWh (Power Dot); wariant AC wybrany strategią lower_ac_higher_dc, opłata idzie za wariantem",
+      "covers": [
+        "literal_rule",
+        "variant_strategy"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2003,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.91,
+            "unit": "kWh",
+            "literal": "0.50 zł/min (naliczany po 180 min)",
+            "ts": "2024-01-24T08:28:14Z",
+            "suspect": true,
+            "lit_rule": "idle-fee-after-min",
+            "params": {
+              "per_min": 0.5,
+              "from_min": 180
+            }
+          },
+          {
+            "price": 2.52,
+            "unit": "kWh",
+            "literal": "0.50 zł/min (naliczany po 75 min)",
+            "ts": "2024-01-24T08:28:14Z",
+            "suspect": true,
+            "lit_rule": "idle-fee-after-min",
+            "params": {
+              "per_min": 0.5,
+              "from_min": 75
+            }
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 22,
+          "minutes": 240,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.91,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.5,
+              "from_min": 180,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_suspect",
+            "adhoc_variant_strategy_applied"
+          ]
+        },
+        "session_cost": 72.02
+      },
+      "calc": "22 × 1.91 = 42.02; (240 − 180) × 0.50 = 30.00; razem 72.02"
+    },
+    {
+      "id": "same-as-adhoc-uses-override",
+      "title": "same_as_adhoc na Power Dot DC CHAdeMO bierze cenę z adhoc_override",
+      "covers": [
+        "adhoc_override",
+        "same_as_adhoc"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2003,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CHAdeMO",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.91,
+            "unit": "kWh",
+            "literal": "0.50 zł/min (naliczany po 180 min)",
+            "ts": "2024-01-24T08:28:14Z",
+            "suspect": true,
+            "lit_rule": "idle-fee-after-min",
+            "params": {
+              "per_min": 0.5,
+              "from_min": 180
+            }
+          },
+          {
+            "price": 2.52,
+            "unit": "kWh",
+            "literal": "0.50 zł/min (naliczany po 75 min)",
+            "ts": "2024-01-24T08:28:14Z",
+            "suspect": true,
+            "lit_rule": "idle-fee-after-min",
+            "params": {
+              "per_min": 0.5,
+              "from_min": 75
+            }
+          }
+        ],
+        "tariff_id": "test-same-as-adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": 120,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 3.01,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": [
+            "adhoc_overridden"
+          ]
+        },
+        "session_cost": 90.3
+      },
+      "calc": "30 × 3.01 = 90.30 (override ma adhoc_time_fees: ignore)"
+    },
+    {
+      "id": "pool-ids-rule",
+      "title": "Electroverse: reguła pool_ids (spec. 30) wygrywa z regułą ogólną DC CCS2 (spec. 14)",
+      "covers": [
+        "pool_ids"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 79964,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 120,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "electroverse-payg",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 40,
+          "minutes": 40,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 3.0,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-ccs-pool-300",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 120.0
+      },
+      "calc": "40 × 3.00"
+    },
+    {
+      "id": "connector-ccs",
+      "title": "Electroverse: Power Dot DC CCS2",
+      "covers": [
+        "connector_types"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 120,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "electroverse-payg",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.85,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-ccs",
+          "reason": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "connector-chademo",
+      "title": "Electroverse: Power Dot DC CHAdeMO",
+      "covers": [
+        "connector_types"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CHAdeMO",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "electroverse-payg",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.74,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc-chademo",
+          "reason": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "percent-of-tariff-electroverse-sub",
+      "title": "Subskrypcja Electroverse: −28% od electroverse-payg",
+      "covers": [
+        "percent_of_tariff"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 120,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "electroverse-powerdot-sub",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 40,
+          "minutes": 40,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.052,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 82.08
+      },
+      "calc": "2.85 × 0.72 = 2.052; 40 × 2.052 = 82.08"
+    },
+    {
+      "id": "percent-of-tariff-pool-rule",
+      "title": "Subskrypcja Electroverse na stacji z ceną 3,00 (pool_ids w taryfie bazowej)",
+      "covers": [
+        "percent_of_tariff",
+        "pool_ids"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 79964,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 120,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "electroverse-powerdot-sub",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.16,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": []
+        }
+      },
+      "calc": "3.00 × 0.72 = 2.16"
+    },
+    {
+      "id": "percent-of-tariff-elocity",
+      "title": "Elocity: +9% od electroverse-payg (AC)",
+      "covers": [
+        "percent_of_tariff"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "elocity-payg",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.4634,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": []
+        }
+      },
+      "calc": "2.26 × 1.09 = 2.4634"
+    },
+    {
+      "id": "percent-of-tariff-chain",
+      "title": "Łańcuch: elocity-sub-test −5% od elocity-payg (+9% od electroverse-payg)",
+      "covers": [
+        "percent_of_tariff_chain"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 120,
+              "cable_attached": true
+            },
+            {
+              "type": "CHAdeMO",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 120,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "elocity-sub-test",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.951175,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": null,
+          "warnings": []
+        }
+      },
+      "calc": "2.85 × 1.09 = 3.1065; × 0.95 = 2.951175"
+    },
+    {
+      "id": "percent-of-tariff-base-unavailable",
+      "title": "Taryfa bazowa nie ma reguły dla złącza (DC przez Type2) → taryfa niedostępna",
+      "covers": [
+        "percent_of_tariff"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2004,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "Type2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [],
+        "tariff_id": "elocity-payg",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": "all",
+          "reason": "base_tariff_unavailable",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "own-stations-only",
+      "title": "Plan GreenWay na stacji partnerskiej (operator 1850 poza own_operator_ids)",
+      "covers": [
+        "own_stations_only"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 102,
+          "network_id": "greenway",
+          "operator_id": 1850
+        },
+        "point": {
+          "id": 1001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 150,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 3.25,
+            "unit": "kWh",
+            "literal": "See operator's website for more information",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-see-website",
+            "params": {}
+          }
+        ],
+        "tariff_id": "greenway-plus",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": false,
+          "per_kwh": null,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": null,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": "no_matching_rule",
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "day-night-range",
+      "title": "Ceny dzień/noc → zakres, bez cichego wyboru; koszt sesji null",
+      "covers": [
+        "kwh_range",
+        "literal_rule"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 971,
+          "network_id": null,
+          "operator_id": 4
+        },
+        "point": {
+          "id": 9501,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 3.0,
+            "unit": "kWh",
+            "literal": "opłata za kWh DZIEŃ",
+            "ts": "2023-11-13T15:04:30Z",
+            "suspect": true,
+            "lit_rule": "kwh-day",
+            "params": {}
+          },
+          {
+            "price": 3.5,
+            "unit": "kWh",
+            "literal": "opłata za kWh NOC",
+            "ts": "2023-11-13T15:04:30Z",
+            "suspect": true,
+            "lit_rule": "kwh-night",
+            "params": {}
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 60,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": null,
+          "per_kwh_range": {
+            "min": 3.0,
+            "max": 3.5
+          },
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_multiple_kwh_prices",
+            "adhoc_suspect"
+          ]
+        },
+        "session_cost": null
+      },
+      "calc": "zakres → null"
+    },
+    {
+      "id": "percent-of-adhoc-range",
+      "title": "percent_of_adhoc −10% na zakresie cen",
+      "covers": [
+        "percent_of_adhoc",
+        "kwh_range"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 971,
+          "network_id": null,
+          "operator_id": 4
+        },
+        "point": {
+          "id": 9501,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 3.0,
+            "unit": "kWh",
+            "literal": "opłata za kWh DZIEŃ",
+            "ts": "2023-11-13T15:04:30Z",
+            "suspect": true,
+            "lit_rule": "kwh-day",
+            "params": {}
+          },
+          {
+            "price": 3.5,
+            "unit": "kWh",
+            "literal": "opłata za kWh NOC",
+            "ts": "2023-11-13T15:04:30Z",
+            "suspect": true,
+            "lit_rule": "kwh-night",
+            "params": {}
+          }
+        ],
+        "tariff_id": "test-adhoc-relative",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": null,
+          "per_kwh_range": {
+            "min": 2.7,
+            "max": 3.15
+          },
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "ac",
+          "reason": null,
+          "warnings": [
+            "adhoc_multiple_kwh_prices",
+            "adhoc_suspect"
+          ]
+        }
+      },
+      "calc": "3.00 × 0.9 = 2.70; 3.50 × 0.9 = 3.15"
+    },
+    {
+      "id": "adhoc-plus-max",
+      "title": "adhoc_plus +0,30 z górnym limitem 3,00",
+      "covers": [
+        "adhoc_plus"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 951,
+          "network_id": null,
+          "operator_id": 41
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.89,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "test-adhoc-relative",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 3.0,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc",
+          "reason": null,
+          "warnings": []
+        }
+      },
+      "calc": "2.89 + 0.30 = 3.19 → max 3.00"
+    },
+    {
+      "id": "adhoc-plus-min",
+      "title": "adhoc_plus +0,30 z dolnym limitem 2,50; adhoc_time_fees ignore",
+      "covers": [
+        "adhoc_plus",
+        "ignore"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 951,
+          "network_id": null,
+          "operator_id": 41
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.95,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "test-adhoc-relative",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.5,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc",
+          "reason": null,
+          "warnings": []
+        }
+      },
+      "calc": "1.95 + 0.30 = 2.25 → min 2.50; opłata minutowa pominięta (ignore), więc bez reason"
+    },
+    {
+      "id": "per-hour-charging-end",
+      "title": "EKOEN: 60 zł/h parkowania od 15 min po zakończeniu → 1 zł/min, clock charging_end (w modelu sesji 0 zł)",
+      "covers": [
+        "literal_rule",
+        "per_hour",
+        "charging_end"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 981,
+          "network_id": null,
+          "operator_id": 237
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.99,
+            "unit": "kWh",
+            "literal": "60.00 zł/h parkowania (naliczane od 15 min po zakończenia sesji) | Szczegółowe ceny dla stacji dostępne na https://ekoen.pl/ceny/",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "parking-per-hour-after-session",
+            "params": {
+              "per_min": 1.0,
+              "from_min": 15
+            }
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": 45,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.99,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 1.0,
+              "from_min": 15,
+              "to_min": null,
+              "clock": "charging_end",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 59.7
+      },
+      "calc": "30 × 1.99 = 59.70; postój po zakończeniu ładowania = 0 min"
+    },
+    {
+      "id": "start-fee-min-session",
+      "title": "Opłata startowa i minimalna kwota sesji z literal",
+      "covers": [
+        "literal_rule",
+        "session_fee",
+        "min_session_cost"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 995,
+          "network_id": null,
+          "operator_id": 9201
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.29,
+            "unit": "kWh",
+            "literal": "Energia 2,29 PLN/kWh",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-energy-price-text",
+            "params": {}
+          },
+          {
+            "price": 1.0,
+            "unit": "kWh",
+            "literal": "Opłata startowa",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "start-fee",
+            "params": {}
+          },
+          {
+            "price": 0.0,
+            "unit": "kWh",
+            "literal": "Minimalna kwota sesji: 2,00 zł",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "min-session-amount",
+            "params": {
+              "amount": 2.0
+            }
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 0.3,
+          "minutes": 5,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.29,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 1.0,
+          "min_session_cost": 2.0,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 2.0
+      },
+      "calc": "0.3 × 2.29 + 1.00 = 1.687 < 2.00 → 2.00"
+    },
+    {
+      "id": "start-fee-above-minimum",
+      "title": "Opłata startowa; koszt powyżej minimalnej kwoty",
+      "covers": [
+        "session_fee",
+        "min_session_cost"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 995,
+          "network_id": null,
+          "operator_id": 9201
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.29,
+            "unit": "kWh",
+            "literal": "Energia 2,29 PLN/kWh",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-energy-price-text",
+            "params": {}
+          },
+          {
+            "price": 1.0,
+            "unit": "kWh",
+            "literal": "Opłata startowa",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "start-fee",
+            "params": {}
+          },
+          {
+            "price": 0.0,
+            "unit": "kWh",
+            "literal": "Minimalna kwota sesji: 2,00 zł",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "min-session-amount",
+            "params": {
+              "amount": 2.0
+            }
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 10,
+          "minutes": 20,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.29,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 1.0,
+          "min_session_cost": 2.0,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 23.9
+      },
+      "calc": "10 × 2.29 + 1.00 = 23.90"
+    },
+    {
+      "id": "suspect-zero-price",
+      "title": "Cena 0,00 zł/kWh oznaczona suspect — używana, z ostrzeżeniem",
+      "covers": [
+        "suspect"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 991,
+          "network_id": null,
+          "operator_id": 96
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 0.0,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": true
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 30,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 0.0,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_suspect"
+          ]
+        },
+        "session_cost": 0.0
+      }
+    },
+    {
+      "id": "suspect-outlier",
+      "title": "Cena 163 zł/kWh (Power Dot, AC-only) oznaczona suspect",
+      "covers": [
+        "suspect"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2002,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 163.0,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": true
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 163.0,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_suspect"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ignore-adhoc-fees",
+      "title": "Plan GreenWay: adhoc_time_fees ignore — tylko opłaty z taryfy",
+      "covers": [
+        "ignore",
+        "time_fees"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 101,
+          "network_id": "greenway",
+          "operator_id": 1834
+        },
+        "point": {
+          "id": 1001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 150,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 3.25,
+            "unit": "kWh",
+            "literal": "See operator's website for more information",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-see-website",
+            "params": {}
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "greenway-plus",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 40,
+          "minutes": 70,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.4,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc",
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 100.0
+      },
+      "calc": "40 × 2.40 = 96.00; (70 − 60) × 0.40 = 4.00"
+    },
+    {
+      "id": "minutes-from-kwh",
+      "title": "Czas z kWh: 30 kWh / min(150, 100) kW × 60 × 1,25 (DC) = 22,5 min",
+      "covers": [
+        "minutes_estimate"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 101,
+          "network_id": "greenway",
+          "operator_id": 1834
+        },
+        "point": {
+          "id": 1001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 150,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 3.25,
+            "unit": "kWh",
+            "literal": "See operator's website for more information",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-see-website",
+            "params": {}
+          }
+        ],
+        "tariff_id": "greenway-plus",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 30,
+          "minutes": null,
+          "car_power_kw": 100,
+          "start_local": "2026-12-06T12:00"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.4,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [],
+              "source": "tariff"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": "dc",
+          "reason": null,
+          "warnings": []
+        },
+        "minutes": 22.5,
+        "session_cost": 72.0
+      },
+      "calc": "30 × 2.40 = 72.00; 22.5 min < 60"
+    },
+    {
+      "id": "explicit-ac-dc-literals",
+      "title": "Literał „AC”/„DC” przypisuje prąd cenie",
+      "covers": [
+        "literal_rule"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 996,
+          "network_id": null,
+          "operator_id": 9301
+        },
+        "point": {
+          "id": 9503,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.95,
+            "unit": "kWh",
+            "literal": "AC",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "kwh-ac",
+            "params": {}
+          },
+          {
+            "price": 2.69,
+            "unit": "kWh",
+            "literal": "DC",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "kwh-dc",
+            "params": {}
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.69,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        }
+      }
+    },
+    {
+      "id": "literal-uninterpreted",
+      "title": "Niepusty literal bez pasującej reguły — cena użyta, ostrzeżenie",
+      "covers": [
+        "literal_uninterpreted"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 995,
+          "network_id": null,
+          "operator_id": 9201
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.49,
+            "unit": "kWh",
+            "literal": "Cena za kilowatogodzinę naładowanej energii",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.49,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_literal_uninterpreted"
+          ]
+        }
+      }
+    },
+    {
+      "id": "literal-rule-unknown",
+      "title": "lit_rule nieobecny w interpretacji (zmiana pliku po imporcie)",
+      "covers": [
+        "literal_rule"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 995,
+          "network_id": null,
+          "operator_id": 9201
+        },
+        "point": {
+          "id": 9502,
+          "currents": [
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "DC",
+        "connector": {
+          "type": "CCS2",
+          "current": "DC",
+          "power_kw": 50,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 2.49,
+            "unit": "kWh",
+            "literal": "coś",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "removed-rule",
+            "params": {}
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 2.49,
+          "per_kwh_range": null,
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_literal_rule_unknown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-prices-default-range",
+      "title": "Dwie ceny kWh bez opisu, sieć bez kwh_variants → zakres (domyślnie nie zgadujemy AC/DC)",
+      "covers": [
+        "kwh_range",
+        "variant_strategy"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 996,
+          "network_id": null,
+          "operator_id": 9301
+        },
+        "point": {
+          "id": 9503,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            },
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 50,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.95,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          },
+          {
+            "price": 2.69,
+            "unit": "kWh",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": null,
+          "per_kwh_range": {
+            "min": 1.95,
+            "max": 2.69
+          },
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_multiple_kwh_prices"
+          ]
+        }
+      }
+    },
+    {
+      "id": "variant-fees-ambiguous",
+      "title": "Dwie ceny z różnymi opłatami na punkcie tylko AC — strategia nie działa, zakres i brak opłat",
+      "covers": [
+        "kwh_range",
+        "variant_strategy"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 202,
+          "network_id": "powerdot",
+          "operator_id": 233
+        },
+        "point": {
+          "id": 2002,
+          "currents": [
+            "AC"
+          ],
+          "connectors": [
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.91,
+            "unit": "kWh",
+            "literal": "0.50 zł/min (naliczany po 180 min)",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "idle-fee-after-min",
+            "params": {
+              "per_min": 0.5,
+              "from_min": 180
+            }
+          },
+          {
+            "price": 2.52,
+            "unit": "kWh",
+            "literal": "0.50 zł/min (naliczany po 75 min)",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "idle-fee-after-min",
+            "params": {
+              "per_min": 0.5,
+              "from_min": 75
+            }
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": null,
+          "per_kwh_range": {
+            "min": 1.91,
+            "max": 2.52
+          },
+          "time_fees": [],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": [
+            "adhoc_multiple_kwh_prices",
+            "adhoc_variant_fees_ambiguous"
+          ]
+        }
+      }
+    },
+    {
+      "id": "greenway-adhoc-min-rule-window",
+      "title": "GreenWay ad hoc AC: 0.40 zł/min wg rules (postojowa od 600. min, okno 21–07)",
+      "covers": [
+        "min_rule",
+        "free_window_midnight"
+      ],
+      "call": "priceForPoint",
+      "input": {
+        "pool": {
+          "pool_id": 101,
+          "network_id": "greenway",
+          "operator_id": 1834
+        },
+        "point": {
+          "id": 1001,
+          "currents": [
+            "AC",
+            "DC"
+          ],
+          "connectors": [
+            {
+              "type": "CCS2",
+              "current": "DC",
+              "power_kw": 150,
+              "cable_attached": true
+            },
+            {
+              "type": "Type2",
+              "current": "AC",
+              "power_kw": 22,
+              "cable_attached": true
+            }
+          ]
+        },
+        "current": "AC",
+        "connector": {
+          "type": "Type2",
+          "current": "AC",
+          "power_kw": 22,
+          "cable_attached": true
+        },
+        "adhoc": [
+          {
+            "price": 1.9,
+            "unit": "kWh",
+            "literal": "See operator's website for more information",
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false,
+            "lit_rule": "info-see-website",
+            "params": {}
+          },
+          {
+            "price": 0.4,
+            "unit": "min",
+            "literal": null,
+            "ts": "2026-11-20T10:00:00Z",
+            "suspect": false
+          }
+        ],
+        "tariff_id": "adhoc",
+        "now": "2026-12-06T12:00:00Z",
+        "session": {
+          "kwh": 20,
+          "minutes": 700,
+          "start_local": "2026-12-06T07:30"
+        }
+      },
+      "expected": {
+        "price": {
+          "available": true,
+          "per_kwh": 1.9,
+          "per_kwh_range": null,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 600,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": [
+                {
+                  "from": "21:00",
+                  "to": "07:00"
+                }
+              ],
+              "source": "adhoc"
+            }
+          ],
+          "session_fee": 0,
+          "min_session_cost": null,
+          "rule_id": null,
+          "reason": null,
+          "warnings": []
+        },
+        "session_cost": 78.0
+      },
+      "calc": "20 × 1.90 = 38.00; 17:30–19:10 = 100 × 0.40 = 40.00; razem 78.00"
+    },
+    {
+      "id": "break-even-point",
+      "title": "Próg opłacalności GreenWay PLUS na punkcie (ad hoc 3,25)",
+      "covers": [
+        "break_even"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "greenway-plus",
+        "baseline_id": "adhoc",
+        "context": {
+          "pool": {
+            "pool_id": 101,
+            "network_id": "greenway",
+            "operator_id": 1834
+          },
+          "point": {
+            "id": 1001,
+            "currents": [
+              "AC",
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 150,
+                "cable_attached": true
+              },
+              {
+                "type": "Type2",
+                "current": "AC",
+                "power_kw": 22,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "DC",
+          "connector": {
+            "type": "CCS2",
+            "current": "DC",
+            "power_kw": 150,
+            "cable_attached": true
+          },
+          "adhoc": [
+            {
+              "price": 3.25,
+              "unit": "kWh",
+              "literal": "See operator's website for more information",
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false,
+              "lit_rule": "info-see-website",
+              "params": {}
+            }
+          ]
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 5.870588235294118
+      },
+      "calc": "4.99 / (3.25 − 2.40) = 5.870588…"
+    },
+    {
+      "id": "break-even-null",
+      "title": "Abonament nigdy się nie opłaca (cena abonamentu = ad hoc)",
+      "covers": [
+        "break_even_null"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "powerdot-sub-999",
+        "baseline_id": "adhoc",
+        "context": {
+          "pool": {
+            "pool_id": 202,
+            "network_id": "powerdot",
+            "operator_id": 233
+          },
+          "point": {
+            "id": 2001,
+            "currents": [
+              "AC",
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "Type2",
+                "current": "AC",
+                "power_kw": 22,
+                "cable_attached": true
+              },
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 120,
+                "cable_attached": true
+              },
+              {
+                "type": "CHAdeMO",
+                "current": "DC",
+                "power_kw": 50,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "AC",
+          "connector": {
+            "type": "Type2",
+            "current": "AC",
+            "power_kw": 22,
+            "cable_attached": true
+          },
+          "adhoc": [
+            {
+              "price": 2.15,
+              "unit": "kWh",
+              "literal": null,
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false
+            },
+            {
+              "price": 2.72,
+              "unit": "kWh",
+              "literal": null,
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false
+            }
+          ]
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": null
+      },
+      "calc": "ad hoc AC 2.15 (niższa z dwóch), abonament AC 2.15 → brak oszczędności → null"
+    },
+    {
+      "id": "break-even-network-median",
+      "title": "Próg dla mediany sieci (network_stats): GreenWay MAX, mediana DC 3,25",
+      "covers": [
+        "break_even",
+        "network_median"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "greenway-max",
+        "baseline_id": "adhoc",
+        "context": {
+          "network_median": {
+            "network_id": "greenway",
+            "current": "DC",
+            "median_per_kwh": 3.25
+          }
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 34.77391304347827
+      },
+      "calc": "39.99 / (3.25 − 2.10) = 34.7739…"
+    },
+    {
+      "id": "break-even-cap-within",
+      "title": "discount_cap_kwh = 50: próg 37,5 kWh mieści się w limicie",
+      "covers": [
+        "break_even",
+        "discount_cap"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "test-cap",
+        "baseline_id": "adhoc",
+        "context": {
+          "pool": {
+            "pool_id": 901,
+            "network_id": "testnet",
+            "operator_id": 9001
+          },
+          "point": {
+            "id": 9001,
+            "currents": [
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 100,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "DC",
+          "connector": {
+            "type": "CCS2",
+            "current": "DC",
+            "power_kw": 100,
+            "cable_attached": true
+          },
+          "adhoc": [
+            {
+              "price": 2.8,
+              "unit": "kWh",
+              "literal": null,
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false
+            }
+          ]
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 37.5
+      },
+      "calc": "30 / (2.80 − 2.00) = 37.5 ≤ 50"
+    },
+    {
+      "id": "break-even-cap-exceeded",
+      "title": "discount_cap_kwh = 50: oszczędność max 50 × 0,30 = 15 < 30 → null",
+      "covers": [
+        "break_even_null",
+        "discount_cap"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "test-cap",
+        "baseline_id": "adhoc",
+        "context": {
+          "pool": {
+            "pool_id": 901,
+            "network_id": "testnet",
+            "operator_id": 9001
+          },
+          "point": {
+            "id": 9001,
+            "currents": [
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 100,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "DC",
+          "connector": {
+            "type": "CCS2",
+            "current": "DC",
+            "power_kw": 100,
+            "cable_attached": true
+          },
+          "adhoc": [
+            {
+              "price": 2.3,
+              "unit": "kWh",
+              "literal": null,
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false
+            }
+          ]
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": null
+      },
+      "calc": "30 / 0.30 = 100 > 50 → null"
+    },
+    {
+      "id": "break-even-included-within",
+      "title": "included_kwh = 20: opłata 50 ≤ 20 × 3,00 → 50 / 3,00",
+      "covers": [
+        "break_even",
+        "included_kwh"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "test-included",
+        "baseline_id": "adhoc",
+        "context": {
+          "pool": {
+            "pool_id": 901,
+            "network_id": "testnet",
+            "operator_id": 9001
+          },
+          "point": {
+            "id": 9001,
+            "currents": [
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 100,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "DC",
+          "connector": {
+            "type": "CCS2",
+            "current": "DC",
+            "power_kw": 100,
+            "cable_attached": true
+          },
+          "adhoc": [
+            {
+              "price": 3.0,
+              "unit": "kWh",
+              "literal": null,
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false
+            }
+          ]
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 16.666666666666668
+      },
+      "calc": "50 / 3.00 = 16.666…"
+    },
+    {
+      "id": "break-even-included-beyond",
+      "title": "included_kwh = 20 i dopłata 2,00 za kWh powyżej",
+      "covers": [
+        "break_even",
+        "included_kwh"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "test-included",
+        "baseline_id": "adhoc",
+        "context": {
+          "pool": {
+            "pool_id": 901,
+            "network_id": "testnet",
+            "operator_id": 9001
+          },
+          "point": {
+            "id": 9001,
+            "currents": [
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 100,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "DC",
+          "connector": {
+            "type": "CCS2",
+            "current": "DC",
+            "power_kw": 100,
+            "cable_attached": true
+          },
+          "adhoc": [
+            {
+              "price": 2.2,
+              "unit": "kWh",
+              "literal": null,
+              "ts": "2026-11-20T10:00:00Z",
+              "suspect": false
+            }
+          ]
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 50.0
+      },
+      "calc": "(50 − 20 × 2.00) / (2.20 − 2.00) = 50"
+    },
+    {
+      "id": "break-even-vs-tariff",
+      "title": "Baseline inna taryfa: subskrypcja Electroverse vs Electroverse bez subskrypcji",
+      "covers": [
+        "break_even",
+        "percent_of_tariff"
+      ],
+      "call": "breakEvenKwhPerMonth",
+      "input": {
+        "subscription_id": "electroverse-powerdot-sub",
+        "baseline_id": "electroverse-payg",
+        "context": {
+          "pool": {
+            "pool_id": 202,
+            "network_id": "powerdot",
+            "operator_id": 233
+          },
+          "point": {
+            "id": 2001,
+            "currents": [
+              "AC",
+              "DC"
+            ],
+            "connectors": [
+              {
+                "type": "Type2",
+                "current": "AC",
+                "power_kw": 22,
+                "cable_attached": true
+              },
+              {
+                "type": "CCS2",
+                "current": "DC",
+                "power_kw": 120,
+                "cable_attached": true
+              },
+              {
+                "type": "CHAdeMO",
+                "current": "DC",
+                "power_kw": 50,
+                "cable_attached": true
+              }
+            ]
+          },
+          "current": "DC",
+          "connector": {
+            "type": "CCS2",
+            "current": "DC",
+            "power_kw": 120,
+            "cable_attached": true
+          },
+          "adhoc": []
+        },
+        "now": "2026-12-06T12:00:00Z"
+      },
+      "expected": {
+        "break_even_kwh": 12.518796992481203
+      },
+      "calc": "9.99 / (2.85 − 2.052) = 12.5187…"
+    }
+  ]
+}
