@@ -1,5 +1,5 @@
 {
-  "notes": "PRZYKŁAD (WP1): taryfy przykładowe do testów kontraktu, oznaczone verified_by = PRZYKŁAD. Prawdziwe wpisy przygotowuje WP8.",
+  "notes": "Taryfy MVP (WP8, weryfikacja 2026-12-06). Źródła i pewność: docs/research/tariffs-mvp.md; jak aktualizować: docs/TARIFFS_HOWTO.md. Ceny brutto w PLN.",
   "tariffs": [
     {
       "id": "powerdot-adhoc-override",
@@ -13,14 +13,37 @@
       "discount_cap_kwh": null,
       "trial_months": 0,
       "min_commitment_months": 0,
-      "valid_from": "2026-09-01",
+      "valid_from": "2026-10-19",
       "valid_to": null,
-      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
-      "source_type": "website",
+      "source_url": "https://www.gramwzielone.pl/?p=20382108",
+      "source_type": "press",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD: ceny EIPA Power Dot są w dużej części z 2024 r. (docs/research/tariffs-mvp.md). Brak reguły AC = dla AC zostaje cena z EIPA. Opłaty postojowe do ustalenia (WP8).",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Zastępuje ceny ad hoc Power Dot z EIPA (w dużej części z 2022–2024 r.). DC CCS2 3,11 zł/kWh: standardowa stawka DC Power Dot obniżona z 3,14 do 3,11 zł/kWh w X 2026 (gramwzielone.pl 21.10.2026; elektromobilni.pl 19.10.2026: https://elektromobilni.pl/ceny-ladowania-samochodow-elektrycznych-przeglad/). Te same źródła: na ponad 40% stacji DC obowiązują stawki niższe niż bazowa (od 1,97 zł/kWh) — takich stacji nie znamy z nazwy; znane ceny konkretnych stacji dopisuj regułami z match.pool_ids. CHAdeMO 2,99 i AC 2,47 zł/kWh: kolumna „standardowa cena Powerdot (Elocity)” w https://lovev.pl/octopus-electroverse-powerdot-ceny/ (17.09.2026), zgodne z obserwacją właściciela w aplikacji Elocity 2026-12-06 (AC 2,47) — oficjalnego cennika AC/CHAdeMO nie znaleziono, pewność średnia. Ranking elektromobilni.pl (stan 12.11.2026) podaje jeszcze CCS 3,14 / CHAdeMO 3,01 — to ceny sprzed obniżki z X 2026. Opłaty postojowe: brak aktualnego źródła; adhoc_time_fees = inherit, więc doliczane są opłaty zapisane w EIPA w literal („0.50 zł/min (naliczany po 60/75/180 min)”, wpisy z 2022–2024 r.) — do sprawdzenia w aplikacji Power Dot.",
       "rules": [
+        {
+          "id": "ac",
+          "match": {
+            "networks": [
+              "powerdot"
+            ],
+            "own_stations_only": false,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "AC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.47
+          },
+          "session_fee": 0,
+          "time_fees": [],
+          "adhoc_time_fees": "inherit"
+        },
         {
           "id": "dc-ccs",
           "match": {
@@ -40,11 +63,11 @@
           },
           "energy": {
             "type": "fixed_per_kwh",
-            "value": 3.14
+            "value": 3.11
           },
           "session_fee": 0,
           "time_fees": [],
-          "adhoc_time_fees": "ignore"
+          "adhoc_time_fees": "inherit"
         },
         {
           "id": "dc-chademo",
@@ -65,18 +88,18 @@
           },
           "energy": {
             "type": "fixed_per_kwh",
-            "value": 3.01
+            "value": 2.99
           },
           "session_fee": 0,
           "time_fees": [],
-          "adhoc_time_fees": "ignore"
+          "adhoc_time_fees": "inherit"
         }
       ]
     },
     {
       "id": "greenway-standard",
       "provider": "GreenWay",
-      "name": "STANDARD",
+      "name": "Energia Standard",
       "kind": "payg",
       "monthly_fee": 0,
       "currency": "PLN",
@@ -85,13 +108,13 @@
       "discount_cap_kwh": null,
       "trial_months": 0,
       "min_commitment_months": 0,
-      "valid_from": "2026-09-01",
+      "valid_from": "2026-05-01",
       "valid_to": null,
-      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
-      "source_type": "website",
+      "source_url": "https://greenwaynetwork.com/wp-content/uploads/2026/04/GWPL_pricelist_PL_01_05_2026.pdf",
+      "source_type": "pdf",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Cennik GreenWay Polska od 01.05.2026 (PDF z 17.04.2026; potwierdzony jako aktualny w XI 2026 przez artykuł o promocji 15-lecia, elektromobilni.pl 20.11.2026, który podaje te same opłaty 0 / 29,99 / 79,99 zł). Plany działają tylko na stacjach własnych GreenWay (art. 3.2), nie na partnerskich (P) i roamingowych (R). Opłata postojowa 0,40 zł za każdą rozpoczętą minutę po 60 min (DC) / 600 min (AC) od uruchomienia usługi; AC na stacjach własnych bez opłaty w godz. 21:00–7:00. Ranking elektromobilni.pl podaje PLUS 4,99 zł i MAX 39,99 zł — to wakacyjna promocja abonamentów (od 01.07.2026 do końca wakacji, elektromobilni.pl 30.06.2026), która już się skończyła.",
       "rules": [
         {
           "id": "ac",
@@ -171,22 +194,22 @@
     {
       "id": "greenway-plus",
       "provider": "GreenWay",
-      "name": "PLUS",
+      "name": "Energia Plus",
       "kind": "subscription",
-      "monthly_fee": 4.99,
+      "monthly_fee": 29.99,
       "currency": "PLN",
       "prices_include_vat": true,
       "included_kwh": null,
       "discount_cap_kwh": null,
       "trial_months": 0,
       "min_commitment_months": 1,
-      "valid_from": "2026-09-01",
+      "valid_from": "2026-05-01",
       "valid_to": null,
-      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
-      "source_type": "website",
+      "source_url": "https://greenwaynetwork.com/wp-content/uploads/2026/04/GWPL_pricelist_PL_01_05_2026.pdf",
+      "source_type": "pdf",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Cennik GreenWay Polska od 01.05.2026 (PDF z 17.04.2026; potwierdzony jako aktualny w XI 2026 przez artykuł o promocji 15-lecia, elektromobilni.pl 20.11.2026, który podaje te same opłaty 0 / 29,99 / 79,99 zł). Plany działają tylko na stacjach własnych GreenWay (art. 3.2), nie na partnerskich (P) i roamingowych (R). Opłata postojowa 0,40 zł za każdą rozpoczętą minutę po 60 min (DC) / 600 min (AC) od uruchomienia usługi; AC na stacjach własnych bez opłaty w godz. 21:00–7:00. Ranking elektromobilni.pl podaje PLUS 4,99 zł i MAX 39,99 zł — to wakacyjna promocja abonamentów (od 01.07.2026 do końca wakacji, elektromobilni.pl 30.06.2026), która już się skończyła. Opłata miesięczna pobierana z góry za każdy miesiąc (art. 3.3).",
       "rules": [
         {
           "id": "ac",
@@ -266,22 +289,22 @@
     {
       "id": "greenway-max",
       "provider": "GreenWay",
-      "name": "MAX",
+      "name": "Energia Max",
       "kind": "subscription",
-      "monthly_fee": 39.99,
+      "monthly_fee": 79.99,
       "currency": "PLN",
       "prices_include_vat": true,
       "included_kwh": null,
       "discount_cap_kwh": null,
       "trial_months": 0,
       "min_commitment_months": 1,
-      "valid_from": "2026-09-01",
+      "valid_from": "2026-05-01",
       "valid_to": null,
-      "source_url": "https://elektromobilni.pl/ranking-cen-ladowania-w-polsce/",
-      "source_type": "website",
+      "source_url": "https://greenwaynetwork.com/wp-content/uploads/2026/04/GWPL_pricelist_PL_01_05_2026.pdf",
+      "source_type": "pdf",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (ranking elektromobilni.pl, IX 2026) — źródła są sprzeczne z cennikiem PDF od 01.05.2026; opłaty postojowe przyjęte jak w przykładzie z PLAN §4.6. Tylko stacje własne GreenWay. Prawdziwy wpis: WP8.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Cennik GreenWay Polska od 01.05.2026 (PDF z 17.04.2026; potwierdzony jako aktualny w XI 2026 przez artykuł o promocji 15-lecia, elektromobilni.pl 20.11.2026, który podaje te same opłaty 0 / 29,99 / 79,99 zł). Plany działają tylko na stacjach własnych GreenWay (art. 3.2), nie na partnerskich (P) i roamingowych (R). Opłata postojowa 0,40 zł za każdą rozpoczętą minutę po 60 min (DC) / 600 min (AC) od uruchomienia usługi; AC na stacjach własnych bez opłaty w godz. 21:00–7:00. Ranking elektromobilni.pl podaje PLUS 4,99 zł i MAX 39,99 zł — to wakacyjna promocja abonamentów (od 01.07.2026 do końca wakacji, elektromobilni.pl 30.06.2026), która już się skończyła. Opłata miesięczna pobierana z góry za każdy miesiąc (art. 3.3).",
       "rules": [
         {
           "id": "ac",
@@ -359,6 +382,174 @@
       ]
     },
     {
+      "id": "greenway-standard-promo-15",
+      "provider": "GreenWay",
+      "name": "Energia Standard — promocja 15 lat (DC −15%)",
+      "kind": "payg",
+      "monthly_fee": 0,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 0,
+      "valid_from": "2026-11-20",
+      "valid_to": "2027-01-10",
+      "source_url": "https://elektromobilni.pl/?p=137966",
+      "source_type": "press",
+      "verified_at": "2026-12-06",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Promocja „15 lat GreenWay”: DC na stacjach własnych tańsze o 15% od 20.11.2026 do 10.01.2027, w planach Standard, Plus i Max; AC bez zmian, opłaty abonamentowe bez zmian (elektromobilni.pl 20.11.2026, artykuł sponsorowany; strona promocji 15greenwaynetwork.com niedostępna dla agenta). Taryfa zawiera tylko regułę DC — w „Moich pakietach” zaznacz ją razem z planem podstawowym; po 10.01.2027 wygasa sama. Osobna promocja „Mapa Dobrych Cen” (wybrane stacje DC od 1,50 zł/kWh) nie jest tu ujęta — ceny konkretnych stacji można dopisać regułami z match.pool_ids. Cena DC przed promocją 2,99 zł/kWh.",
+      "rules": [
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.54
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "greenway-plus-promo-15",
+      "provider": "GreenWay",
+      "name": "Energia Plus — promocja 15 lat (DC −15%)",
+      "kind": "subscription",
+      "monthly_fee": 29.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 1,
+      "valid_from": "2026-11-20",
+      "valid_to": "2027-01-10",
+      "source_url": "https://elektromobilni.pl/?p=137966",
+      "source_type": "press",
+      "verified_at": "2026-12-06",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Promocja „15 lat GreenWay”: DC na stacjach własnych tańsze o 15% od 20.11.2026 do 10.01.2027, w planach Standard, Plus i Max; AC bez zmian, opłaty abonamentowe bez zmian (elektromobilni.pl 20.11.2026, artykuł sponsorowany; strona promocji 15greenwaynetwork.com niedostępna dla agenta). Taryfa zawiera tylko regułę DC — w „Moich pakietach” zaznacz ją razem z planem podstawowym; po 10.01.2027 wygasa sama. Osobna promocja „Mapa Dobrych Cen” (wybrane stacje DC od 1,50 zł/kWh) nie jest tu ujęta — ceny konkretnych stacji można dopisać regułami z match.pool_ids. Cena DC przed promocją 2,40 zł/kWh.",
+      "rules": [
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 2.04
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
+      "id": "greenway-max-promo-15",
+      "provider": "GreenWay",
+      "name": "Energia Max — promocja 15 lat (DC −15%)",
+      "kind": "subscription",
+      "monthly_fee": 79.99,
+      "currency": "PLN",
+      "prices_include_vat": true,
+      "included_kwh": null,
+      "discount_cap_kwh": null,
+      "trial_months": 0,
+      "min_commitment_months": 1,
+      "valid_from": "2026-11-20",
+      "valid_to": "2027-01-10",
+      "source_url": "https://elektromobilni.pl/?p=137966",
+      "source_type": "press",
+      "verified_at": "2026-12-06",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Promocja „15 lat GreenWay”: DC na stacjach własnych tańsze o 15% od 20.11.2026 do 10.01.2027, w planach Standard, Plus i Max; AC bez zmian, opłaty abonamentowe bez zmian (elektromobilni.pl 20.11.2026, artykuł sponsorowany; strona promocji 15greenwaynetwork.com niedostępna dla agenta). Taryfa zawiera tylko regułę DC — w „Moich pakietach” zaznacz ją razem z planem podstawowym; po 10.01.2027 wygasa sama. Osobna promocja „Mapa Dobrych Cen” (wybrane stacje DC od 1,50 zł/kWh) nie jest tu ujęta — ceny konkretnych stacji można dopisać regułami z match.pool_ids. Cena DC przed promocją 2,10 zł/kWh.",
+      "rules": [
+        {
+          "id": "dc",
+          "match": {
+            "networks": [
+              "greenway"
+            ],
+            "own_stations_only": true,
+            "pool_ids": null,
+            "connector_types": null,
+            "current": "DC",
+            "power_kw_min": null,
+            "power_kw_max": null,
+            "exclude_pool_ids": [],
+            "schedule": null
+          },
+          "energy": {
+            "type": "fixed_per_kwh",
+            "value": 1.78
+          },
+          "session_fee": 0,
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
+        }
+      ]
+    },
+    {
       "id": "powerdot-sub-999",
       "provider": "Power Dot",
       "name": "Abonament 9,99 zł",
@@ -369,14 +560,14 @@
       "included_kwh": null,
       "discount_cap_kwh": null,
       "trial_months": 1,
-      "min_commitment_months": 1,
-      "valid_from": "2026-11-01",
+      "min_commitment_months": 0,
+      "valid_from": "2026-11-09",
       "valid_to": null,
-      "source_url": "https://superbiz.se.pl/firma/powerdot-tnie-ceny-ladowania-nowy-abonament-juz-w-polsce-aa-YW78-L2Yq-hCtQ.html",
+      "source_url": "https://fleet.com.pl/wiadomosci/branza-flotowa/elektromobilnosc/abonament-powerdot-juz-w-polsce-stawki-nizsze-nawet-o-31-proc",
       "source_type": "press",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (XI 2026). Pierwszy miesiąc gratis.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Abonamenty Power Dot wprowadzone 09.11.2026 (komunikat ISBnews / fleet.com.pl 10.11.2026, superbiz.se.pl 19.11.2026). Pierwszy miesiąc gratis. Źródła nie podają nazw planów, minimalnego okresu ani tego, czy stacje z obniżoną stawką mają w abonamencie jeszcze niższą cenę — przyjęto stałą cenę na wszystkich stacjach Power Dot. Opłat postojowych źródła nie podają.",
       "rules": [
         {
           "id": "ac",
@@ -437,14 +628,14 @@
       "included_kwh": null,
       "discount_cap_kwh": null,
       "trial_months": 1,
-      "min_commitment_months": 1,
-      "valid_from": "2026-11-01",
+      "min_commitment_months": 0,
+      "valid_from": "2026-11-09",
       "valid_to": null,
-      "source_url": "https://superbiz.se.pl/firma/powerdot-tnie-ceny-ladowania-nowy-abonament-juz-w-polsce-aa-YW78-L2Yq-hCtQ.html",
+      "source_url": "https://fleet.com.pl/wiadomosci/branza-flotowa/elektromobilnosc/abonament-powerdot-juz-w-polsce-stawki-nizsze-nawet-o-31-proc",
       "source_type": "press",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD z docs/research/tariffs-mvp.md (XI 2026). Pierwszy miesiąc gratis.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Abonamenty Power Dot wprowadzone 09.11.2026 (komunikat ISBnews / fleet.com.pl 10.11.2026, superbiz.se.pl 19.11.2026). Pierwszy miesiąc gratis. Źródła nie podają nazw planów, minimalnego okresu ani tego, czy stacje z obniżoną stawką mają w abonamencie jeszcze niższą cenę — przyjęto stałą cenę na wszystkich stacjach Power Dot. Opłat postojowych źródła nie podają.",
       "rules": [
         {
           "id": "ac",
@@ -497,7 +688,7 @@
     {
       "id": "orlen-charge-app",
       "provider": "Orlen Charge",
-      "name": "Aplikacja Orlen Charge",
+      "name": "ORLEN Charge — cennik regularny (aplikacja)",
       "kind": "payg",
       "monthly_fee": 0,
       "currency": "PLN",
@@ -511,8 +702,8 @@
       "source_url": "https://orlencharge.pl/en/pricing/",
       "source_type": "website",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD: cena jak ad hoc (AC 1,95 / DC 2,69 od 1.04.2026), promocja DC −20% w aplikacji wg recenzji planu; opłaty postojowe z EIPA wg adhoc_interpretation.json.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Jednolity cennik od 01.04.2026: AC 1,95 zł/kWh, DC 2,69 zł/kWh niezależnie od mocy i złącza (https://orlencharge.pl/en/news/orlen-introduces-a-new-pricing-model-for-charging-electric-vehicles-in-the-orlen-charge-network). Opłata postojowa 0,40 zł/min po 60 min (DC) / 720 min (AC) od rozpoczęcia ładowania (strona cennika). Ostatnia promocja (DC 2,19 / AC 1,59, postojowa 0,33 zł/min, aplikacja ORLEN Vitay) trwała 30.10–16.11.2026 i się skończyła; w dniu weryfikacji brak aktywnej promocji. Promocje Orlen zwykle nie obejmują płatności kartą i roamingu — kolejną wpisz jako osobną taryfę z valid_to. Cena stała (nie same_as_adhoc), bo część punktów w EIPA ma jeszcze starą stawkę 2,89 zł/kWh.",
       "rules": [
         {
           "id": "ac",
@@ -530,11 +721,23 @@
             "schedule": null
           },
           "energy": {
-            "type": "same_as_adhoc"
+            "type": "fixed_per_kwh",
+            "value": 1.95
           },
           "session_fee": 0,
-          "time_fees": [],
-          "adhoc_time_fees": "inherit"
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 720,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
         },
         {
           "id": "dc",
@@ -552,12 +755,23 @@
             "schedule": null
           },
           "energy": {
-            "type": "percent_of_adhoc",
-            "value": -20
+            "type": "fixed_per_kwh",
+            "value": 2.69
           },
           "session_fee": 0,
-          "time_fees": [],
-          "adhoc_time_fees": "inherit"
+          "time_fees": [
+            {
+              "kind": "idle",
+              "per_min": 0.4,
+              "from_min": 60,
+              "to_min": null,
+              "clock": "session_start",
+              "increment_min": 1,
+              "cap_pln": null,
+              "free_windows": []
+            }
+          ],
+          "adhoc_time_fees": "ignore"
         }
       ]
     },
@@ -573,13 +787,13 @@
       "discount_cap_kwh": null,
       "trial_months": 0,
       "min_commitment_months": 0,
-      "valid_from": "2026-11-01",
+      "valid_from": "2026-09-17",
       "valid_to": null,
       "source_url": "https://lovev.pl/octopus-electroverse-powerdot-ceny/",
       "source_type": "in_app",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD: typowe ceny AC 2,26 / DC CCS2 2,85 / CHAdeMO 2,74; reguła pool_ids z ceną 3,00 to przykład stacji o innej cenie (pool_id wybrany przykładowo z real-sample). Taryfa aplikacyjna — wymaga porównania na 3–5 stacjach (PLAN §4.6).",
+      "verified_by": "właściciel (obserwacja 2026-12-06)",
+      "notes": "Ceny w aplikacji Electroverse na stacjach Power Dot: AC 2,26, DC CCS2 2,85, DC CHAdeMO 2,74 zł/kWh. Obserwacja właściciela 2026-12-06: większość stacji AC 2,26 / DC 120 kW 2,85, bez opłat postojowych; jedna stacja z DC 3,00 zł/kWh (pool_id nieustalony — po ustaleniu dopisać regułę z match.pool_ids). CHAdeMO 2,74 wg lovev.pl (17.09.2026) i evstar.pl (07.07.2026: DC od 2,74, AC od 1,82 — są stacje tańsze od typowych). Porównanie na 3–5 stacjach z pool_id: DO ZROBIENIA (docs/TARIFFS_HOWTO.md).",
       "rules": [
         {
           "id": "ac",
@@ -653,33 +867,6 @@
           "session_fee": 0,
           "time_fees": [],
           "adhoc_time_fees": "ignore"
-        },
-        {
-          "id": "dc-ccs-pool-300",
-          "match": {
-            "networks": [
-              "powerdot"
-            ],
-            "own_stations_only": false,
-            "pool_ids": [
-              79964
-            ],
-            "connector_types": [
-              "CCS2"
-            ],
-            "current": "DC",
-            "power_kw_min": null,
-            "power_kw_max": null,
-            "exclude_pool_ids": [],
-            "schedule": null
-          },
-          "energy": {
-            "type": "fixed_per_kwh",
-            "value": 3.0
-          },
-          "session_fee": 0,
-          "time_fees": [],
-          "adhoc_time_fees": "ignore"
         }
       ]
     },
@@ -694,14 +881,14 @@
       "included_kwh": null,
       "discount_cap_kwh": null,
       "trial_months": 2,
-      "min_commitment_months": 1,
-      "valid_from": "2026-11-01",
+      "min_commitment_months": 0,
+      "valid_from": "2026-07-07",
       "valid_to": null,
       "source_url": "https://electroverse.com/community/electroverse-features/electroverse-subscriptions-what-are-they-and-how-to-sign-up",
       "source_type": "website",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD: −28% od ceny stacji w Electroverse; 2 miesiące gratis.",
+      "verified_by": "agent WP8 (źródło publiczne)",
+      "notes": "Oficjalna strona Electroverse (aktualizacja XII 2026): 9,99 zł/mies., 28% rabatu na ładowanie Power Dot w Polsce, pierwsze dwa miesiące gratis, płatność miesięczna, rezygnacja w dowolnym momencie (minimalnego okresu dla Polski strona nie podaje). Rabat liczony od ceny danej stacji w Electroverse (evstar.pl 07.07.2026: 2,85 → 2,05; 2,26 → 1,63), stąd percent_of_tariff od electroverse-payg. Porównanie na 3–5 stacjach z pool_id: DO ZROBIENIA.",
       "rules": [
         {
           "id": "all",
@@ -741,13 +928,13 @@
       "discount_cap_kwh": null,
       "trial_months": 0,
       "min_commitment_months": 0,
-      "valid_from": "2026-11-01",
+      "valid_from": "2026-09-17",
       "valid_to": null,
       "source_url": "https://lovev.pl/octopus-electroverse-powerdot-ceny/",
       "source_type": "in_app",
       "verified_at": "2026-12-06",
-      "verified_by": "PRZYKŁAD",
-      "notes": "PRZYKŁAD: hipoteza cena Elocity ≈ Electroverse × 1,09 (obserwacje właściciela 2026-12-06, docs/research/tariffs-mvp.md) — do potwierdzenia na kolejnych stacjach.",
+      "verified_by": "właściciel (obserwacja 2026-12-06)",
+      "notes": "HIPOTEZA do potwierdzenia: cena Elocity = cena Electroverse × ~1,09. Pomiary (Electroverse → Elocity): właściciel 2026-12-06: AC 2,26 → 2,47; DC 2,85 → 3,11; DC 3,00 → 3,27 (stacja o nieznanym pool_id); lovev.pl 17.09.2026: CHAdeMO 2,74 → 2,99. Dokładnie +9% daje AC 2,46 (obserwowane 2,47), dlatego przyjęto +9,12% — wszystkie cztery pomiary pasują dla współczynnika 9,07–9,16%. Ceny Elocity pokrywają się ze standardową stawką Power Dot (DC 3,11), więc możliwe, że Elocity pokazuje po prostu cennik Power Dot. Sprawdzić na kolejnych stacjach (z pool_id); jeśli hipoteza upadnie — zamienić na fixed_per_kwh per złącze.",
       "rules": [
         {
           "id": "all",
@@ -767,7 +954,7 @@
           "energy": {
             "type": "percent_of_tariff",
             "base_tariff": "electroverse-payg",
-            "value": 9
+            "value": 9.12
           },
           "session_fee": 0,
           "time_fees": [],
