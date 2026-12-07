@@ -12,7 +12,9 @@
  */
 
 import { CONFIG } from './config.js';
-import { ADHOC_TARIFF_ID, localDate, pointContext, rankTariffs, tariffFreshness } from './pricing.js';
+import {
+  ADHOC_TARIFF_ID, breakEvenKwhPerMonth, localDate, pointContext, rankTariffs, tariffFreshness,
+} from './pricing.js';
 import { append, clear, externalLink, h } from './ui/dom.js';
 import {
   formatDate, formatDateTime, formatDistanceKm, formatEntryCost, formatKw, formatMinutes, formatNumber,
@@ -42,7 +44,12 @@ const state = {
   /** Key of the station shown in the panel; its marker is highlighted (marker-selected). */
   selectedKey: null,
   pending: null,
-  nearby: { geo: null, circle: null, timer: null, message: '' },
+  /** meta.json (stage 1); state.data holds the dynamic files (stage 2) or null. */
+  meta: null,
+  /** Dynamic data (dynamic.json, network_stats.json, quality.json): loading | ok | error (P21). */
+  dynStatus: 'loading',
+  nearby: { geo: null, circle: null, pins: null, timer: null, message: '', explicit: false },
+  toastTimer: 0,
   map: null,
   clusters: null,
 };
@@ -74,6 +81,23 @@ async function loadStations() {
   return { meta, stations, tariffsDoc, networksDoc, interpretation };
 }
 
+/** Retry button for dynamic data (prices and statuses), used in the panels and the loading box (P21). */
+function retryButton(id) {
+  const button = h('button', { type: 'button', id, className: 'button' }, 'Spróbuj ponownie');
+  button.addEventListener('click', () => retryDynamic());
+  if (state.dynStatus === 'loading') {
+    button.disabled = true;
+    button.textContent = 'Wczytywanie…';
+  }
+  return button;
+}
+
+/** Notice in a panel when dynamic data did not load: the static parts still work. */
+function dynamicNotice(text) {
+  return h('div', { className: 'notice', role: 'status' },
+    h('p', null, text), retryButton(`retry-${state.panel.view ?? 'panel'}`));
+}
+
 async function loadDynamic(meta) {
   const v = meta.dynamic_generated_at;
   const [dynamic, stats, quality] = await Promise.all([
@@ -93,7 +117,9 @@ function initMap() {
     minZoom: CONFIG.tiles.minZoom,
     maxZoom: CONFIG.tiles.maxZoom,
     keyboard: true,
+    zoomControl: false,
   });
+  L.control.zoom({ zoomInTitle: 'Przybliż', zoomOutTitle: 'Oddal' }).addTo(map);
   L.tileLayer(CONFIG.tiles.url, {
     attribution: CONFIG.tiles.attribution,
     minZoom: CONFIG.tiles.minZoom,
@@ -135,15 +161,14 @@ function clusterIcon(cluster) {
 }
 
 const iconCache = new Map();
-const MARKER_SIZE = 20;
-const SELECTED_MARKER_SIZE = 30;
 /** Selected marker above the others (riseOnHover adds 250). */
 const SELECTED_Z_OFFSET = 10000;
 
 function markerIcon(status, suspect, selected = false) {
   const key = `${status}:${suspect}:${selected}`;
   if (!iconCache.has(key)) {
-    const size = selected ? SELECTED_MARKER_SIZE : MARKER_SIZE;
+    // The icon element is the (invisible) touch area; the visible dot is drawn by CSS (::after) — P20.
+    const size = selected ? CONFIG.marker.selectedHit : CONFIG.marker.hit;
     iconCache.set(key, L.divIcon({
       className: `marker marker-${status}${suspect ? ' marker-suspect' : ''}${selected ? ' marker-selected' : ''}`,
       iconSize: L.point(size, size),
@@ -219,6 +244,34 @@ function applyFilters() {
   state.visibleCount = visible.length;
   const counter = $('filter-count');
   if (counter) counter.textContent = visibleText();
+  updateToolbarLabels();
+}
+
+/** Toolbar labels with state: "Moje pakiety · 2" (P03/P16) and "Filtry (1)" (P17). */
+function updateToolbarLabels() {
+  if (!state.prefs) return;
+  const label = (view, text, count, sr, format) => {
+    const button = $('toolbar').querySelector(`[data-view="${view}"]`);
+    if (!button) return;
+    clear(button);
+    append(button, [text, count > 0
+      ? [h('span', { 'aria-hidden': 'true' }, format(count)), h('span', { className: 'sr-only' }, `, ${sr}: ${count}`)]
+      : null]);
+    button.classList.toggle('tool-active', count > 0);
+  };
+  label('packages', 'Moje pakiety', model.selectedPlanCount(state.prefs.tariffs, state.tariffs), 'wybrane', (n) => ` · ${n}`);
+  label('filters', 'Filtry', model.activeFilterCount(state.prefs.filters), 'aktywne', (n) => ` (${n})`);
+}
+
+/** Short confirmation at the bottom of the screen, announced by screen readers (role=status). */
+function toast(text) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = text;
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => {
+    el.textContent = '';
+  }, 4000);
 }
 
 function visibleText() {
@@ -346,11 +399,14 @@ function openPanel(view, title, opener) {
     selectMarker(null);
   }
   const panel = $('panel');
-  if (state.panel.view === 'nearby' && view !== 'nearby') removeNearbyCircle();
+  if (state.panel.view === 'nearby' && view !== 'nearby') removeNearbyLayers();
+  hideWelcome();
   state.panel.view = view;
   if (opener !== undefined) state.panel.opener = opener;
   setPanelTitle(title);
   clear($('panel-body'));
+  // A new view starts at the top (the nearby list may have been scrolled to its results).
+  $('panel-body').scrollTop = 0;
   panel.hidden = false;
   panel.dataset.view = view;
   document.body.classList.add('panel-open');
@@ -364,7 +420,7 @@ function focusPanelTitle() {
 
 function closePanel() {
   if (state.panel.view == null) return;
-  if (state.panel.view === 'nearby') removeNearbyCircle();
+  if (state.panel.view === 'nearby') removeNearbyLayers();
   $('panel').hidden = true;
   document.body.classList.remove('panel-open');
   state.panel.view = null;
@@ -390,7 +446,8 @@ function rerender(container, render) {
 }
 
 function openView(view, opener) {
-  if (!state.data) return;
+  // Stations and tariffs are enough for every view; prices/statuses may still be missing (P21).
+  if (!state.engine) return;
   if (view === 'packages') renderPackages(opener);
   else if (view === 'filters') renderFilters(opener);
   else if (view === 'nearby') renderNearby(opener);
@@ -430,15 +487,20 @@ function select(id, labelText, options, value, onChange) {
 }
 
 // ---------------------------------------------------------------------------
-// Station panel
+// Station panel — "najpierw odpowiedź" (UX-R1, P01)
+//
+// Order (phone drawer, first screen = switch + answer card):
+//   warnings → AC/DC switch (+ connector when prices depend on it) → answer card
+//   → kWh slider → point choice, status, connectors → address accordion
+//   → price table (mine, then others) → break-even → disclaimer.
 // ---------------------------------------------------------------------------
 
 function openStation(key, opener, pointId = null) {
   const record = state.recordsByKey.get(key);
-  if (!record) return;
-  if (!state.data) {
-    // Prices not loaded yet: open as soon as dynamic.json arrives.
-    state.pending = { key, opener };
+  if (!record || !state.engine) return;
+  if (state.dynStatus === 'loading' && !state.data) {
+    // Prices not loaded yet: open as soon as dynamic.json arrives (or fails).
+    state.pending = { key, opener, pointId };
     return;
   }
   if (state.panel.stationKey !== key || pointId != null) {
@@ -485,60 +547,88 @@ function pointRadios(choices, selectedId, onChange) {
     }));
 }
 
+/**
+ * Everything the station panel shows for the selected point, current and
+ * connector: {point, current, options, connectors, connector, connectorChoice,
+ * adhoc, ctx, ranked, rows, unavailable, split, answer, priced}.
+ * priced = false when dynamic data is missing (static panel, P21).
+ */
+function stationView(record) {
+  const points = record.props.points ?? [];
+  const point = points.find((pt) => pt.id === state.panel.pointId) ?? null;
+  const view = { point, current: null, options: [], connectors: [], connector: null, connectorChoice: false, priced: false };
+  if (!point) return view;
+  view.current = model.defaultCurrent(point.currents, state.prefs.current);
+  view.options = model.currentOptions(point);
+  if (view.current == null) return view;
+  view.connectors = model.connectorOptions(point, view.current);
+  view.connector = view.connectors[0]?.connector ?? null;
+  if (!state.data) return view;
+  const dyn = state.data.dynamic.points[String(point.id)];
+  view.adhoc = dyn?.adhoc ?? [];
+  view.ctx = pointContext(record.props, point);
+  if (model.pricesDependOnConnector(view.ctx, view.current, view.adhoc, state.tariffs, state.engine)) {
+    const chosen = view.connectors.find((o) => o.key === state.panel.connectors[view.current]) ?? view.connectors[0];
+    view.connector = chosen.connector;
+    view.connectorKey = chosen.key;
+    view.connectorChoice = true;
+  }
+  view.ranked = rankTariffs(view.ctx, view.current, view.adhoc, state.tariffs, { ...engineOptions(), connector: view.connector });
+  const built = model.buildPriceRows(view.ranked, {
+    tariffsById: state.engine.tariffsById, adhocEntries: view.adhoc, nowMs: state.now.nowMs, adhocOldDays: CONFIG.adhocOldDays,
+  });
+  view.rows = built.rows;
+  view.unavailable = built.unavailable;
+  view.split = model.splitPriceRows(view.rows);
+  const breakEvenContext = { ...state.engine, point: view.ctx, current: view.current, connector: view.connector, adhocPrices: view.adhoc };
+  view.answer = model.stationAnswer(view.rows, view.unavailable, {
+    hasPackages: state.prefs.tariffs.length > 0,
+    breakEven: (tariffId, baselineId) => breakEvenKwhPerMonth(tariffId, baselineId, breakEvenContext),
+  });
+  view.priced = true;
+  return view;
+}
+
 function renderStation(body, record) {
   const p = record.props;
-  body.append(stationDetails(p));
+  const points = p.points ?? [];
+  const dynPoints = state.data?.dynamic.points ?? null;
+  if (state.panel.pointId == null || !points.some((pt) => pt.id === state.panel.pointId)) {
+    state.panel.pointId = model.defaultPointId(points, dynPoints, state.now.nowMs, CONFIG.statusMaxAgeMin);
+  }
   if (p.suspect) {
     body.append(h('p', { className: 'warn', role: 'note' },
       'Uwaga: położenie tej lokalizacji w EIPA wygląda na błędne (współrzędne poza Polską lub zamienione).'));
   }
   if (p.closed_until) body.append(h('p', { className: 'warn' }, `Zamknięte do ${formatDateTime(p.closed_until)}.`));
-
-  const points = p.points ?? [];
-  if (state.panel.pointId == null || !points.some((pt) => pt.id === state.panel.pointId)) {
-    state.panel.pointId = points[0]?.id ?? null;
+  if (!state.data) {
+    body.append(dynamicNotice('Ceny i statusy są chwilowo niedostępne. Poniżej punkty, złącza i adres tej lokalizacji.'));
   }
-  const pointBox = h('div', { className: 'point-box' });
-  const renderPoint = (box) => {
-    const point = points.find((pt) => pt.id === state.panel.pointId);
-    if (point) renderPointPrices(box, record, point);
-  };
-  const choosePoint = (id) => {
-    state.panel.pointId = id;
-    state.panel.connectors = {};
-    rerender(pointBox, renderPoint);
-  };
-  const mode = model.pointChoiceMode(points.length, CONFIG.pointSelectFrom);
-  if (mode !== 'none') {
-    const choices = model.pointChoices(points, state.data.dynamic.points, state.now.nowMs, CONFIG.statusMaxAgeMin);
-    body.append(mode === 'radio'
-      ? pointRadios(choices, state.panel.pointId, choosePoint)
-      : select('point-select', `Punkt ładowania (${points.length})`, choices.map((c) => [c.id, c.label]), state.panel.pointId,
-        (value) => choosePoint(Number(value))));
-  }
-  body.append(kwhControl('station-kwh', () => rerender(pointBox, renderPoint)));
-  body.append(pointBox);
-  renderPoint(pointBox);
-  body.append(h('p', { className: 'disclaimer' },
-    'Ceny orientacyjne, liczone z danych EIPA i ręcznie weryfikowanych cenników. Przed ładowaniem sprawdź cenę w aplikacji lub na ładowarce.'));
-}
 
-function renderPointPrices(box, record, point) {
-  const dyn = state.data.dynamic.points[String(point.id)];
-  const st = model.describePointStatus(dyn, state.now.nowMs, CONFIG.statusMaxAgeMin);
-  let statusLine = `Status: ${st.text}`;
-  if (st.last) statusLine += ` (ostatni znany: ${st.last.text}, ${formatDateTime(st.last.ts)})`;
-  append(box, [
-    h('p', { className: `status status-${st.status}` }, statusLine),
-    h('p', { className: 'connectors' }, `Złącza: ${(point.connectors ?? []).map((c) => (
-      `${connectorText(c.type)} ${formatKw(c.power_kw)} ${c.current}${c.cable_attached ? ' (z kablem)' : ''}`
-    )).join('; ')}`),
+  const topBox = h('div', { className: 'station-top' });
+  const pointsBox = h('div', { className: 'station-points' });
+  const pricesBox = h('div', { className: 'station-prices' });
+  let view = stationView(record);
+  const update = (what) => {
+    const scroll = body.scrollTop;
+    view = stationView(record);
+    rerender(topBox, (box) => renderStationTop(box, view, update));
+    if (what !== 'kwh') rerender(pointsBox, (box) => renderPointDetails(box, record, view, update));
+    rerender(pricesBox, (box) => renderPrices(box, view));
+    body.scrollTop = scroll;
+  };
+  renderStationTop(topBox, view, update);
+  renderPointDetails(pointsBox, record, view, update);
+  renderPrices(pricesBox, view);
+  append(body, [
+    topBox,
+    state.data ? kwhControl('station-kwh', () => update('kwh')) : null,
+    pointsBox,
+    stationDetails(p),
+    pricesBox,
+    h('p', { className: 'disclaimer' },
+      'Ceny orientacyjne, liczone z danych EIPA i ręcznie weryfikowanych cenników. Przed ładowaniem sprawdź cenę w aplikacji lub na ładowarce.'),
   ]);
-  // One price table: the current last chosen by the user when the point has it, else DC (D-048).
-  const current = model.defaultCurrent(point.currents, state.prefs.current);
-  if (current == null) return;
-  const refresh = () => rerender(box, (b) => renderPointPrices(b, record, point));
-  box.append(renderCurrentSection(record, point, current, dyn?.adhoc ?? [], refresh));
 }
 
 /** AC/DC switch: radio group styled as segments (arrows switch, the choice is remembered). */
@@ -555,54 +645,120 @@ function currentSwitch(options, current, onChange) {
     }));
 }
 
-function renderCurrentSection(record, point, current, adhoc, refresh) {
-  const ctx = pointContext(record.props, point);
-  const options = model.currentOptions(point);
-  const both = options.length > 1;
-  const section = h('section', { className: 'current-section', 'aria-labelledby': 'prices-heading' },
-    h('h3', { id: 'prices-heading' }, both ? 'Ceny' : `Ceny — ${CURRENT_TEXT[current]}`));
-  if (both) {
-    section.append(currentSwitch(options, current, (value) => {
+/** Top of the station panel: AC/DC switch, connector (when prices depend on it) and the answer card. */
+function renderStationTop(box, view, update) {
+  if (!view.point) {
+    box.append(h('p', null, 'Ta lokalizacja nie ma punktów ładowania ze złączami w EIPA.'));
+    return;
+  }
+  // Without prices (dynamic data missing) the switch would change nothing: points and connectors are below.
+  if (view.current == null || !state.data) return;
+  const controls = h('div', { className: 'station-controls' });
+  if (view.options.length > 1) {
+    controls.append(currentSwitch(view.options, view.current, (value) => {
       state.prefs.current = value;
       persist();
-      refresh();
+      update();
     }));
+  } else {
+    controls.append(h('p', { className: 'current-only' }, `${CURRENT_TEXT[view.current]} · ${view.options[0]?.label ?? ''}`));
   }
-  const connectors = model.connectorOptions(point, current);
-  let connector = connectors[0]?.connector ?? null;
-  if (model.pricesDependOnConnector(ctx, current, adhoc, state.tariffs, state.engine)) {
-    const chosen = connectors.find((o) => o.key === state.panel.connectors[current]) ?? connectors[0];
-    connector = chosen.connector;
-    section.append(select(`connector-${current}`, 'Złącze (ceny zależą od złącza)', connectors.map((o) => [o.key, o.label]),
-      chosen.key, (value) => {
-        state.panel.connectors[current] = value;
-        refresh();
+  if (view.connectorChoice) {
+    controls.append(select(`connector-${view.current}`, 'Złącze (ceny zależą od złącza)',
+      view.connectors.map((o) => [o.key, o.label]), view.connectorKey, (value) => {
+        state.panel.connectors[view.current] = value;
+        update();
       }));
   }
-  const ranked = rankTariffs(ctx, current, adhoc, state.tariffs, { ...engineOptions(), connector });
-  const { rows, unavailable } = model.buildPriceRows(ranked, { tariffsById: state.engine.tariffsById, adhocEntries: adhoc });
-  const minutes = ranked[0]?.minutes;
-  section.append(h('p', { className: 'session-info' },
-    `Sesja ${state.prefs.kwh} kWh, złącze ${connector ? `${connectorText(connector.type)} ${formatKw(connector.power_kw)}` : '–'}, `
-    + `auto ${formatKw(state.prefs.carPower[current])}: czas ${formatMinutes(minutes)}.`));
-  section.append(priceTable(rows, current));
-  const footnotes = rows.filter((r) => r.asterisk);
+  box.append(controls);
+  if (view.priced) box.append(answerCard(view));
+}
+
+function answerCard(view) {
+  const texts = model.answerTexts(view.answer, state.prefs.kwh);
+  const minutes = view.ranked[0]?.minutes;
+  const connector = view.connector;
+  const meta = `${view.current}, złącze ${connector ? `${connectorText(connector.type)} ${formatKw(connector.power_kw)}` : '–'}, `
+    + `auto ${formatKw(state.prefs.carPower[view.current])}: sesja ${state.prefs.kwh} kWh trwa ${formatMinutes(minutes)}.`;
+  let prompt = null;
+  if (texts.prompt) {
+    const button = h('button', { type: 'button', className: 'button button-primary', id: 'answer-packages' }, 'Wybierz moje pakiety');
+    button.addEventListener('click', () => openView('packages', $('toolbar').querySelector('[data-view="packages"]')));
+    prompt = h('div', { className: 'answer-prompt' }, h('p', null, texts.prompt), button);
+  }
+  return h('section', { className: 'answer', 'aria-labelledby': 'answer-heading' },
+    h('h3', { id: 'answer-heading', className: 'sr-only' }, `Ile zapłacisz (${view.current})`),
+    texts.headline ? h('p', { className: 'answer-headline' }, texts.headline) : null,
+    texts.value ? h('p', { className: 'answer-value' }, texts.value) : null,
+    texts.lines.map((line) => h('p', { className: `answer-line answer-${line.kind}` },
+      h('span', { className: 'answer-label' }, line.label), ' ', line.text)),
+    prompt,
+    h('p', { className: 'answer-meta' }, meta));
+}
+
+/** Point choice, status and connectors of the selected point. */
+function renderPointDetails(box, record, view, update) {
+  const points = record.props.points ?? [];
+  const dynPoints = state.data?.dynamic.points ?? null;
+  const choosePoint = (id) => {
+    state.panel.pointId = id;
+    state.panel.connectors = {};
+    update();
+  };
+  const mode = model.pointChoiceMode(points.length, CONFIG.pointSelectFrom);
+  if (mode !== 'none') {
+    const choices = model.pointChoices(points, dynPoints, state.now.nowMs, CONFIG.statusMaxAgeMin);
+    box.append(mode === 'radio'
+      ? pointRadios(choices, state.panel.pointId, choosePoint)
+      : select('point-select', `Punkt ładowania (${points.length})`, choices.map((c) => [c.id, c.label]), state.panel.pointId,
+        (value) => choosePoint(Number(value))));
+  }
+  const point = view.point;
+  if (!point) return;
+  const st = dynPoints
+    ? model.pointStatusLine(dynPoints[String(point.id)], state.now.nowMs, CONFIG.statusMaxAgeMin)
+    : { status: 'unknown', text: 'Status: chwilowo niedostępny' };
+  append(box, [
+    h('p', { className: `status status-${st.status}` }, st.text),
+    h('p', { className: 'connectors' }, `Złącza: ${(point.connectors ?? []).map((c) => (
+      `${connectorText(c.type)} ${formatKw(c.power_kw)} ${c.current}${c.cable_attached ? ' (z kablem)' : ''}`
+    )).join('; ')}`),
+  ]);
+}
+
+function renderPrices(box, view) {
+  if (!view.priced) return;
+  const hasPackages = state.prefs.tariffs.length > 0;
+  const section = h('section', { className: 'current-section', 'aria-labelledby': 'prices-heading' },
+    h('h3', { id: 'prices-heading' }, `Wszystkie ceny — ${CURRENT_TEXT[view.current]}`));
+  const { mine, others } = view.split;
+  section.append(h('h4', null, hasPackages ? 'Twoje opcje' : 'Bez umowy (ad hoc)'));
+  section.append(mine.length ? priceTable(mine, 'mine', hasPackages
+    ? `Twoje taryfy i cena bez umowy, od najtańszej sesji ${state.prefs.kwh} kWh`
+    : `Cena bez umowy, sesja ${state.prefs.kwh} kWh`) : h('p', null, 'Brak ceny bez umowy na tym punkcie.'));
+  if (others.length) {
+    section.append(h('h4', { className: 'others-heading' }, 'Inne taryfy na tym punkcie'));
+    section.append(h('p', { className: 'hint' }, hasPackages
+      ? 'Wymagają aplikacji lub abonamentu, których nie zaznaczono w „Moich pakietach”. Najpierw bez opłaty stałej, potem abonamenty; koszt sesji nie obejmuje opłaty miesięcznej.'
+      : 'Wymagają aplikacji lub abonamentu. Najpierw bez opłaty stałej, potem abonamenty; koszt sesji nie obejmuje opłaty miesięcznej.'));
+    section.append(priceTable(others, 'others', `Inne taryfy, sesja ${state.prefs.kwh} kWh`));
+  }
+  const footnotes = view.rows.filter((r) => r.asterisk);
   if (footnotes.length > 0) {
     section.append(h('p', { className: 'footnote' },
       '* Koszt nie obejmuje opłaty minutowej z EIPA, której nie umiemy zinterpretować',
       footnotes[0].asteriskTexts.length ? `: ${footnotes[0].asteriskTexts.join('; ')}` : '', '.'));
   }
-  if (unavailable.length > 0) {
+  if (view.unavailable.length > 0) {
     section.append(h('details', { className: 'unavailable' },
-      h('summary', null, `Taryfy niedostępne na tym punkcie (${unavailable.length})`),
-      h('ul', null, unavailable.map((u) => h('li', null, `${u.title}${u.mine ? ' (moja)' : ''}: ${u.reason}`)))));
+      h('summary', null, `Taryfy niedostępne na tym punkcie (${view.unavailable.length})`),
+      h('ul', null, view.unavailable.map((u) => h('li', null, `${u.title}${u.mine ? ' (moja)' : ''}: ${u.reason}`)))));
   }
-  section.append(renderBreakEven(ctx, current, adhoc, connector));
-  return section;
+  section.append(renderBreakEven(view.ctx, view.current, view.adhoc, view.connector));
+  box.append(section);
 }
 
-function priceTable(rows, current) {
-  if (rows.length === 0) return h('p', null, 'Brak cen dla tego prądu.');
+function priceTable(rows, kind, caption) {
   const header = h('tr', null, ['Taryfa', 'Cena energii', 'Opłaty', `Koszt ${state.prefs.kwh} kWh`]
     .map((text) => h('th', { scope: 'col' }, text)));
   const body = rows.map((row) => {
@@ -610,18 +766,25 @@ function priceTable(rows, current) {
       h('span', { className: 'tariff-name' }, row.title),
       row.mine && !row.isAdhoc ? h('span', { className: 'badge badge-mine' }, '★ moja') : null,
       row.promoUntil ? h('span', { className: 'badge badge-promo' }, `promocja do ${row.promoUntil}`) : null,
+      !row.mine && row.monthlyFee > 0 ? h('span', { className: 'badge badge-sub' }, 'wymaga abonamentu') : null,
       h('span', { className: 'tariff-sub' }, row.subtitle),
       row.notes.length ? h('ul', { className: 'notes' }, row.notes.map((n) => h('li', null, n))) : null,
       row.sourceUrl ? h('span', { className: 'tariff-source' }, externalLink(row.sourceUrl, 'źródło cennika')) : null);
-    return h('tr', { className: [row.mine ? 'mine' : '', row.grey ? 'grey' : ''].join(' ').trim() || null },
+    const costCell = row.suspect
+      ? h('td', { 'data-label': `Koszt ${state.prefs.kwh} kWh`, className: 'cost cost-uncertain' },
+        '—', h('span', { className: 'cost-note' }, 'cena niepewna — sprawdź u operatora'))
+      : h('td', { 'data-label': `Koszt ${state.prefs.kwh} kWh`, className: 'cost' }, row.cost, row.asterisk ? '*' : '',
+        !row.mine && row.monthlyFeeText ? h('span', { className: 'cost-fee' }, `${row.monthlyFeeText} abonamentu`) : null);
+    const classes = [row.mine && kind === 'mine' ? 'mine' : '', row.grey ? 'grey' : '', row.suspect ? 'suspect' : ''].join(' ').trim();
+    return h('tr', { className: classes || null },
       nameCell,
       h('td', { 'data-label': 'Cena energii', className: 'price' }, row.perKwh),
       h('td', { 'data-label': 'Opłaty', className: 'fees' }, row.fees.length ? row.fees.join('; ') : 'brak'),
-      h('td', { 'data-label': `Koszt ${state.prefs.kwh} kWh`, className: 'cost' }, row.cost, row.asterisk ? '*' : ''));
+      costCell);
   });
   return h('div', { className: 'table-wrap' },
-    h('table', { className: 'prices' },
-      h('caption', null, `Ceny ${current} — od najtańszej sesji; moje pakiety wyróżnione`),
+    h('table', { className: `prices prices-${kind}` },
+      h('caption', null, caption),
       h('thead', null, header), h('tbody', null, body)));
 }
 
@@ -636,8 +799,9 @@ function renderBreakEven(ctx, current, adhoc, connector) {
   }
   box.append(h('ul', null, result.rows.map((row) => h('li', { className: row.mine ? 'mine' : null },
     h('strong', null, row.title), ` (${row.provider}, ${row.monthlyFee}/mies.${row.mine ? ', moja' : ''})`,
-    h('br'), `Na tym punkcie: ${row.atPointText}`,
-    h('br'), `${result.networkLabel}: ${row.atNetworkText}`))));
+    row.sameAsNetwork
+      ? [h('br'), `Na tym punkcie i w całej sieci: ${row.atPointText}`]
+      : [h('br'), `Na tym punkcie: ${row.atPointText}`, h('br'), `${result.networkLabel}: ${row.atNetworkText}`]))));
   return box;
 }
 
@@ -645,40 +809,60 @@ function renderBreakEven(ctx, current, adhoc, connector) {
 // "Moje pakiety"
 // ---------------------------------------------------------------------------
 
+function tariffDetails(tariff, today, withVerification) {
+  const details = [kindText(tariff.kind)];
+  if (tariff.monthly_fee > 0) details.push(`${formatPln(tariff.monthly_fee)}/mies.`);
+  if (tariff.valid_from > today) details.push(`obowiązuje od ${formatDate(tariff.valid_from)}`);
+  if (tariff.valid_to && tariff.valid_to < today) details.push('już nie obowiązuje');
+  if (withVerification) details.push(`weryfikacja ${formatDate(tariff.verified_at)}`);
+  const freshness = tariffFreshness(tariff, state.now.nowIso);
+  if (freshness && FRESHNESS_TEXT[freshness.status]) details.push(FRESHNESS_TEXT[freshness.status]);
+  return details.join(' · ');
+}
+
+/**
+ * "Moje pakiety" (P16): plans grouped by provider; a promotion is a sub-item
+ * of its plan, selected together with it (the engine applies it only within
+ * its dates). The verification date is shown once per provider when shared.
+ */
 function renderPackages(opener) {
   const body = openPanel('packages', 'Moje pakiety', opener);
   const today = localDate(state.now.nowIso);
-  const mine = new Set(state.prefs.tariffs);
-  const byProvider = new Map();
-  for (const tariff of state.tariffs) {
-    if (tariff.kind === 'adhoc_override') continue;
-    if (!byProvider.has(tariff.provider)) byProvider.set(tariff.provider, []);
-    byProvider.get(tariff.provider).push(tariff);
+  body.append(h('p', null, 'Zaznacz aplikacje i abonamenty, z których korzystasz. Cena bez umowy (ad hoc) jest zawsze uwzględniana.'));
+  if (!state.data && state.dynStatus === 'error') {
+    body.append(dynamicNotice('Ceny i statusy na mapie są chwilowo niedostępne, ale wybór pakietów działa i zapisze się.'));
   }
-  body.append(h('p', null, 'Zaznacz taryfy, z których korzystasz. Ad hoc (bez umowy) jest zawsze uwzględniane.'));
-  const groups = [...byProvider.entries()].map(([provider, list]) => h('fieldset', { className: 'tariff-group' },
-    h('legend', null, provider),
-    list.map((tariff) => {
+  const onChange = () => {
+    persist();
+    updateToolbarLabels();
+    const n = model.selectedPlanCount(state.prefs.tariffs, state.tariffs);
+    toast(n > 0 ? `Zapisano — wybrane pakiety: ${n}. Ceny je uwzględniają.` : 'Zapisano — bez pakietów, pokazujemy ceny bez umowy.');
+  };
+  const groups = model.packageGroups(state.tariffs).map((group) => h('fieldset', { className: 'tariff-group' },
+    h('legend', null, group.provider),
+    group.verifiedAt ? h('p', { className: 'hint group-verified' }, `Cenniki zweryfikowane ${formatDate(group.verifiedAt)}`) : null,
+    group.plans.map((plan) => {
+      const tariff = plan.tariff;
       const id = `tariff-${tariff.id}`;
-      const input = h('input', { type: 'checkbox', id, checked: mine.has(tariff.id) });
+      const input = h('input', { type: 'checkbox', id, checked: model.planSelected(plan, state.prefs.tariffs) });
       input.addEventListener('change', () => {
-        const set = new Set(state.prefs.tariffs);
-        if (input.checked) set.add(tariff.id);
-        else set.delete(tariff.id);
-        state.prefs.tariffs = [...set];
-        persist();
+        state.prefs.tariffs = model.setPlanSelected(state.prefs.tariffs, plan, input.checked);
+        onChange();
       });
-      const details = [kindText(tariff.kind)];
-      if (tariff.monthly_fee > 0) details.push(`${formatPln(tariff.monthly_fee)}/mies.`);
-      if (tariff.valid_to) details.push(`promocja do ${formatDate(tariff.valid_to)}`);
-      if (tariff.valid_from > today) details.push(`obowiązuje od ${formatDate(tariff.valid_from)}`);
-      if (tariff.valid_to && tariff.valid_to < today) details.push('już nie obowiązuje');
-      const freshness = tariffFreshness(tariff, state.now.nowIso);
-      details.push(`weryfikacja ${formatDate(tariff.verified_at)}`);
-      if (freshness && FRESHNESS_TEXT[freshness.status]) details.push(FRESHNESS_TEXT[freshness.status]);
+      const promos = plan.variants.map((variant) => {
+        const active = !(variant.valid_from > today) && !(variant.valid_to && variant.valid_to < today);
+        // "Energia Plus — promocja 15 lat (DC −15%)" → "15 lat (DC −15%)" under the plan.
+        const name = (variant.name.startsWith(tariff.name) ? variant.name.slice(tariff.name.length) : variant.name)
+          .replace(/^\s*[—–-]\s*/, '').replace(/^promocja\s+/i, '') || variant.name;
+        let when = 'zakończona';
+        if (active) when = `do ${formatDate(variant.valid_to)}, uwzględniana automatycznie`;
+        else if (variant.valid_from > today) when = `od ${formatDate(variant.valid_from)}, uwzględniana automatycznie`;
+        return h('span', { className: 'tariff-promo' }, h('span', { className: 'badge badge-promo' }, 'promocja'), ` ${name} — ${when}`);
+      });
       return h('div', { className: 'check' }, input,
         h('label', { for: id }, h('span', { className: 'tariff-name' }, tariff.name),
-          h('span', { className: 'tariff-sub' }, details.join(' · '))));
+          h('span', { className: 'tariff-sub' }, tariffDetails(tariff, today, !group.verifiedAt)),
+          promos));
     })));
   append(body, groups);
 
@@ -710,20 +894,29 @@ function renderPackages(opener) {
 function renderFilters(opener) {
   const body = openPanel('filters', 'Filtry', opener);
   const f = state.prefs.filters;
+  const message = h('p', { id: 'filter-message', className: 'hint', role: 'status' });
   const change = () => {
     persist();
     applyFilters();
   };
-  const checkbox = (key, label) => {
+  // AC and DC can never be switched off together (P17): the last one stays checked with a message.
+  const currentBox = (key, label) => {
     const input = h('input', { type: 'checkbox', id: `filter-${key}`, checked: f[key] });
     input.addEventListener('change', () => {
-      f[key] = input.checked;
+      const result = model.toggleCurrentFilter(state.prefs.filters, key, input.checked);
+      if (result.blocked) {
+        input.checked = true;
+        message.textContent = 'Musi zostać zaznaczony co najmniej jeden rodzaj prądu (AC lub DC).';
+        return;
+      }
+      message.textContent = '';
+      Object.assign(f, result.filters);
       change();
     });
     return h('div', { className: 'check' }, input, h('label', { for: `filter-${key}` }, label));
   };
   body.append(h('fieldset', null, h('legend', null, 'Rodzaj prądu'),
-    checkbox('ac', 'AC (prąd przemienny)'), checkbox('dc', 'DC (prąd stały, szybkie)')));
+    currentBox('ac', 'AC (prąd przemienny)'), currentBox('dc', 'DC (prąd stały, szybkie)'), message));
   body.append(select('filter-power', 'Minimalna moc złącza', CONFIG.powerFilterOptions.map((kw) => [kw, kw === 0 ? 'dowolna' : `co najmniej ${kw} kW`]),
     f.minPowerKw, (value) => {
       f.minPowerKw = Number(value);
@@ -736,7 +929,14 @@ function renderFilters(opener) {
     change();
   }));
   body.append(h('p', { id: 'filter-count', role: 'status' }, visibleText()));
-  if (!f.ac && !f.dc) body.append(h('p', { className: 'hint' }, 'Zaznacz AC lub DC, aby zobaczyć stacje.'));
+  const reset = h('button', { type: 'button', id: 'filter-reset', className: 'button' }, 'Wyczyść filtry');
+  reset.addEventListener('click', () => {
+    Object.assign(f, model.DEFAULT_FILTERS);
+    change();
+    renderFilters(state.panel.opener);
+    $('filter-reset')?.focus();
+  });
+  body.append(h('div', { className: 'buttons' }, reset));
 }
 
 // ---------------------------------------------------------------------------
@@ -749,34 +949,52 @@ function nearbyCenter() {
   return { lat: c.lat, lon: c.lng, source: 'map' };
 }
 
-function removeNearbyCircle() {
+/** Remove the search circle and the numbered result pins from the map. */
+function removeNearbyLayers() {
   if (state.nearby.circle) {
     state.nearby.circle.remove();
     state.nearby.circle = null;
   }
+  if (state.nearby.pins) {
+    state.nearby.pins.remove();
+    state.nearby.pins = null;
+  }
 }
 
+/**
+ * "Najtaniej w okolicy" (P05, P18). The location button is first; after an
+ * explicit search (location, "Szukaj wokół środka mapy") the results are
+ * scrolled into view and get the focus, and the summary is announced once
+ * (#nearby-status) — moving the map refreshes the list silently.
+ */
 function renderNearby(opener) {
   const body = openPanel('nearby', 'Najtaniej w okolicy', opener);
   if (!state.nearby.current) state.nearby.current = state.prefs.filters.dc || !state.prefs.filters.ac ? 'DC' : 'AC';
+  if (!state.data) {
+    body.append(dynamicNotice(state.dynStatus === 'loading'
+      ? 'Wczytywanie cen… Wyniki pojawią się po wczytaniu.'
+      : 'Ceny są chwilowo niedostępne, więc nie da się policzyć najtańszych ładowarek.'));
+    return;
+  }
   const results = h('div', { id: 'nearby-results' });
+  const status = h('p', { id: 'nearby-status', className: 'sr-only', role: 'status' });
   const refresh = () => rerender(results, fillNearbyResults);
-  body.append(select('nearby-current', 'Prąd', [['DC', 'DC (szybkie)'], ['AC', 'AC']], state.nearby.current, (value) => {
-    state.nearby.current = value;
+  const showResults = () => {
     refresh();
-  }));
-  body.append(select('nearby-radius', 'Promień', CONFIG.radiiKm.map((r) => [r, `${r} km`]), state.prefs.radiusKm, (value) => {
-    state.prefs.radiusKm = Number(value);
-    persist();
-    refresh();
-  }));
-  body.append(kwhControl('nearby-kwh', refresh));
-  const geoButton = h('button', { type: 'button', id: 'nearby-geo', className: 'button' }, 'Użyj mojej lokalizacji');
+    status.textContent = state.nearby.summary ?? '';
+    const heading = $('nearby-results-heading');
+    if (heading) {
+      heading.scrollIntoView({ block: 'start' });
+      heading.focus({ preventScroll: true });
+    }
+  };
+  const geoButton = h('button', { type: 'button', id: 'nearby-geo', className: 'button button-primary' }, 'Użyj mojej lokalizacji');
   const mapButton = h('button', { type: 'button', id: 'nearby-map', className: 'button' }, 'Szukaj wokół środka mapy');
   const geoAvailable = 'geolocation' in navigator && window.isSecureContext;
   if (!geoAvailable) geoButton.disabled = true;
   geoButton.addEventListener('click', () => {
     state.nearby.message = 'Ustalanie lokalizacji…';
+    status.textContent = state.nearby.message;
     refresh();
     navigator.geolocation.getCurrentPosition((position) => {
       // Kept in memory only for this page view — never stored (PLAN §6 WP5).
@@ -787,31 +1005,73 @@ function renderNearby(opener) {
         const { dx, dy } = panelOffset();
         state.map.fitBounds(state.nearby.circle.getBounds(), { paddingBottomRight: [dx * 2, dy * 2] });
       }
+      showResults();
     }, (error) => {
       state.nearby.geo = null;
+      state.nearby.explicit = true;
       state.nearby.message = error.code === 1
         ? 'Nie udostępniono lokalizacji — szukam wokół środka mapy.'
         : 'Nie udało się ustalić lokalizacji — szukam wokół środka mapy.';
-      refresh();
+      showResults();
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
   });
   mapButton.addEventListener('click', () => {
     state.nearby.geo = null;
+    state.nearby.explicit = true;
     state.nearby.message = '';
-    refresh();
+    showResults();
   });
   body.append(h('div', { className: 'buttons' }, geoButton, mapButton));
   if (!geoAvailable) body.append(h('p', { className: 'hint' }, 'Geolokalizacja jest niedostępna w tej przeglądarce lub na stronie bez HTTPS.'));
+  const options = h('div', { className: 'nearby-options' },
+    select('nearby-current', 'Prąd', [['DC', 'DC (szybkie)'], ['AC', 'AC']], state.nearby.current, (value) => {
+      state.nearby.current = value;
+      refresh();
+    }),
+    select('nearby-radius', 'Promień', CONFIG.radiiKm.map((r) => [r, `${r} km`]), state.prefs.radiusKm, (value) => {
+      state.prefs.radiusKm = Number(value);
+      persist();
+      refresh();
+    }));
+  body.append(options);
+  body.append(kwhControl('nearby-kwh', refresh));
   body.append(h('p', { className: 'hint' }, 'Lokalizacja jest pobierana tylko po kliknięciu i nie jest nigdzie zapisywana. Wyniki uwzględniają Twoje pakiety i cenę ad hoc.'));
-  body.append(results);
+  body.append(status, results);
   fillNearbyResults(results);
+}
+
+/** Numbered pin of a nearby result (number = position in the list). */
+function nearbyPin(item, index) {
+  const name = item.record.props.name || 'Lokalizacja bez nazwy';
+  const pin = L.marker([item.record.lat, item.record.lon], {
+    icon: L.divIcon({ className: 'nearby-pin', html: h('span', null, String(index + 1)), iconSize: L.point(28, 28) }),
+    title: `${index + 1}. ${name}`,
+    keyboard: false,
+    zIndexOffset: 5000,
+  });
+  pin.on('click', () => {
+    openStation(item.record.key, $('toolbar').querySelector('[data-view="nearby"]'), item.point.id);
+    revealOnMap(item.record);
+  });
+  return pin;
 }
 
 function fillNearbyResults(container) {
   const center = nearbyCenter();
   const radius = state.prefs.radiusKm;
   const current = state.nearby.current;
-  removeNearbyCircle();
+  removeNearbyLayers();
+  container.append(h('h3', { id: 'nearby-results-heading', tabindex: '-1' }, 'Wyniki'));
+  if (state.nearby.message) container.append(h('p', { className: 'warn' }, state.nearby.message));
+  if (!model.nearbyShouldSearch({
+    zoom: state.map.getZoom(), minZoom: CONFIG.nearbyMinZoom, hasGeo: Boolean(state.nearby.geo), explicit: state.nearby.explicit,
+  })) {
+    state.nearby.summary = '';
+    container.append(h('p', { className: 'nearby-intro' },
+      'Użyj swojej lokalizacji albo przybliż mapę do miejsca, w którym chcesz ładować — pokażemy najtańsze ładowarki '
+      + `w promieniu ${radius} km dla Twoich pakietów.`));
+    return;
+  }
   state.nearby.circle = L.circle([center.lat, center.lon], { radius: radius * 1000, className: 'nearby-circle', interactive: false })
     .addTo(state.map);
   const { results, considered, priced, suspectSkipped } = model.cheapestNearby(state.records, center, radius, {
@@ -825,10 +1085,11 @@ function fillNearbyResults(container) {
     limit: CONFIG.nearbyLimit,
   });
   const where = center.source === 'geo' ? 'Twojej lokalizacji' : 'środka mapy';
+  const summary = `${radius} km od ${where}: ${considered} ${plural(considered, 'lokalizacja', 'lokalizacje', 'lokalizacji')} z ${current}, `
+    + `z ceną dla Twoich taryf: ${priced}. Koszt sesji ${state.prefs.kwh} kWh.`;
+  state.nearby.summary = results.length ? `${summary} Najtaniej: ${results[0].record.props.name || 'lokalizacja bez nazwy'}.` : summary;
   append(container, [
-    state.nearby.message ? h('p', { className: 'warn', role: 'status' }, state.nearby.message) : null,
-    h('p', { role: 'status' }, `${radius} km od ${where}: ${considered} ${plural(considered, 'lokalizacja', 'lokalizacje', 'lokalizacji')} z ${current}, `
-      + `z ceną dla Twoich taryf: ${priced}. Koszt sesji ${state.prefs.kwh} kWh.`),
+    h('p', { className: 'nearby-summary' }, summary),
     suspectSkipped > 0
       ? h('p', { className: 'hint' }, `Pominięto ${suspectSkipped} ${plural(suspectSkipped, 'lokalizację', 'lokalizacje', 'lokalizacji')} z podejrzaną ceną w EIPA (widoczne w panelu stacji).`)
       : null,
@@ -838,29 +1099,46 @@ function fillNearbyResults(container) {
     return;
   }
   const tariffTitle = (entry) => {
-    if (entry.tariff_id === ADHOC_TARIFF_ID) return 'ad hoc';
+    if (entry.tariff_id === ADHOC_TARIFF_ID) return 'bez umowy (ad hoc)';
     const t = state.engine.tariffsById.get(entry.tariff_id);
     return t ? `${t.name} (${t.provider})` : entry.tariff_id;
   };
-  container.append(h('ol', { className: 'nearby-list' }, results.map((item) => {
+  const pins = L.layerGroup();
+  const pinList = results.map((item, i) => nearbyPin(item, i).addTo(pins));
+  pins.addTo(state.map);
+  state.nearby.pins = pins;
+  const highlight = (i, on) => {
+    const el = pinList[i]?.getElement();
+    if (el) el.classList.toggle('nearby-pin-active', on);
+  };
+  container.append(h('ol', { className: 'nearby-list' }, results.map((item, i) => {
     const button = h('button', { type: 'button', className: 'linklike nearby-name' }, item.record.props.name || 'Lokalizacja bez nazwy');
     button.addEventListener('click', () => {
       openStation(item.record.key, $('toolbar').querySelector('[data-view="nearby"]'), item.point.id);
       revealOnMap(item.record);
     });
     const asterisk = item.entry.price.reason === 'adhoc_time_fee_uninterpreted' ? '*' : '';
-    return h('li', null, button,
+    const li = h('li', null, button,
       h('span', { className: 'nearby-detail' },
-        `${formatDistanceKm(item.distanceKm)} · ${formatEntryCost(item.entry)}${asterisk} · ${formatPerKwh(item.entry.price)} · ${tariffTitle(item.entry)}`),
+        `${model.nearbyResultInfo(item, current, state.engine.networksById, state.data.dynamic.points, state.now.nowMs, CONFIG.statusMaxAgeMin)}`
+        + ` · ${formatDistanceKm(item.distanceKm)}`),
+      h('span', { className: 'nearby-price' },
+        h('strong', null, `${formatEntryCost(item.entry)}${asterisk}`),
+        ` · ${formatPerKwh(item.entry.price)} · ${tariffTitle(item.entry)}`),
       item.record.props.suspect ? h('span', { className: 'warn small' }, 'położenie niepewne') : null);
+    for (const [type, on] of [['mouseenter', true], ['mouseleave', false], ['focusin', true], ['focusout', false]]) {
+      li.addEventListener(type, () => highlight(i, on));
+    }
+    return li;
   })));
   if (results.some((r) => r.entry.price.reason === 'adhoc_time_fee_uninterpreted')) {
     container.append(h('p', { className: 'footnote' }, '* bez opłaty minutowej, której nie umiemy zinterpretować — szczegóły w panelu stacji.'));
   }
+  container.append(h('p', { className: 'hint' }, 'Numery na liście odpowiadają numerom na mapie.'));
 }
 
 function onMapMoved() {
-  if (state.panel.view !== 'nearby' || state.nearby.geo) return;
+  if (state.panel.view !== 'nearby' || state.nearby.geo || !state.data) return;
   clearTimeout(state.nearby.timer);
   state.nearby.timer = setTimeout(() => {
     const results = $('nearby-results');
@@ -874,13 +1152,19 @@ function onMapMoved() {
 
 function renderAbout(opener) {
   const body = openPanel('about', 'O danych', opener);
-  const { meta, quality } = state.data;
+  const meta = state.meta;
+  const quality = state.data?.quality ?? null;
   const notes = model.qualityNotes(quality);
   const counts = quality?.counts ?? {};
+  const overview = state.data ? model.statusOverview(state.data.dynamic.points, state.now.nowMs, CONFIG.statusMaxAgeMin) : null;
   append(body, [
-    h('p', null, `Lokalizacje i ceny ad hoc: EIPA (Ewidencja Infrastruktury Paliw Alternatywnych, UDT), stan na ${formatDateTime(meta.stations_generated_at)}; `
-      + `ceny i statusy: ${formatDateTime(meta.dynamic_generated_at)}.`),
-    h('p', null, `Na mapie: ${formatNumber(counts.features ?? state.records.length, 0, 0)} lokalizacji, ${formatNumber(counts.points ?? 0, 0, 0)} punktów ładowania.`),
+    h('p', null, `Lokalizacje i ceny ad hoc: EIPA (Ewidencja Infrastruktury Paliw Alternatywnych, UDT), stan na ${formatDateTime(meta.stations_generated_at)}.`),
+    state.data
+      ? h('p', null, `Plik z cenami i statusami: ${formatDateTime(meta.dynamic_generated_at)}`,
+        overview?.newestTs ? `; najnowszy status punktu zmierzono ${formatDateTime(overview.newestTs)}.` : '.')
+      : dynamicNotice('Ceny i statusy są chwilowo niedostępne.'),
+    h('p', null, `Na mapie: ${formatNumber(counts.features ?? state.records.length, 0, 0)} lokalizacji`,
+      counts.points != null ? `, ${formatNumber(counts.points, 0, 0)} punktów ładowania.` : '.'),
     notes.skippedPoints
       ? h('p', null, `Nie pokazujemy ${formatNumber(notes.skippedPoints, 0, 0)} ${plural(notes.skippedPoints, 'punktu', 'punktów', 'punktów')} ładowania, `
         + 'dla których EIPA nie podaje żadnego złącza (bez złącza nie da się ustalić prądu ani ceny). '
@@ -896,19 +1180,72 @@ function renderAbout(opener) {
 }
 
 function renderFooterAndBanner() {
-  const { meta, quality } = state.data;
+  const meta = state.meta;
+  const quality = state.data?.quality ?? null;
   $('footer-data').textContent = `Dane: EIPA (UDT), stan na ${formatDateTime(meta.stations_generated_at)}`;
   const messages = [];
   const staleHours = model.stationsStaleHours(meta, state.now.nowMs, CONFIG.stationsMaxAgeHours);
   if (staleHours != null) {
     messages.push(`Dane o stacjach są nieaktualne: ostatnia aktualizacja ${formatDateTime(meta.stations_generated_at)} (ponad ${CONFIG.stationsMaxAgeHours} h temu).`);
   }
-  const notes = model.qualityNotes(quality);
-  if (notes.forcePublish || !notes.ok) messages.push('Dane opublikowano mimo ostrzeżeń kontroli jakości — mogą być niepełne.');
+  if (quality) {
+    const notes = model.qualityNotes(quality);
+    if (notes.forcePublish || !notes.ok) messages.push('Dane opublikowano mimo ostrzeżeń kontroli jakości — mogą być niepełne.');
+  }
   if (state.now.overridden) messages.push(`Tryb testowy: czas strony ustawiony na ${formatDateTime(state.now.nowIso)}.`);
   const banner = $('banner');
   banner.textContent = messages.join(' ');
   banner.hidden = messages.length === 0;
+}
+
+/** Legend note when most statuses are unknown (P12): the colours are not worth much then. */
+function updateLegendNote() {
+  const note = $('legend-note');
+  if (!note) return;
+  const overview = state.data ? model.statusOverview(state.data.dynamic.points, state.now.nowMs, CONFIG.statusMaxAgeMin) : null;
+  if (!overview || overview.unknownShare <= 0.8) {
+    note.hidden = true;
+    return;
+  }
+  note.textContent = `Statusy z EIPA są zwykle starsze niż ${CONFIG.statusMaxAgeMin} min, więc większość znaczników jest szara (nieznany).`;
+  note.hidden = false;
+}
+
+// ---------------------------------------------------------------------------
+// First visit (P03)
+// ---------------------------------------------------------------------------
+
+function showWelcome() {
+  if ($('welcome')) return;
+  const choose = h('button', { type: 'button', id: 'welcome-packages', className: 'button button-primary' }, 'Wybierz moje pakiety');
+  const skip = h('button', { type: 'button', id: 'welcome-skip', className: 'button' }, 'Pomiń');
+  const card = h('section', { id: 'welcome', className: 'welcome', 'aria-labelledby': 'welcome-title' },
+    h('h2', { id: 'welcome-title' }, 'Ile zapłacisz na ładowarce?'),
+    h('p', null, 'Pokażemy, ile zapłacisz z Twoimi aplikacjami i abonamentami. Wybierz, z czego korzystasz.'),
+    h('div', { className: 'buttons' }, choose, skip));
+  choose.addEventListener('click', () => {
+    dismissWelcome();
+    openView('packages', $('toolbar').querySelector('[data-view="packages"]'));
+  });
+  skip.addEventListener('click', () => {
+    dismissWelcome();
+    $('toolbar').querySelector('[data-view="packages"]').focus();
+  });
+  document.querySelector('.layout').append(card);
+}
+
+/** Close the first-visit card for good (remembered in localStorage with the preferences). */
+function dismissWelcome() {
+  $('welcome')?.remove();
+  if (!state.prefs.onboarded) {
+    state.prefs.onboarded = true;
+    persist();
+  }
+}
+
+/** Hide the card for this page view (a panel was opened) without remembering it. */
+function hideWelcome() {
+  $('welcome')?.remove();
 }
 
 // ---------------------------------------------------------------------------
@@ -925,7 +1262,7 @@ function bindUi() {
   }
   $('panel-close').addEventListener('click', closePanel);
   window.addEventListener('hashchange', () => {
-    if (state.data) openFromHash();
+    if (state.engine) openFromHash();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && state.panel.view != null) {
@@ -935,12 +1272,68 @@ function bindUi() {
   });
 }
 
-async function main() {
+function setLoading(children, alert = false) {
   const loading = $('loading');
+  clear(loading);
+  append(loading, [children]);
+  if (alert) loading.setAttribute('role', 'alert');
+  else loading.setAttribute('role', 'status');
+  loading.hidden = false;
+}
+
+/** Dynamic data arrived: statuses on the markers, footer, pending station, open panel refreshed. */
+function onDynamicLoaded(rest) {
+  state.data = { meta: state.meta, ...rest };
+  state.dynStatus = 'ok';
+  updateMarkerStatuses();
+  updateLegendNote();
+  renderFooterAndBanner();
+  $('loading').hidden = true;
+}
+
+async function fetchDynamic() {
+  state.dynStatus = 'loading';
+  let ok = true;
+  try {
+    onDynamicLoaded(await loadDynamic(state.meta));
+  } catch (error) {
+    ok = false;
+    state.dynStatus = 'error';
+    console.warn('Dynamic data load failed:', error);
+    setLoading(['Nie udało się wczytać cen i statusów. Mapa, adresy i „Moje pakiety” działają. ', retryButton('retry-loading')], true);
+  }
+  // A station clicked while loading opens now — with prices, or with the static data and a notice (P21).
+  if (state.pending) {
+    const { key, opener, pointId } = state.pending;
+    state.pending = null;
+    openStation(key, opener, pointId);
+  }
+  return ok;
+}
+
+/** "Spróbuj ponownie" (P21): reload the dynamic files and refresh the open panel. */
+async function retryDynamic() {
+  if (state.dynStatus === 'loading') return;
+  const view = state.panel.view;
+  setLoading('Wczytywanie cen i statusów…');
+  for (const button of document.querySelectorAll('[id^="retry-"]')) {
+    button.disabled = true;
+    button.textContent = 'Wczytywanie…';
+  }
+  const ok = await fetchDynamic();
+  if (state.panel.view !== view) return;
+  const opener = state.panel.opener;
+  if (view === 'station' && state.panel.stationKey) {
+    openStation(state.panel.stationKey, opener);
+  } else if (view && view !== 'station') {
+    openView(view, opener);
+  }
+  if (ok) toast('Wczytano ceny i statusy.');
+}
+
+async function main() {
   const fail = (text, error) => {
-    loading.textContent = text;
-    loading.setAttribute('role', 'alert');
-    loading.hidden = false;
+    setLoading(text, true);
     if (error) console.error('Data load failed:', error);
   };
   if (!L || !L.markerClusterGroup) {
@@ -956,6 +1349,7 @@ async function main() {
     fail('Nie udało się wczytać danych. Spróbuj odświeżyć stronę.', error);
     return;
   }
+  state.meta = base.meta;
   state.tariffs = base.tariffsDoc.tariffs ?? [];
   state.engine = {
     now: state.now.nowIso,
@@ -967,31 +1361,22 @@ async function main() {
   const loaded = loadPrefs(state.storage, CONFIG, state.tariffs.map((t) => t.id));
   state.prefs = loaded.prefs;
   state.storageError = loaded.error;
+  // A plan always comes with its promotions (P16); older saves may hold only one of them.
+  state.prefs.tariffs = model.expandPlanSelection(state.prefs.tariffs, state.tariffs);
   state.records = model.buildStations(base.stations);
   state.recordsByKey = new Map(state.records.map((r) => [r.key, r]));
   buildMarkers();
   applyFilters();
-  loading.textContent = 'Wczytywanie cen i statusów…';
-
-  let rest;
-  try {
-    rest = await loadDynamic(base.meta);
-  } catch (error) {
-    fail('Nie udało się wczytać cen. Spróbuj odświeżyć stronę.', error);
-    return;
-  }
-  state.data = { meta: base.meta, ...rest };
-  updateMarkerStatuses();
-  state.map.on('moveend', onMapMoved);
   renderFooterAndBanner();
-  loading.hidden = true;
-  if (state.pending) {
-    const { key, opener } = state.pending;
-    state.pending = null;
-    openStation(key, opener);
-  } else {
-    openFromHash();
-  }
+  if (state.prefs.tariffs.length === 0 && !state.prefs.onboarded && !HASH_RE.test(window.location.hash)) showWelcome();
+  setLoading('Wczytywanie cen i statusów…');
+
+  const hadPending = state.pending != null;
+  await fetchDynamic();
+  state.map.on('moveend', onMapMoved);
+  if (!hadPending && state.panel.view !== 'station') openFromHash();
+  // A panel opened while prices were loading (nearby, about) is refreshed with them.
+  if (state.data && (state.panel.view === 'nearby' || state.panel.view === 'about')) openView(state.panel.view, state.panel.opener);
   document.body.dataset.ready = 'true';
 }
 
