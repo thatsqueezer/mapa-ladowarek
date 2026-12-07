@@ -41,6 +41,17 @@ export const CONFIG = Object.freeze({
   radiiKm: Object.freeze([10, 25, 50]),
   defaultRadiusKm: 25,
   nearbyLimit: 10,
+  /**
+   * Below this zoom (country/region view) the nearby panel does not search
+   * around the map centre by itself — it asks to zoom in or share the location (UX-R1, P18).
+   */
+  nearbyMinZoom: 9,
+
+  /** An EIPA ad hoc price older than this (days) gets the "may be outdated" note (UX-R1, P13). */
+  adhocOldDays: 180,
+
+  /** Markers: visible dot and the (larger, invisible) click/touch area in px (UX-R1, P20). */
+  marker: Object.freeze({ dot: 20, hit: 40, selectedDot: 30, selectedHit: 44 }),
 
   /**
    * Station panel: points are listed as radio buttons; from this many points

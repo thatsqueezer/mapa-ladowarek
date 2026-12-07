@@ -132,6 +132,21 @@ export function ageHours(isoOrMs, nowMs) {
   return (nowMs - ms) / 3600000;
 }
 
+/**
+ * Relative age for status texts: "przed chwilą", "25 min temu", "13 h temu",
+ * "3 dni temu"; null for an invalid instant. Future instants count as "przed chwilą".
+ */
+export function formatAgo(isoOrMs, nowMs) {
+  const hours = ageHours(isoOrMs, nowMs);
+  if (hours == null) return null;
+  const minutes = Math.floor(hours * 60);
+  if (minutes < 1) return 'przed chwilą';
+  if (minutes < 60) return `${minutes}${NBSP}min temu`;
+  if (hours < 48) return `${Math.floor(hours)}${NBSP}h temu`;
+  const days = Math.floor(hours / 24);
+  return `${days}${NBSP}${plural(days, 'dzień', 'dni', 'dni')} temu`;
+}
+
 /** Polish plural: plural(5, 'punkt', 'punkty', 'punktów') → "punktów". */
 export function plural(n, one, few, many) {
   if (n === 1) return one;

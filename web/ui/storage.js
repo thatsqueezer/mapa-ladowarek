@@ -22,6 +22,8 @@ export function defaultPrefs(config) {
     filters: { ac: true, dc: true, minPowerKw: 0, network: 'all' },
     /** Current last chosen in the station panel ("AC" | "DC"), null = not chosen yet (DC is shown). */
     current: null,
+    /** First-visit card closed ("Pomiń" or "Wybierz moje pakiety") — UX-R1, P03. */
+    onboarded: false,
   };
 }
 
@@ -61,6 +63,13 @@ export function sanitizePrefs(raw, config, knownTariffIds = null) {
   const network = typeof filters.network === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(filters.network)
     ? filters.network : 'all';
   const minPower = clampNumber(filters.minPowerKw, 0, 1000, 0);
+  let ac = typeof filters.ac === 'boolean' ? filters.ac : true;
+  let dc = typeof filters.dc === 'boolean' ? filters.dc : true;
+  // Both currents off hides every station; the UI no longer allows it (P17), old saves are reset.
+  if (!ac && !dc) {
+    ac = true;
+    dc = true;
+  }
   return {
     version: PREFS_VERSION,
     tariffs,
@@ -71,12 +80,13 @@ export function sanitizePrefs(raw, config, knownTariffIds = null) {
     kwh,
     radiusKm: config.radiiKm.includes(raw.radiusKm) ? raw.radiusKm : defaults.radiusKm,
     filters: {
-      ac: typeof filters.ac === 'boolean' ? filters.ac : true,
-      dc: typeof filters.dc === 'boolean' ? filters.dc : true,
+      ac,
+      dc,
       minPowerKw: config.powerFilterOptions.includes(minPower) ? minPower : 0,
       network,
     },
     current: raw.current === 'AC' || raw.current === 'DC' ? raw.current : null,
+    onboarded: raw.onboarded === true,
   };
 }
 
