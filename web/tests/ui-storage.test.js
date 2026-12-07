@@ -85,3 +85,13 @@ test('current last chosen in the station panel: AC/DC kept, anything else → nu
     assert.equal(sanitizePrefs({ current: bad }, CONFIG).current, null, String(bad));
   }
 });
+
+test('UX-R1: onboarded flag and AC/DC never both off after loading', () => {
+  assert.equal(defaultPrefs(CONFIG).onboarded, false);
+  assert.equal(sanitizePrefs({ onboarded: true }, CONFIG).onboarded, true);
+  assert.equal(sanitizePrefs({ onboarded: 'yes' }, CONFIG).onboarded, false);
+  const both = sanitizePrefs({ filters: { ac: false, dc: false } }, CONFIG).filters;
+  assert.equal(both.ac && both.dc, true);
+  const dcOnly = sanitizePrefs({ filters: { ac: false, dc: true } }, CONFIG).filters;
+  assert.deepEqual([dcOnly.ac, dcOnly.dc], [false, true]);
+});

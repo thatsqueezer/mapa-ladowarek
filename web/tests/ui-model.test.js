@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadJson } from './helpers.js';
-import { pointContext, rankTariffs } from '../pricing.js';
+import { breakEvenKwhPerMonth, pointContext, rankTariffs } from '../pricing.js';
 import * as model from '../ui/model.js';
 
 const stations = loadJson('fixtures/site-data/stations.json');
@@ -325,4 +325,176 @@ test('break-even for the network: EIPA median for networks without adhoc_overrid
   const opole = find('pool:1015');
   assert.deepEqual(model.networkBaseline(pointContext(opole.props, opole.props.points[0]), 'AC', null, stats, futureEngine),
     { source: 'eipa_median', perKwh: 2.15 });
+});
+
+// ---------------------------------------------------------------------------
+// UX-R1: answer card, split table, statuses, packages, filters, nearby
+// ---------------------------------------------------------------------------
+
+function stationRows(key, current, userTariffIds, pointIndex = 0, connector) {
+  const rec = find(key);
+  const point = rec.props.points[pointIndex];
+  const ctx = pointContext(rec.props, point);
+  const conn = connector ?? undefined;
+  const ranked = rankTariffs(ctx, current, adhocOf(point), tariffs,
+    { ...engine, kwh: 30, carPowerKw: { AC: 11, DC: 100 }, userTariffIds, ...(conn ? { connector: conn } : {}) });
+  const built = model.buildPriceRows(ranked, {
+    tariffsById: engine.tariffsById, adhocEntries: adhocOf(point), nowMs: NOW_MS, adhocOldDays: 180,
+  });
+  return { ...built, ctx, point };
+}
+
+test('buildPriceRows (UX-R1): monthly fee, suspect cost "—", ad hoc date only when old', () => {
+  const { rows } = stationRows('pool:1001', 'DC', []);
+  const max = rows.find((r) => r.tariffId === 'greenway-max');
+  assert.equal(max.monthlyFee, 79.99);
+  assert.equal(max.monthlyFeeText.replaceAll(' ', ' '), '+ 79,99 zł/mies.');
+  assert.equal(rows.find((r) => r.tariffId === 'greenway-standard').monthlyFeeText, null);
+  // Ad hoc from 20.11.2026 is 16 days old: no note.
+  const adhoc = rows.find((r) => r.isAdhoc);
+  assert.ok(!adhoc.notes.some((n) => n.includes('zgłoszona')));
+  // Lidl Mieszany: price from 01.03.2026 (> 180 days): note with the age.
+  const old = stationRows('pool:1064', 'AC', []).rows.find((r) => r.isAdhoc);
+  assert.ok(old.notes.some((n) => n.includes('cena zgłoszona do EIPA 01.03.2026') && n.includes('mies. temu')));
+  // Zator: 0,00 zł is suspect ⇒ cost "—", not rankable.
+  const zator = stationRows('pool:1038', 'AC', []).rows.find((r) => r.isAdhoc);
+  assert.equal(zator.suspect, true);
+  assert.equal(zator.cost, '—');
+  assert.equal(zator.rankable, false);
+});
+
+test('splitPriceRows: mine first (ad hoc included), others without fee before subscriptions', () => {
+  const { rows } = stationRows('pool:1001', 'DC', ['greenway-standard']);
+  const { mine, others } = model.splitPriceRows(rows);
+  assert.deepEqual(mine.map((r) => r.tariffId).sort(), ['adhoc', 'greenway-standard'].sort());
+  assert.ok(others.every((r) => !r.mine));
+  const firstSub = others.findIndex((r) => r.monthlyFee > 0);
+  assert.ok(firstSub >= 0);
+  assert.ok(others.slice(firstSub).every((r) => r.monthlyFee > 0), 'no fee-free tariff after a subscription');
+  const values = mine.map((r) => r.costValue);
+  assert.deepEqual(values, [...values].sort((a, b) => a - b));
+});
+
+test('stationAnswer: best of mine, ad hoc line, subscription alternative with break-even vs my best', () => {
+  // The UI always selects a plan with its promotions (expandPlanSelection).
+  const mineIds = model.expandPlanSelection(['greenway-standard'], tariffs);
+  const { rows, unavailable, ctx, point } = stationRows('pool:1001', 'DC', mineIds);
+  const beCtx = { ...engine, point: ctx, current: 'DC', connector: point.connectors.find((c) => c.current === 'DC'), adhocPrices: adhocOf(point) };
+  const answer = model.stationAnswer(rows, unavailable, {
+    hasPackages: true,
+    breakEven: (id, base) => breakEvenKwhPerMonth(id, base, beCtx),
+  });
+  assert.equal(answer.best.mine, true);
+  assert.ok(answer.best.tariffId.startsWith('greenway-standard'));
+  assert.ok(answer.alternative, 'a cheaper subscription exists');
+  assert.ok(answer.alternative.monthlyFee > 0);
+  assert.ok(answer.alternative.row.costValue < answer.best.costValue);
+  // Break-even is against my Standard, not against ad hoc (P07 for the card).
+  const vsStd = breakEvenKwhPerMonth(answer.alternative.row.tariffId, answer.best.tariffId, beCtx);
+  assert.equal(answer.alternative.breakEvenKwh, vsStd);
+  const texts = model.answerTexts(answer, 30);
+  assert.match(texts.headline, /^Najtaniej z Twoimi pakietami: Energia Standard/);
+  assert.ok(texts.lines.some((l) => l.kind === 'adhoc' && l.label.startsWith('Bez pakietów (ad hoc)')));
+  assert.ok(texts.lines.some((l) => l.kind === 'alternative' && /Taniej z abonamentem .*mies/.test(l.label) && /opłaca się od/.test(l.text)));
+  assert.equal(texts.prompt, null);
+});
+
+test('stationAnswer: without packages — ad hoc price and a prompt; suspect never wins', () => {
+  const { rows, unavailable } = stationRows('pool:1015', 'AC', []);
+  const answer = model.stationAnswer(rows, unavailable, { hasPackages: false, breakEven: () => 10 });
+  assert.equal(answer.best.isAdhoc, true);
+  const texts = model.answerTexts(answer, 30);
+  assert.equal(texts.prompt, 'Wybierz swoje pakiety, aby zobaczyć Twoją cenę.');
+  assert.equal(texts.headline, 'Bez pakietów (ad hoc)');
+  assert.ok(texts.value.includes('za 30'));
+  const zator = stationRows('pool:1038', 'AC', []);
+  const z = model.answerTexts(model.stationAnswer(zator.rows, zator.unavailable, { hasPackages: false }), 30);
+  assert.equal(z.headline, 'Brak wiarygodnej ceny dla tego punktu i prądu');
+  assert.ok(z.lines.some((l) => l.kind === 'adhoc' && l.text.includes('cena niepewna')));
+});
+
+test('stationAnswer: free app cheaper than mine is preferred; my tariff unavailable is listed (not expired promos)', () => {
+  const rows = [
+    { tariffId: 'adhoc', isAdhoc: true, mine: true, rankable: true, suspect: false, costValue: 90, cost: '90', perKwh: '3', monthlyFee: 0 },
+    { tariffId: 'sub', mine: false, rankable: true, suspect: false, costValue: 60, cost: '60', perKwh: '2', monthlyFee: 9.99, title: 'Sub' },
+    { tariffId: 'app', mine: false, rankable: true, suspect: false, costValue: 80, cost: '80', perKwh: '2,6', monthlyFee: 0, title: 'App' },
+  ];
+  const unavailable = [
+    { tariffId: 'x', title: 'Moja X', mine: true, reason: 'nie obejmuje', reasonCode: 'no_matching_rule' },
+    { tariffId: 'p', title: 'Promo', mine: true, reason: 'nie obowiązuje', reasonCode: 'tariff_not_valid' },
+  ];
+  const answer = model.stationAnswer(rows, unavailable, { hasPackages: true, breakEven: () => 5 });
+  assert.equal(answer.alternative.row.tariffId, 'app');
+  assert.deepEqual(answer.myUnavailable.map((u) => u.title), ['Moja X']);
+  const noBe = model.stationAnswer(rows.filter((r) => r.tariffId !== 'app'), [], { hasPackages: true, breakEven: () => null });
+  assert.equal(noBe.alternative, null, 'a subscription that never pays off is not suggested');
+});
+
+test('pointStatusLine and defaultPointId (P12)', () => {
+  const fresh = { availability: 1, status: 1, status_ts: '2026-12-06T08:30:00Z' };
+  assert.equal(model.pointStatusLine(fresh, NOW_MS, 60).text.replaceAll(' ', ' '), 'Status: wolny (30 min temu)');
+  const later = Date.parse('2026-12-06T21:30:00Z');
+  const line = model.pointStatusLine({ ...fresh, availability: 0 }, later, 60).text.replaceAll(' ', ' ');
+  assert.match(line, /^Status: nieznany · ostatnio nieczynny, 13 h temu/);
+  assert.ok(!/status nieznany/.test(line));
+  assert.equal(model.pointStatusLine(undefined, NOW_MS, 60).text, 'Status: nieznany (EIPA nie podaje statusu tego punktu)');
+  const points = [{ id: 1 }, { id: 2 }, { id: 3 }];
+  const dyn = {
+    1: { availability: 0, status: 0, status_ts: '2026-12-06T08:30:00Z' },
+    2: { availability: 1, status: null, status_ts: null },
+    3: { availability: 1, status: 1, status_ts: '2026-12-06T08:30:00Z' },
+  };
+  assert.equal(model.defaultPointId(points, dyn, NOW_MS, 60), 3);
+  assert.equal(model.defaultPointId(points, { ...dyn, 3: undefined }, NOW_MS, 60), 2);
+  // All stale: the last known out-of-service point loses to an unknown one.
+  assert.equal(model.defaultPointId(points.slice(0, 2), dyn, later, 60), 2);
+  assert.equal(model.defaultPointId([], dyn, NOW_MS, 60), null);
+  const overview = model.statusOverview(dynamic.points, Date.parse('2026-12-08T00:00:00Z'), 60);
+  assert.equal(overview.unknownShare, 1);
+  assert.equal(overview.newestTs, '2026-12-06T08:30:00Z');
+});
+
+test('packages (P16): promotions are sub-items of their plan, selected together', () => {
+  const groups = model.packageGroups(tariffs);
+  const gw = groups.find((g) => g.provider === 'GreenWay');
+  assert.deepEqual(gw.plans.map((p) => p.tariff.id), ['greenway-standard', 'greenway-plus', 'greenway-max']);
+  assert.deepEqual(gw.plans[1].variants.map((t) => t.id), ['greenway-plus-promo-15']);
+  assert.ok(!groups.some((g) => g.plans.some((p) => p.tariff.kind === 'adhoc_override')));
+  const plus = gw.plans[1];
+  let ids = model.setPlanSelected(['electroverse-payg'], plus, true);
+  assert.deepEqual(ids, ['electroverse-payg', 'greenway-plus', 'greenway-plus-promo-15']);
+  assert.equal(model.selectedPlanCount(ids, tariffs), 2);
+  ids = model.setPlanSelected(ids, plus, false);
+  assert.deepEqual(ids, ['electroverse-payg']);
+  assert.deepEqual(model.expandPlanSelection(['greenway-max-promo-15'], tariffs).sort(), ['greenway-max', 'greenway-max-promo-15']);
+  assert.deepEqual(model.expandPlanSelection([], tariffs), []);
+  assert.equal(model.promoBase({ id: 'x-promo', valid_to: '2027-01-01', provider: 'P' }, [{ id: 'x', provider: 'Q' }]), null);
+});
+
+test('filters (P17): active count and AC/DC never both off', () => {
+  assert.equal(model.activeFilterCount(model.DEFAULT_FILTERS), 0);
+  assert.equal(model.activeFilterCount({ ac: false, dc: true, minPowerKw: 50, network: 'greenway' }), 3);
+  const off = model.toggleCurrentFilter({ ac: false, dc: true }, 'dc', false);
+  assert.equal(off.blocked, true);
+  assert.deepEqual(off.filters, { ac: false, dc: true });
+  assert.deepEqual(model.toggleCurrentFilter({ ac: true, dc: true }, 'dc', false), { filters: { ac: true, dc: false }, blocked: false });
+});
+
+test('nearby (P18): no search on a country view; result line with network, power, status', () => {
+  assert.equal(model.nearbyShouldSearch({ zoom: 6, minZoom: 9, hasGeo: false, explicit: false }), false);
+  assert.equal(model.nearbyShouldSearch({ zoom: 6, minZoom: 9, hasGeo: true, explicit: false }), true);
+  assert.equal(model.nearbyShouldSearch({ zoom: 6, minZoom: 9, hasGeo: false, explicit: true }), true);
+  assert.equal(model.nearbyShouldSearch({ zoom: 11, minZoom: 9, hasGeo: false, explicit: false }), true);
+  const rec = find('pool:1001');
+  const info = model.nearbyResultInfo({ record: rec, point: rec.props.points[0] }, 'DC', engine.networksById, dynamic.points, NOW_MS, 60);
+  assert.equal(info.replaceAll(' ', ' '), 'GreenWay · DC 150 kW · wolny');
+});
+
+test('break-even rows: one line when point and network give the same result (P08)', () => {
+  const rec = find('pool:1001');
+  const point = rec.props.points[0];
+  const result = model.breakEvenRows(pointContext(rec.props, point), 'DC', adhocOf(point), tariffs, {
+    engine, connector: point.connectors[0], networkStats: stats, userTariffIds: [],
+  });
+  assert.equal(result.rows.find((r) => r.tariffId === 'greenway-plus').sameAsNetwork, true);
 });

@@ -92,6 +92,8 @@ a { color: var(--accent); }
 }
 .tool:hover { background: #374151; }
 .tool[aria-expanded="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+/* Toolbar button with state ("Moje pakiety · 2", "Filtry (1)") — P03, P17. */
+.tool-active { border-color: #fff; font-weight: 600; }
 
 .banner {
   padding: 0.5rem 0.75rem;
@@ -141,25 +143,64 @@ a { color: var(--accent); }
   border: 2px solid #fff;
   box-shadow: 0 0 0 1px var(--ink);
 }
-.dot-free, .marker-free { background: var(--free); }
-.dot-occupied, .marker-occupied { background: var(--occupied); }
-.dot-out_of_service, .marker-out_of_service { background: var(--out); }
-.dot-unknown, .marker-unknown { background: var(--unknown); }
+.dot-free { background: var(--free); }
+.dot-occupied { background: var(--occupied); }
+.dot-out_of_service { background: var(--out); }
+.dot-unknown { background: var(--unknown); }
+.legend-note { display: block; max-width: 15rem; margin-top: 0.2rem; color: var(--muted); }
+.legend-note[hidden] { display: none; }
 
-/* Station markers (L.divIcon, className only) */
+/* Station markers (L.divIcon, className only). The icon element is a larger,
+   invisible touch area (CONFIG.marker.hit, P20); the visible dot is ::after
+   (20 px, selected 30 px — keep in sync with CONFIG.marker). */
 .marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.marker::after {
+  content: "";
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   border: 3px solid #fff;
   box-shadow: 0 0 0 1px var(--ink), 0 1px 3px rgb(0 0 0 / 40%);
-  cursor: pointer;
+  background: var(--unknown);
 }
-.marker-suspect { border-style: dashed; border-color: var(--ink); }
-.marker:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.marker-free::after { background: var(--free); }
+.marker-occupied::after { background: var(--occupied); }
+.marker-out_of_service::after { background: var(--out); }
+.marker-unknown::after { background: var(--unknown); }
+.marker-suspect::after { border-style: dashed; border-color: var(--ink); }
+.marker:focus { outline: none; }
+.marker:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* Station shown in the panel: bigger, thick accent ring (size and z-index set in app.js). */
-.marker-selected {
+.marker-selected::after {
+  width: 30px;
+  height: 30px;
   border-width: 4px;
   box-shadow: 0 0 0 4px var(--accent), 0 0 0 6px #fff, 0 2px 8px rgb(0 0 0 / 55%);
 }
+
+/* Numbered pins of "Najtaniej w okolicy" (P18), above the clusters. */
+.nearby-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% 50% 50% 0;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+  cursor: pointer;
+}
+.nearby-pin-active { background: var(--focus); color: var(--ink); transform-origin: center; outline: 3px solid var(--ink); }
 
 /* Clusters (iconCreateFunction in app.js) */
 .cluster {
@@ -276,6 +317,30 @@ a { color: var(--accent); }
 
 .current-section { border-top: 2px solid var(--line); margin-top: 0.8rem; }
 
+/* Station panel: answer first (P01) */
+.station-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.2rem 0.75rem; }
+.station-controls .field { margin: 0.2rem 0 0.4rem; }
+.current-only { font-weight: 600; margin: 0.3rem 0; }
+.answer {
+  margin: 0.2rem 0 0.5rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--mine-bg);
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+}
+.panel-body .answer p { margin: 0.15rem 0; }
+.answer-headline { font-weight: 600; }
+.answer-value { font-size: 1.15rem; font-weight: 700; }
+.answer-line { font-size: 0.92rem; }
+.answer-label { font-weight: 600; }
+.answer-alternative .answer-label { color: #166534; }
+.answer-unavailable { color: var(--warn-ink); }
+.answer-prompt { margin: 0.35rem 0 0.15rem; padding-top: 0.35rem; border-top: 1px solid #bfdbfe; }
+.answer-prompt .button { margin-top: 0.2rem; }
+.panel-body .answer .answer-meta { color: var(--muted); font-size: 0.82rem; margin-top: 0.3rem; }
+.others-heading { margin-top: 1.2rem; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
+
 /* Point choice: radio list with status dots */
 .point-choice .radio { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.15rem 0; }
 .point-choice .radio input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0.3rem 0 0; accent-color: var(--accent); }
@@ -340,6 +405,52 @@ input[aria-invalid="true"] { border-color: var(--out); outline: 2px solid var(--
   cursor: pointer;
 }
 .button:disabled { color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+.button-primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.button-primary:disabled { background: var(--bg-soft); }
+
+/* Notice: dynamic data unavailable, with "Spróbuj ponownie" (P21). */
+.notice {
+  margin: 0.4rem 0;
+  padding: 0.4rem 0.6rem;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-left: 4px solid #ea580c;
+}
+.notice .button { margin: 0.2rem 0; }
+.loading .button { margin-left: 0.4rem; }
+
+/* First-visit card (P03) */
+.welcome {
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 1050;
+  width: min(26rem, calc(100% - 1.5rem));
+  transform: translateX(-50%);
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+.welcome h2 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.welcome p { margin: 0.2rem 0 0.4rem; }
+
+/* Toast (aria-live confirmation) */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 2.2rem;
+  z-index: 1200;
+  max-width: min(28rem, calc(100% - 1.5rem));
+  transform: translateX(-50%);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 30%);
+}
+.toast:empty { display: none; }
 .linklike {
   font: inherit;
   padding: 0;
@@ -379,15 +490,32 @@ table.prices tr.mine { background: var(--mine-bg); }
 table.prices tr.mine td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
 table.prices tr.grey td { color: var(--muted); }
 table.prices tr.grey td.cost { font-weight: 400; text-decoration: line-through; }
+/* Suspect price (P14): no bold amount, "—" with a note. */
+table.prices tr.suspect td { color: var(--muted); }
+table.prices td.cost-uncertain { font-weight: 400; }
+.cost-note { display: block; font-size: 0.8rem; color: var(--warn-ink); white-space: normal; }
+/* Monthly fee next to the session cost of a plan the user does not have (P10). */
+.cost-fee { display: block; font-weight: 400; font-size: 0.8rem; color: var(--warn-ink); white-space: normal; }
+table.prices td.cost { min-width: 5.5rem; }
+table.prices td:first-child { min-width: 8rem; }
+.badge-sub { background: var(--bg-soft); color: var(--ink); border: 1px solid #9ca3af; }
+.tariff-promo { display: block; margin-top: 0.15rem; font-size: 0.82rem; color: var(--muted); }
+.tariff-promo .badge { margin-left: 0; }
+.group-verified { margin: 0 0 0.2rem; }
 .unavailable summary, .hours summary { cursor: pointer; color: var(--muted); }
 .break-even ul { padding-left: 1.1rem; margin: 0.3rem 0; }
 .break-even li { margin: 0.25rem 0; }
 .break-even li.mine { font-weight: 500; }
 
-.nearby-list { padding-left: 1.4rem; }
-.nearby-list li { margin: 0.45rem 0; }
-.nearby-name { font-weight: 600; }
-.nearby-detail { display: block; color: var(--muted); font-size: 0.88rem; }
+.nearby-list { padding-left: 1.6rem; }
+.nearby-list li { margin: 0.5rem 0; }
+.nearby-list li::marker { font-weight: 700; }
+.nearby-name { font-weight: 600; min-height: 1.75rem; }
+.nearby-detail, .nearby-price { display: block; font-size: 0.88rem; }
+.nearby-detail { color: var(--muted); }
+.nearby-options { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+#nearby-results-heading:focus { outline: none; }
+#nearby-results-heading:focus-visible { outline: 3px solid var(--focus); }
 
 /* Footer */
 .footer {
@@ -431,6 +559,15 @@ table.prices tr.grey td.cost { font-weight: 400; text-decoration: line-through; 
   }
   .panel-head { padding-top: 0.8rem; }
   body.panel-open .legend { display: none; }
+  /* P15/P25 quick wins: no footer under an open drawer; "O danych" only in the footer. */
+  body.panel-open .footer { display: none; }
+  .toolbar .tool[data-view="about"] { display: none; }
+  /* iOS zooms into inputs below 16 px (P29). */
+  select, input[type="number"] { font-size: 16px; }
+  .welcome { top: auto; bottom: 2.5rem; }
+  .layout:has(.welcome) .legend { display: none; }
+  /* Above the drawer, not over its content. */
+  body.panel-open .toast { bottom: auto; top: 0.6rem; }
   .footer { font-size: 0.75rem; gap: 0.1rem 0.6rem; padding: 0.2rem 0.5rem; }
   .footer-disclaimer { display: none; }
   table.prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }

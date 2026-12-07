@@ -45,10 +45,10 @@ Do `site/` nie trafiają pliki deweloperskie `web/tests/`, `web/package.json` an
 | `app.js` | wejście: mapa Leaflet, znaczniki i klastry, panele, wczytywanie danych | tak |
 | `config.js` | kafelki i atrybucja, stałe UI (progi, promienie, domyślne moce, klucz `localStorage`) | nie |
 | `pricing.js` | silnik cen (WP4, opis niżej) | nie |
-| `ui/model.js` | logika danych UI: indeks stacji, nagłówek panelu stacji, statusy, filtry, „najtaniej w okolicy”, wybór punktu (lista/`select`) i domyślnego prądu, wiersze tabeli cen, break-even (z cennikiem sieci przy `adhoc_override`), uwagi z `quality.json`, `safeHttpsUrl` | nie |
+| `ui/model.js` | logika danych UI: indeks stacji, nagłówek panelu stacji, statusy (opis z wiekiem, domyślny punkt, przegląd świeżości), filtry (liczba aktywnych, blokada AC+DC), „najtaniej w okolicy”, wybór punktu (lista/`select`) i domyślnego prądu, wiersze tabeli cen i ich podział na sekcje, karta odpowiedzi, break-even (z cennikiem sieci przy `adhoc_override`), grupy „Moich pakietów” (plan + promocje), uwagi z `quality.json`, `safeHttpsUrl` | nie |
 | `ui/format.js` | formatowanie po polsku: zł, zł/kWh, kW, km, czas, daty w Europe/Warsaw, godziny otwarcia | nie |
 | `ui/messages.js` | polskie teksty kodów silnika (`reason`, `warnings`), statusów, złączy, rodzajów taryf, opłat czasowych | nie |
-| `ui/storage.js` | preferencje w `localStorage` (try/catch, walidacja wczytanych wartości, bez współrzędnych; także ostatnio wybrany prąd w panelu stacji) | nie |
+| `ui/storage.js` | preferencje w `localStorage` (try/catch, walidacja wczytanych wartości, bez współrzędnych; także ostatnio wybrany prąd w panelu stacji i zamknięcie karty powitalnej `onboarded`) | nie |
 | `ui/dom.js` | `h()` — tworzenie elementów wyłącznie przez `textContent`; odrzuca `on*`, `style`, `srcdoc`; `href` tylko `https:` | tak |
 | `style.css` | wygląd; telefon (≤ 700 px): panel jako dolna szuflada, tabela cen jako karty | — |
 
@@ -56,26 +56,31 @@ Moduły bez DOM są testowane w Node (`tests/ui-*.test.js`).
 
 ### Co robi strona
 
-- **Mapa:** jeden znacznik na lokalizację (Feature `stations.json`). Kolor znacznika oznacza status: wolny, zajęty, nieczynny albo nieznany. Status starszy niż 60 min to „nieznany”. Lokalizacja z flagą `suspect` ma przerywaną obwódkę. Klastry tworzy Leaflet.markercluster z `chunkedLoading`. Znacznik stacji otwartej w panelu jest wyróżniony (większy, gruba obwódka w kolorze akcentu, nad innymi znacznikami, w tytule „(wybrana)”). Po otwarciu z listy „Najtaniej w okolicy” albo z linku `#stacja=…` mapa przybliża klaster (`zoomToShowLayer`), żeby znacznik był widoczny. Zamknięcie panelu albo otwarcie innego panelu zdejmuje wyróżnienie.
-- **Filtry:** AC/DC, minimalna moc złącza, sieć (także „inne” = operatorzy bez sieci). Filtry zapisują się w `localStorage`.
-- **Moje pakiety:** wybór taryf (bez `adhoc_override`) oraz maksymalna moc ładowania auta AC i DC. Zapis w `localStorage`. Gdy pamięć jest niedostępna, strona pokazuje komunikat i działa do zamknięcia.
-- **Panel stacji** (D-048):
+- **Pierwsza wizyta** (D-049): gdy nie wybrano pakietów i strona nie otwiera linku do stacji, nad mapą jest karta „Ile zapłacisz na ładowarce?” z przyciskami „Wybierz moje pakiety” i „Pomiń”. Zamknięcie zapamiętuje `prefs.onboarded`. Otwarcie panelu chowa kartę tylko na tę wizytę.
+- **Mapa:** jeden znacznik na lokalizację (Feature `stations.json`). Kolor znacznika oznacza status: wolny, zajęty, nieczynny albo nieznany. Status starszy niż 60 min to „nieznany”; gdy takich jest ponad 80%, legenda to mówi. Znacznik ma niewidoczne pole trafienia 40×40 px (wybrany 44×44 px, `CONFIG.marker`) z kropką 20 px (30 px) rysowaną w CSS. Lokalizacja z flagą `suspect` ma przerywaną obwódkę. Klastry tworzy Leaflet.markercluster z `chunkedLoading`. Znacznik stacji otwartej w panelu jest wyróżniony (większy, gruba obwódka w kolorze akcentu, nad innymi znacznikami, w tytule „(wybrana)”). Po otwarciu z listy „Najtaniej w okolicy” albo z linku `#stacja=…` mapa przybliża klaster (`zoomToShowLayer`), żeby znacznik był widoczny. Zamknięcie panelu albo otwarcie innego panelu zdejmuje wyróżnienie. Przyciski zoomu mają polskie tytuły.
+- **Pasek narzędzi:** „Moje pakiety · N” (liczba wybranych planów) i „Filtry (N)” (liczba aktywnych filtrów). Na telefonie „O danych” jest tylko w stopce, a stopka chowa się przy otwartym panelu.
+- **Filtry:** AC/DC (nie da się odznaczyć obu — komunikat), minimalna moc złącza, sieć (także „inne” = operatorzy bez sieci), „Wyczyść filtry”. Filtry zapisują się w `localStorage`.
+- **Moje pakiety** (D-049): plany pogrupowane po dostawcy; promocja (taryfa z `valid_to`, której `id` zaczyna się od `id` planu tego samego dostawcy i `-`) jest podpozycją planu i zaznacza się razem z nim, a silnik stosuje ją tylko w jej datach. Data weryfikacji raz w nagłówku grupy, gdy jest wspólna. Maksymalna moc ładowania auta AC i DC. Zapis w `localStorage` i komunikat „Zapisano…” (`#toast`, `role=status`). Gdy pamięć jest niedostępna, strona pokazuje komunikat i działa do zamknięcia.
+- **Panel stacji** (D-048, D-049 — „najpierw odpowiedź”):
   - Tytuł to nazwa sieci z `networks.json` (gdy lokalizacja nie należy do sieci: operator z danych, a bez niego „Inny operator”), pod nim mniejszym pismem nazwa lokalizacji.
-  - Adres jest nagłówkiem zwiniętego akordeonu (`<details>`). Po rozwinięciu widać sieć, operatora, dojazd i godziny otwarcia. Ostrzeżenia `suspect` i „zamknięte do” są zawsze widoczne.
-  - Wybór punktu: lista przycisków radio z opisem i kropką statusu (strzałki przełączają punkt). Od `CONFIG.pointSelectFrom` (10) punktów lista rozwijana `<select>`.
-  - **Jedna tabela cen** wszystkich dostępnych taryf, od najtańszej sesji (`rankTariffs`); moje taryfy są wyróżnione. Gdy punkt ma AC i DC, nad tabelą jest przełącznik AC/DC (grupa radio w formie segmentów). Domyślny prąd to ostatnio wybrany przez użytkownika (zapamiętany w `localStorage`), o ile punkt go ma, a w przeciwnym razie DC. Break-even dotyczy wybranego prądu.
-  - Strona pokazuje wybór złącza (w obrębie wybranego prądu) tylko wtedy, gdy któraś taryfa wycenia złącza inaczej (np. Power Dot CCS2 i CHAdeMO). Suwak kWh zmienia koszt sesji. Czas sesji pochodzi z `estimateMinutes`, a start sesji to „teraz”.
+  - Kolejność: ostrzeżenia → przełącznik AC/DC (i wybór złącza, gdy któraś taryfa wycenia złącza inaczej) → **karta odpowiedzi** → suwak kWh → wybór punktu, status i złącza → adres (zwinięty `<details>` z siecią, operatorem, dojazdem i godzinami) → tabela cen → próg opłacalności. Na telefonie przełącznik i karta są na pierwszym ekranie szuflady.
+  - Karta odpowiedzi: najtańsza opcja z moich taryf (z ad hoc) z kosztem sesji i ceną za kWh, cena bez pakietów (ad hoc) i — gdy istnieje — tańsza opcja, której nie mam: aplikacja bez opłaty stałej albo abonament z opłatą miesięczną i progiem „opłaca się od N kWh/mies.” liczonym względem mojej najtańszej opcji. Bez wybranych pakietów karta pokazuje cenę ad hoc i zachęca do wyboru pakietów. Moje taryfy, które nie działają na punkcie, są wymienione w karcie.
+  - Domyślny punkt: wolny, potem o nieznanym statusie, potem zajęty, na końcu (ostatnio) nieczynny. Status z wiekiem: „Status: wolny (25 min temu)”, „Status: nieznany · ostatnio nieczynny, 13 h temu (data)”.
+  - Wybór punktu: lista przycisków radio z opisem i kropką statusu (strzałki przełączają punkt). Od `CONFIG.pointSelectFrom` (10) punktów lista rozwijana `<select>`. Domyślny prąd to ostatnio wybrany przez użytkownika (zapamiętany w `localStorage`), o ile punkt go ma, a w przeciwnym razie DC.
+  - Tabela cen w dwóch sekcjach: „Twoje opcje” (moje taryfy i ad hoc, od najtańszej sesji) i oddzielone „Inne taryfy na tym punkcie” (najpierw bez opłaty stałej, potem abonamenty z dopiskiem „+ X zł/mies. abonamentu” i znaczkiem „wymaga abonamentu”). Suwak kWh zmienia koszt sesji. Czas sesji pochodzi z `estimateMinutes`, a start sesji to „teraz”.
+  - Gdy `dynamic.json` się nie wczyta, panel pokazuje punkty, złącza i adres z komunikatem „Ceny i statusy są chwilowo niedostępne” i przyciskiem „Spróbuj ponownie” (tak samo „Moje pakiety”, „Najtaniej w okolicy” i „O danych”; przycisk jest też w okienku ładowania).
 - **Oznaczenia w tabeli:**
   - promocja z datą końca (`valid_to`);
   - weryfikacja starsza niż 45 dni (uwaga) albo 90 dni (wiersz szary, przekreślony koszt, bez udziału w „najtaniej”);
   - ostrzeżenia silnika po polsku;
+  - cena podejrzana (`adhoc_suspect`): zamiast kwoty „—” i „cena niepewna — sprawdź u operatora”, nigdy „najtańsza”;
   - gwiazdka przy koszcie, gdy opłaty minutowej nie umiemy zinterpretować, z oryginalnym tekstem z EIPA;
   - dopiski `literal` bez reguły;
-  - data ceny z EIPA;
+  - data ceny z EIPA — tylko gdy starsza niż `CONFIG.adhocOldDays` (180 dni), z wiekiem;
   - link do źródła cennika (tylko `https:`).
-- **Break-even:** dla każdego abonamentu dostępnego na punkcie strona pokazuje próg opłacalności względem ceny ad hoc: na tym punkcie oraz dla całej sieci (`breakEvenKwhPerMonth`). Dla sieci, której cenę ad hoc zastępuje taryfa `adhoc_override` (np. Power Dot), punktem odniesienia jest cena z tego cennika dla wybranego prądu i złącza („Cennik sieci”). Dla pozostałych sieci to mediana cen ad hoc z EIPA z `network_stats.json` („Mediana sieci (ad hoc z EIPA …)”) (D-048).
-- **Najtaniej w okolicy:** promień 10, 25 albo 50 km wokół środka widocznej części mapy. Geolokalizacja działa tylko po kliknięciu, a strona obsługuje odmowę. Współrzędne zostają w pamięci strony i nigdzie się nie zapisują. Liczą się moje taryfy i ad hoc (`rankTariffs`, tylko `rankable`). Ceny ad hoc z flagą `adhoc_suspect` są pomijane i liczone osobno (D-036).
-- **Stopka i „O danych”:** data danych, źródła (EIPA/UDT, OpenStreetMap), liczby z `quality.json`, liczba pominiętych punktów bez złączy (D-028) i prywatność. Baner pojawia się, gdy `stations_generated_at` jest starsze niż 48 h albo dane opublikowano z `force_publish`.
+- **Break-even:** dla każdego abonamentu dostępnego na punkcie strona pokazuje próg opłacalności względem ceny ad hoc: na tym punkcie oraz dla całej sieci (`breakEvenKwhPerMonth`); gdy oba progi są równe, w jednej linii. Dla sieci, której cenę ad hoc zastępuje taryfa `adhoc_override` (np. Power Dot), punktem odniesienia jest cena z tego cennika dla wybranego prądu i złącza („Cennik sieci”). Dla pozostałych sieci to mediana cen ad hoc z EIPA z `network_stats.json` („Mediana sieci (ad hoc z EIPA …)”) (D-048).
+- **Najtaniej w okolicy:** przycisk „Użyj mojej lokalizacji” na górze, promień 10, 25 albo 50 km wokół lokalizacji albo środka widocznej części mapy. Na widoku kraju (przybliżenie < `CONFIG.nearbyMinZoom`) bez lokalizacji strona pokazuje instrukcję zamiast pustego wyniku. Po wyszukaniu lista przewija się do „Wyniki” (fokus), a podsumowanie jest ogłaszane raz; przesuwanie mapy odświeża listę bez komunikatów. Wynik: nazwa, sieć, prąd i moc, status, odległość, koszt i taryfa; numerowane pinezki na mapie odpowiadają numerom listy (najechanie lub fokus wyróżnia pinezkę). Geolokalizacja działa tylko po kliknięciu, a strona obsługuje odmowę. Współrzędne zostają w pamięci strony i nigdzie się nie zapisują. Liczą się moje taryfy i ad hoc (`rankTariffs`, tylko `rankable`). Ceny ad hoc z flagą `adhoc_suspect` są pomijane i liczone osobno (D-036).
+- **Stopka i „O danych”:** data danych, czas pliku z cenami i osobno czas najnowszego statusu, źródła (EIPA/UDT, OpenStreetMap), liczby z `quality.json`, liczba pominiętych punktów bez złączy (D-028) i prywatność. Baner pojawia się, gdy `stations_generated_at` jest starsze niż 48 h albo dane opublikowano z `force_publish`.
 
 ## Kafelki mapy i CSP
 
@@ -109,7 +114,9 @@ Leaflet i markercluster działają bez `'unsafe-inline'`. Ustawiają style przez
 - Znaczniki i klastry są dostępne z klawiatury: Tab przechodzi po nich, a Enter albo spacja otwiera stację albo przybliża klaster.
 - Mapę obsługują strzałki oraz klawisze `+` i `-`.
 - Status nie opiera się tylko na kolorze: jest w tytule znacznika, w panelu i w legendzie.
-- Panel stacji: adres-akordeon to natywne `<details>`/`<summary>` (Enter/spacja), wybór punktu i przełącznik AC/DC to grupy radio (strzałki, fokus zostaje na wybranym elemencie po przeliczeniu tabeli), a wybrany znacznik ma w tytule dopisek „(wybrana)”.
+- Panel stacji: adres-akordeon to natywne `<details>`/`<summary>` (Enter/spacja), wybór punktu i przełącznik AC/DC to grupy radio (strzałki, fokus zostaje na wybranym elemencie po przeliczeniu karty i tabeli), a wybrany znacznik ma w tytule dopisek „(wybrana)”. Karta odpowiedzi to sekcja z ukrytym nagłówkiem „Ile zapłacisz (DC)”.
+- Komunikaty: zapis pakietów i ponowne wczytanie cen w `#toast` (`role=status`), wynik „Najtaniej w okolicy” raz po jawnym wyszukaniu (`#nearby-status`), blokada AC/DC w filtrach (`role=status`).
+- Na telefonie pola formularzy mają 16 px (bez automatycznego przybliżania w iOS).
 - Kontrast tekstu wynosi co najmniej 4,5:1.
 - `prefers-reduced-motion` wyłącza animacje klastrów.
 

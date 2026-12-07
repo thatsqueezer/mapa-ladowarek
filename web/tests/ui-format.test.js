@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ageHours, entryCostValue, formatAmount, formatDate, formatDateTime, formatDistanceKm, formatEntryCost, formatKw,
+  ageHours, entryCostValue, formatAgo, formatAmount, formatDate, formatDateTime, formatDistanceKm, formatEntryCost, formatKw,
   formatKwhPerMonth, formatMinutes, formatNumber, formatOpeningHours, formatPerKwh, formatPln, plural,
 } from '../ui/format.js';
 import {
@@ -100,4 +100,14 @@ test('timeFeeText describes the fee', () => {
     'za czas ładowania 0,40 zł/min, naliczana co 15 min');
   assert.equal(connectorText('Type2'), 'Typ 2');
   assert.equal(connectorText('Weird'), 'Weird');
+});
+
+test('formatAgo: relative status age (UX-R1, P12)', () => {
+  const now = Date.parse('2026-12-06T22:30:00Z');
+  const n = (s) => s?.replaceAll(' ', ' ');
+  assert.equal(n(formatAgo('2026-12-06T22:29:40Z', now)), 'przed chwilą');
+  assert.equal(n(formatAgo('2026-12-06T22:05:00Z', now)), '25 min temu');
+  assert.equal(n(formatAgo('2026-12-06T09:30:00Z', now)), '13 h temu');
+  assert.equal(n(formatAgo('2026-12-01T09:30:00Z', now)), '5 dni temu');
+  assert.equal(formatAgo('bad', now), null);
 });
